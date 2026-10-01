@@ -2,6 +2,9 @@
 
 ## 0.2.3 - 2026-10-01
 
+- Read compilation inputs beyond the Windows path-length boundary and show an actionable file error if verification cannot complete.
+- Request normal incremental compilation for readiness instead of clearing Unity's build cache.
+
 - Accept a successful cached-only compilation without waiting for an unnecessary script reload; changed assemblies still require reload.
 - Cover cached-only, changed-output, compiler-failure and startup-unknown behavior in regression tests.
 

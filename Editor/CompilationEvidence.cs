@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -15,7 +16,7 @@ namespace Geurts.GameForge.BigBang.Editor
     {
         public int serial, revision, completedRevision, assemblies, compiledAssemblies;
         public bool running, failed, awaitingReload, requested, pendingInputs;
-        public string errors, inputHash;
+        public string errors, inputHash, inputError;
     }
 
     /// <summary>Session-only compilation evidence. Startup never assumes that stale loaded assemblies are healthy.</summary>
@@ -70,7 +71,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static void Started(object context)
         {
             _context = context; _tracking = true;
-            _record.running = true; _record.failed = false; _record.errors = "";
+            _record.running = true; _record.failed = false; _record.errors = ""; _record.inputError = "";
             _record.inputHash = InputHash();
             _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
@@ -134,27 +135,75 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             if (_record.requested || EditorApplication.isCompiling) return;
             _record.requested = true; Save();
-            CompilationPipeline.RequestScriptCompilation(RequestScriptCompilationOptions.CleanBuildCache);
+            CompilationPipeline.RequestScriptCompilation();
         }
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
         private static string InputHash()
         {
+            return FingerprintInputs(AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
+                .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
+                .Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json" }));
+        }
+
+        // Keep a failed cycle's diagnostic until a fresh cycle starts, including across reload and later reads.
+        internal static string FingerprintInputs(IEnumerable<string> paths)
+        {
+            string currentPath = "the compilation input list";
             try
             {
-                var paths = AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
-                    .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
-                    .Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json" })
-                    .Select(Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+                var canonicalPaths = paths.Select(CanonicalInputPath).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
                 var inputs = new StringBuilder();
                 using (var sha = SHA256.Create())
                 {
-                    foreach (string path in paths)
-                        inputs.Append(path).Append('|').Append(File.Exists(path) ? Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))) : "absent").Append('\n');
+                    foreach (string path in canonicalPaths)
+                    {
+                        currentPath = path;
+                        inputs.Append(path).Append('|').Append(FingerprintFile(path, sha)).Append('\n');
+                    }
                     return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(inputs.ToString())));
                 }
             }
-            catch (IOException) { return ""; }
-            catch (UnauthorizedAccessException) { return ""; }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
+                exception is System.Security.SecurityException || exception is ArgumentException || exception is NotSupportedException)
+            {
+                _record.inputError = "Cannot read compilation input '" + currentPath + "': " + exception.Message +
+                    " Finish imports or restore access to this file, then select Check prerequisites again.";
+                return "";
+            }
+        }
+
+        private static string FingerprintFile(string path, SHA256 sha)
+        {
+            string ioPath = InputFilePath(path);
+            try
+            {
+                using (var stream = new FileStream(ioPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                    return Convert.ToBase64String(sha.ComputeHash(stream));
+            }
+            catch (FileNotFoundException) { return "absent"; }
+            // Virtual package paths and genuinely missing directories retain a stable absence marker.
+            // An existing directory with a failed read is an I/O problem, not proof of absence.
+            catch (DirectoryNotFoundException) when (!Directory.Exists(Path.GetDirectoryName(ioPath))) { return "absent"; }
+        }
+
+        private static string CanonicalInputPath(string path)
+        {
+            if (Path.DirectorySeparatorChar == '\\')
+            {
+                path = path.Replace('/', '\\');
+                if (path.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase)) path = @"\\" + path.Substring(8);
+                else if (path.StartsWith(@"\\?\", StringComparison.Ordinal)) path = path.Substring(4);
+            }
+            return Path.GetFullPath(path);
+        }
+
+        // The extended Windows prefix is only for I/O; the canonical hash identity stays unchanged.
+        internal static string InputFilePath(string path)
+        {
+            string canonical = CanonicalInputPath(path);
+            if (Path.DirectorySeparatorChar != '\\') return canonical;
+            return canonical.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + canonical.Substring(2) : @"\\?\" + canonical;
         }
     }
 

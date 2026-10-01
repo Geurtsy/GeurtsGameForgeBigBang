@@ -142,6 +142,78 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.serial, Is.Zero);
             });
         }
+        [TestCase(260)]
+        [TestCase(320)]
+        public void LongCompilationInputFingerprintReadsBytesAndKeepsCanonicalIdentity(int pathLength)
+        {
+            WithInputDirectory(root => WithJournal(() =>
+            {
+                string directory = root;
+                while (pathLength - 100 - directory.Length > 1)
+                    directory = Path.Combine(directory, new string('a', Math.Min(40, pathLength - 101 - directory.Length)));
+                string path = Path.Combine(directory, new string('b', pathLength - directory.Length - 4) + ".cs");
+                Assert.That(path.Length, Is.EqualTo(pathLength));
+                Directory.CreateDirectory(CompilationEvidence.InputFilePath(directory));
+                File.WriteAllText(CompilationEvidence.InputFilePath(path), "first bytes");
+                string first = CompilationEvidence.FingerprintInputs(new[] { path });
+                Assert.That(first, Is.Not.Empty, CompilationEvidence.Record.inputError);
+                Assert.That(CompilationEvidence.FingerprintInputs(new[] { CompilationEvidence.InputFilePath(path) }), Is.EqualTo(first));
+                File.WriteAllText(CompilationEvidence.InputFilePath(path), "different bytes");
+                string changed = CompilationEvidence.FingerprintInputs(new[] { path });
+                Assert.That(changed, Is.Not.Empty, CompilationEvidence.Record.inputError);
+                Assert.That(changed, Is.Not.EqualTo(first));
+            }));
+        }
+        [Test] public void MissingCompilationInputHasStableMarkerDistinctFromPresentBytes()
+        {
+            WithInputDirectory(root => WithJournal(() =>
+            {
+                string directory = Path.Combine(root, "initially_missing");
+                string path = Path.Combine(directory, "input.cs");
+                string missingDirectory = CompilationEvidence.FingerprintInputs(new[] { path });
+                Assert.That(missingDirectory, Is.Not.Empty, CompilationEvidence.Record.inputError);
+                Directory.CreateDirectory(directory);
+                Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.EqualTo(missingDirectory));
+                File.WriteAllText(path, "present bytes");
+                Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.Not.EqualTo(missingDirectory));
+                File.Delete(path);
+                Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.EqualTo(missingDirectory));
+                Assert.That(CompilationEvidence.Record.inputError, Is.Null.Or.Empty);
+            }));
+        }
+        [Test] public void UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle()
+        {
+            WithInputDirectory(root => WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                string path = Path.Combine(root, "locked.cs");
+                File.WriteAllText(path, "locked bytes");
+                using (var locked = new FileStream(CompilationEvidence.InputFilePath(path), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                    CompilationEvidence.Record.inputHash = CompilationEvidence.FingerprintInputs(new[] { path });
+                Assert.That(CompilationEvidence.Record.inputHash, Is.Empty);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path).And.Contain("Check prerequisites"));
+                var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+                var readiness = new PrerequisiteChecker().Inspect(target);
+                Assert.That(readiness.Compilation, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(readiness.CompileDetails, Does.Contain(path).And.Contain("Check prerequisites"));
+                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.Not.Empty);
+                Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path), "A later read must not erase why this cycle is invalid.");
+                context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.Record.inputError, Is.Empty);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+            }));
+        }
+        [TestCase(@"C:\project\input.cs", @"\\?\C:\project\input.cs")]
+        [TestCase(@"\\server\share\input.cs", @"\\?\UNC\server\share\input.cs")]
+        [TestCase(@"\\?\C:\project\input.cs", @"\\?\C:\project\input.cs")]
+        [TestCase(@"\\?\UNC\server\share\input.cs", @"\\?\UNC\server\share\input.cs")]
+        public void WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(string path, string expected)
+        { Assert.That(CompilationEvidence.InputFilePath(path), Is.EqualTo(expected)); }
         [Test] public void ChangedInputsInvalidateSuccessfulLoadedEvidence()
         {
             WithJournal(() =>
@@ -208,6 +280,19 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });
         private static void JournalAssemblyFinished(string path, params CompilerMessage[] messages) => typeof(CompilationEvidence)
             .GetMethod("AssemblyFinished", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { path, messages });
+        private static void WithInputDirectory(Action<string> assertion)
+        {
+            string temporaryRoot = Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            string root = Path.GetFullPath(Path.Combine(temporaryRoot, "bigbang_input_" + Guid.NewGuid().ToString("N")));
+            Directory.CreateDirectory(root);
+            try { assertion(root); }
+            finally
+            {
+                if (!root.StartsWith(temporaryRoot, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Input fixture cleanup escaped its temporary root.");
+                Directory.Delete(CompilationEvidence.InputFilePath(root), true);
+            }
+        }
         private static void WithJournal(Action assertion)
         {
             var field = typeof(CompilationEvidence).GetField("_record", BindingFlags.Static | BindingFlags.NonPublic);

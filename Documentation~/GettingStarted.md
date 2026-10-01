@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.2.0
+# Getting started with BigBang 0.2.1
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
@@ -6,7 +6,7 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.0`, the immutable release tag. The [0.2.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.1`, the immutable release tag. The [0.2.1 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.1) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](Validation.md) for the remaining coverage.
@@ -29,7 +29,7 @@ The tested compatibility baseline is Odin Inspector **4.0.2.4** and Quantum Cons
 
 Select **Install God** once prerequisites pass and the explicit local package check confirms God is absent. BigBang checks the official repository again, selects the newest compatible stable `vMAJOR.MINOR.PATCH` release tag, resolves it to its exact commit and verifies the root God package manifest. It displays the selected version/source, persists the fixed operation target, then adds that exact Git source through Unity Package Manager. A release published during installation does not change the operation.
 
-The latest verified release during 0.2.0 validation was **God 0.27.0**, commit `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`. This is compatibility evidence, not a fixed future target. God 0.27.0 declares Input System 1.20.0, uGUI 2.6.0, JSON serialization and UnityWebRequest modules. UPM resolves the selected God's own dependencies normally; BigBang does not patch God or rewrite your manifest/lockfile.
+The latest verified release during 0.2.1 validation was **God 0.27.0**, commit `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`. This is compatibility evidence, not a fixed future target. God 0.27.0 declares Input System 1.20.0, uGUI 2.6.0, JSON serialization and UnityWebRequest modules. UPM resolves the selected God's own dependencies normally; BigBang does not patch God or rewrite your manifest/lockfile.
 
 Only stable release tags with a matching package identity/version and compatible Unity minimum are eligible. Branches and prerelease tags are excluded. Tags that move while being fetched, malformed manifests and failed Git/authentication checks block installation with an explanation; no bundled or previously cached target is silently installed. Resolve Git access and check again. BigBang preserves every existing God installation and does not act as its updater.
 
@@ -37,7 +37,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-In God, refresh the catalogue, install the optional Commandments Companion, and use its existing documentation action. BigBang does not acquire documentation or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
+In God, refresh the catalogue, install the optional Commandments Companion, and use its existing documentation action. BigBang does not acquire Commandments or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
 
 ## Recovery and existing installations
 

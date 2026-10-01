@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Resolve the latest published compatible God release from official stable Git tags on explicit Check and again before Install.
+- Verify tag commit, package identity/version and Unity baseline; freeze the exact commit through installation and reload.
+- Block failed/cancelled discovery without a bundled or stale cached fallback; preserve existing God installations.
+- Keep opening offline, cancel owned Git work on reload/shutdown, and show latest discovery separately from saved operation targets.
+
 ## 0.1.0
 
 - Independent Editor-only prerequisite and initial God installer.

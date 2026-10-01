@@ -9,7 +9,7 @@ $actualModules = @($manifest.dependencies.PSObject.Properties.Name | Sort-Object
 if (Compare-Object $expectedModules $actualModules) { throw 'BigBang has an unexpected dependency.' }
 $assembly = Get-Content -LiteralPath (Join-Path $packageRoot 'Editor/Geurts.GameForge.BigBang.Editor.asmdef') -Raw | ConvertFrom-Json
 if (@($assembly.includePlatforms).Count -ne 1 -or $assembly.includePlatforms[0] -cne 'Editor' -or @($assembly.references).Count -ne 0 -or -not $assembly.overrideReferences -or @($assembly.precompiledReferences).Count -ne 0) { throw 'BigBang must remain Editor-only and compile-independent.' }
-if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.27.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '3f3c7795ecf01202ec97fcb91ec0db910adbeb2b' -or $target.unity -cne '6000.6.3f1') { throw 'The closed release-defined God target is inconsistent.' }
+if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.27.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '3f3c7795ecf01202ec97fcb91ec0db910adbeb2b' -or $target.unity -cne '6000.6.3f1') { throw 'The bundled minimum God compatibility profile is inconsistent.' }
 & (Join-Path $PSScriptRoot 'SyncEditorTheme.ps1') -GodRoot $GodRoot -Check
 $identities = [Collections.Generic.HashSet[string]]::new()
 foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Editor') -Recurse -File) + @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Tests') -Recurse -File)) {
@@ -26,4 +26,4 @@ foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Editor')
         if ($text -match 'using Sirenix|using QFSW|using Geurts\.GameForge\.God|using UnityEngine\.InputSystem|using TMPro|using UnityEngine\.UI;' -or $text -match '#if ODIN_INSPECTOR|:\s*IBrick') { throw "Forbidden dependency: $($file.Name)" }
     }
 }
-Write-Output "BigBang $($manifest.version): identity, closed target, Editor boundary, dependency independence, theme parity, Unity metadata and CRLF passed."
+Write-Output "BigBang $($manifest.version): identity, compatibility profile, Editor boundary, dependency independence, theme parity, Unity metadata and CRLF passed."

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- Hand over to God 0.29.0's built-in Commandments view. Explain the passive adapter transition for existing installs without adding content acquisition or a God/Companion assembly dependency.
+
+
 ## 0.2.2 - 2026-10-01
 
 - Recover interrupted compilation tracking after script reload without treating stale assemblies as successful evidence.

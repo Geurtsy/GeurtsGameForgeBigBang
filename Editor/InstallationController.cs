@@ -86,6 +86,12 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void Tick()
         {
+            try { TickCore(); }
+            catch (Exception exception) { FailUnknown("Verification could not complete: " + exception.Message); }
+        }
+
+        private void TickCore()
+        {
             if (_packages.Poll(out PackageResult result))
             {
                 if (_listing)

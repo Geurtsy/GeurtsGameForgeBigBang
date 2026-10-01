@@ -32,6 +32,8 @@ namespace Geurts.GameForge.BigBang.Editor
             _status = Text("Not checked"); header.Add(_status);
             _details = Text(""); header.Add(_details);
             var scroll = new ScrollView(); scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
+            var operationDetails = new Foldout { text = "Operation details", value = false };
+            _details.RemoveFromHierarchy(); operationDetails.Add(_details); scroll.Add(operationDetails);
 
             var prerequisites = Card(scroll, "1. Check prerequisites");
             prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
@@ -46,6 +48,7 @@ namespace Geurts.GameForge.BigBang.Editor
             ActionButton(libraries, "Get Quantum Console", () => NativeAcquisition.Vendor("Quantum Console"));
             ActionButton(libraries, "Open Package Manager", NativeAcquisition.MyAssets);
             libraries.Add(Text("In Package Manager choose My Assets, sign in, then select each library's Download and Import actions. Keep its vendor-supported folder paths. After import and compilation, select Check prerequisites."));
+            libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI). Use Unity Package Manager to install compatible Input System 1.20.0 and uGUI 2.6.0 if they are missing, then import the library. God also declares its own dependencies; BigBang leaves their resolution to UPM."));
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
 
@@ -76,6 +79,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal;
             label.selection.isSelectable = true;
+            label.tabIndex = -1;
             if (style != null) label.AddToClassList(style);
             return label;
         }

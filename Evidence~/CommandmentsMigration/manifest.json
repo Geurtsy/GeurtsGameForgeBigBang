@@ -1,0 +1,13 @@
+{
+  "packageVersion": "0.2.1",
+  "testedCandidate": "70ea545f2bc448e8d8684b8d74c4cc27b8381675",
+  "editorTree": "72791e3816ad36c0d9ce24bd6888cadbc6a3c607",
+  "testsTree": "1db7d47f4d006bcf6a929da1f42c05039ffdfa57",
+  "unity": "6000.6.3f1",
+  "testsPassed": 86,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "godRelease": "0.28.0",
+  "godCommit": "237996d4a48462ccc577c2b29a81b524fb63be20",
+  "scope": "Rename labels/links; preserve latest-release discovery and minimum 0.27 capability profile. Subsequent edits are evidence and documentation only."
+}

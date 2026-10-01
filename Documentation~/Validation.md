@@ -1,3 +1,16 @@
+# BigBang 0.2.1 Commandments migration validation
+
+The rename preserves the published latest-God discovery workflow and minimum capability profile. The [evidence manifest](../Evidence~/CommandmentsMigration/manifest.json) binds the tested candidate and Editor/Tests trees. Later release edits contain documentation and evidence only.
+
+- [86 tests](../Evidence~/CommandmentsMigration/tests.xml) passed, zero failures/skips, in isolated Windows Unity 6000.6.3f1 with licensed Odin 4.0.2.4 and Quantum Console 2.6.7. All coordinated peer packages and the optional FMOD backend also compiled in that fixture.
+- [Fresh native installation](../Evidence~/CommandmentsMigration/native-install.json) resolved the published God 0.28.0 tag, froze commit `237996d4a48462ccc577c2b29a81b524fb63be20`, installed through UPM and verified successful compilation and entry availability.
+- [Restart/handoff](../Evidence~/CommandmentsMigration/native-handoff.json) opened the verified God through the supported Unity menu API in a new Editor session. Scenes, settings, assets and unrelated package selections were preserved; BigBang remains excluded from player compilation.
+- Static identity, dependency independence, generated theme parity, CRLF and existing Unity GUID preservation checks passed. No commercial libraries are redistributed.
+
+These API checks do not prove rendered UI, physical keyboard, light-skin, scaling or docking acceptance. The previous explicitly waived visual coverage remains a recorded limitation. The live consumer project was not changed; installation is manual.
+
+## Previous latest-God release evidence
+
 # BigBang 0.2.0 validation
 
 This preview adds fresh official-Git release discovery on each explicit Check and again before Install. Opening remains offline; a resolved version and commit are frozen before native UPM dispatch. Existing God installations are preserved. The user's instruction to skip visual checks continues to apply to this implementation; visual and keyboard acceptance remains incomplete.

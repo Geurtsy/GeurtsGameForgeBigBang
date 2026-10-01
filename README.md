@@ -6,7 +6,7 @@ BigBang prepares licensed prerequisites, resolves the latest published compatibl
 
 **Check prerequisites** reads the official God repository's stable release tags. **Install God** checks again, verifies package identity/version and Unity compatibility, then freezes the exact commit before installation. Opening/restoration stays offline. Failed resolution blocks installation without falling back to an old bundled target. Existing God installations remain preserved.
 
-The compatibility profile and native evidence currently use God **0.27.0**, Odin Inspector **4.0.2.4** and Quantum Console **2.6.7** on Unity **6000.6.3f1**. Future compatible God releases are discovered without updating BigBang. See the [getting-started guide](Documentation~/GettingStarted.md), [architecture](Documentation~/Architecture.md) and [validation evidence](Documentation~/Validation.md).
+The minimum compatibility profile is God **0.27.0**; the Commandments migration native checks installed and handed off published God **0.28.0**, using Odin Inspector **4.0.2.4** and Quantum Console **2.6.7** on Unity **6000.6.3f1**. Future compatible God releases are discovered without updating BigBang. See the [getting-started guide](Documentation~/GettingStarted.md), [architecture](Documentation~/Architecture.md) and [validation evidence](Documentation~/Validation.md).
 
 Open **Tools > Geurts Game Forge > BigBang**. Opening the window displays local state only. Use **Check prerequisites**, native library acquisition/import, **Install God**, then **Open Game Forge God**.
 

@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "assetsPreserved": true,
+    "unrelatedPackagesPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "handoff",
+    "message": "Verified God handoff executed through Unity's supported menu API in batch mode; God Editor window created. This is not rendered UI acceptance.",
+    "godVersion": "0.28.0",
+    "godCommit": "237996d4a48462ccc577c2b29a81b524fb63be20",
+    "godSource": "com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#237996d4a48462ccc577c2b29a81b524fb63be20"
+}

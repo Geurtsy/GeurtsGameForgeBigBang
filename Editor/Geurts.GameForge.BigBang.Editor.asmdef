@@ -1,0 +1,10 @@
+{
+  "name": "Geurts.GameForge.BigBang.Editor",
+  "rootNamespace": "Geurts.GameForge.BigBang.Editor",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "allowUnsafeCode": false
+}

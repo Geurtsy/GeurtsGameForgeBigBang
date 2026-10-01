@@ -1,0 +1,56 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace Geurts.GameForge.BigBang.Editor
+{
+    /// <summary>One controller for every BigBang window, retained independently of window lifetime.</summary>
+    [InitializeOnLoad]
+    internal static class BigBangService
+    {
+        private static double _nextPoll;
+        private static bool _invalidated;
+        internal static readonly InstallationController Controller;
+        internal static readonly InstallationTarget Target;
+        internal static readonly string InitializationError;
+        internal static event Action Changed;
+        static BigBangService()
+        {
+            try
+            {
+                string path = "Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json";
+                Target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText(path)); Target.Validate();
+                string session = SessionState.GetString("Geurts.GameForge.BigBang.Session", "");
+                if (string.IsNullOrEmpty(session)) { session = Guid.NewGuid().ToString("N"); SessionState.SetString("Geurts.GameForge.BigBang.Session", session); }
+                Controller = new InstallationController(Target, new UnityPackageAdapter(), new PrerequisiteChecker(),
+                    new OperationStore(Path.GetDirectoryName(Application.dataPath)), new GodHandoff(), session);
+                CompilationEvidence.Changed += Invalidate;
+                EditorApplication.playModeStateChanged += PlayStateChanged;
+                EditorApplication.update += Update;
+                AssemblyReloadEvents.beforeAssemblyReload += Unsubscribe;
+                EditorApplication.quitting += Unsubscribe;
+            }
+            catch (Exception exception) { InitializationError = "BigBang could not initialize: " + exception.Message; }
+        }
+        private static void PlayStateChanged(PlayModeStateChange state) => Invalidate();
+        private static void Invalidate() { _invalidated = true; }
+        private static void Update()
+        {
+            if (EditorApplication.timeSinceStartup < _nextPoll) return;
+            _nextPoll = EditorApplication.timeSinceStartup + 0.25;
+            if (!Controller.Active && !_invalidated) return;
+            if (_invalidated) { _invalidated = false; Controller.RefreshLocal(); }
+            Controller.Tick(); Changed?.Invoke();
+        }
+        private static void Unsubscribe()
+        {
+            CompilationEvidence.Changed -= Invalidate;
+            EditorApplication.playModeStateChanged -= PlayStateChanged;
+            EditorApplication.update -= Update;
+            AssemblyReloadEvents.beforeAssemblyReload -= Unsubscribe;
+            EditorApplication.quitting -= Unsubscribe;
+        }
+    }
+}

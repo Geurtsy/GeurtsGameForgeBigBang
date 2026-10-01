@@ -1,0 +1,107 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+namespace Geurts.GameForge.BigBang.Editor
+{
+    internal enum INSTALL_STAGE { NOT_CHECKED, CHECKING, PREREQUISITES, INSTALLING, VALIDATING, COMPILATION_FAILED, INSTALLATION_FAILED, UNKNOWN, READY, CANCELLED, EXISTING_UNSUPPORTED }
+    internal enum COMPILE_STATE { UNKNOWN, RUNNING, FAILED, SUCCEEDED }
+
+    [Serializable]
+    internal sealed class Capability
+    {
+        public string library, assembly, type;
+        public string[] members;
+    }
+
+    [Serializable]
+    internal sealed class InstallationTarget
+    {
+        public int schemaVersion;
+        public string packageId, version, repository, commit, unity, menuPath;
+        public string entryAssembly, entryType, entryMethod, testedOdin, testedQuantumConsole;
+        public Capability[] capabilities;
+        internal string Source => repository + "#" + commit;
+        internal InstallationTarget Freeze() => JsonUtility.FromJson<InstallationTarget>(JsonUtility.ToJson(this));
+        internal void Validate()
+        {
+            if (schemaVersion != 1 || packageId != "com.geurts.gameforge.god" ||
+                repository != "https://github.com/Geurtsy/com.geurts.gameforge.god.git" ||
+                !Regex.IsMatch(commit ?? "", "^[0-9a-f]{40}$") ||
+                !Regex.IsMatch(version ?? "", "^\\d+\\.\\d+\\.\\d+$") || unity != "6000.6.3f1" ||
+                menuPath != "Tools/Geurts Game Forge/Game Forge God" ||
+                entryAssembly != "Geurts.GameForge.God.Editor" ||
+                entryType != "Geurts.GameForge.God.Editor.BrickManagerWindow" || entryMethod != "Open" ||
+                capabilities == null || capabilities.Length == 0)
+                throw new InvalidOperationException("Unsupported BigBang installation definition. Reinstall the published BigBang package.");
+        }
+    }
+
+    [Serializable]
+    internal sealed class OperationRecord
+    {
+        public int schemaVersion = 1;
+        public string session, operationId, message, nativeResult, error, handoffError;
+        public InstallationTarget target;
+        public INSTALL_STAGE stage;
+        public bool dispatched, requestCompleted, requestSucceeded, compilationRequested, inventoryKnown;
+        public int compilationAtStart;
+    }
+
+    internal sealed class InstalledGod
+    {
+        internal string Id, Version, Source, Repository, Commit;
+        internal bool Matches(InstallationTarget target) => Id == target.packageId && Version == target.version &&
+            Source == "Git" && Repository == target.repository && Commit == target.commit;
+        internal string Description => Version + " / " + Source + " / " + Repository + "#" + Commit;
+    }
+
+    internal sealed class Readiness
+    {
+        internal bool SupportedHost, SupportedUnity, Odin, Quantum, Entry;
+        internal string Host, Unity, BusyReason, OdinDetails, QuantumDetails, CompileDetails, EntryDetails;
+        internal COMPILE_STATE Compilation;
+        internal int CompilationSerial;
+        internal string BlockReason
+        {
+            get
+            {
+                if (!SupportedHost) return "Use the supported Windows Editor host. " + Host;
+                if (!SupportedUnity) return "Use Unity 6000.6.3f1. Detected: " + Unity;
+                if (!string.IsNullOrEmpty(BusyReason)) return BusyReason;
+                if (!Odin) return OdinDetails;
+                if (!Quantum) return QuantumDetails;
+                if (Compilation != COMPILE_STATE.SUCCEEDED) return CompileDetails;
+                return "";
+            }
+        }
+    }
+
+    internal sealed class PackageResult
+    {
+        internal bool Success;
+        internal string Error, Description;
+        internal InstalledGod God;
+    }
+
+    internal interface IPackageAdapter
+    {
+        bool Busy { get; }
+        void List();
+        void Add(string source);
+        bool Poll(out PackageResult result);
+        InstalledGod ReadLocal();
+    }
+    internal interface IReadinessProbe
+    {
+        Readiness Inspect(InstallationTarget target);
+        void RequestCompilation();
+    }
+    internal interface IOperationStore
+    {
+        OperationRecord Load();
+        void Save(OperationRecord record);
+    }
+    internal interface IGodHandoff { bool Open(string menuPath); }
+}

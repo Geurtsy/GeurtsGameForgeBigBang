@@ -1,0 +1,67 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// Generated dependency-free UI Toolkit subset. Source God commit: 3f3c7795ecf01202ec97fcb91ec0db910adbeb2b. Regenerate with Tools~/SyncEditorTheme.ps1.
+using System;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Geurts.GameForge.BigBang.Editor
+{
+    /// <summary>Generated canonical Forge tokens, window geometry and UI Toolkit theme; excludes IMGUI/Odin integration.</summary>
+    public static class BigBangEditorTheme
+    {
+        /// <summary>Revision of the shared visual contract, independent of package version.</summary>
+        public const string StandardVersion = "1.2.0";
+        private const string StyleSheetPath = "Packages/com.geurts.gameforge.bigbang/Editor/BigBangEditorTheme.uss";
+        /// <summary>Root class that confines UI Toolkit styling to the owning Forge surface.</summary>
+        public const string RootClass = "geurts-forge";
+        /// <summary>Near-black canvas.</summary>
+        public static readonly Color Background = new Color32(10, 16, 18, 255);
+        /// <summary>Primary card surface.</summary>
+        public static readonly Color Panel = new Color32(18, 28, 30, 255);
+        /// <summary>Raised or hovered surface.</summary>
+        public static readonly Color Raised = new Color32(23, 36, 37, 255);
+        /// <summary>Quiet structural border.</summary>
+        public static readonly Color Border = new Color32(43, 67, 63, 255);
+        /// <summary>Primary action, selection and success accent.</summary>
+        public static readonly Color Green = new Color32(110, 242, 157, 255);
+        /// <summary>Primary readable text.</summary>
+        public static readonly Color Text = new Color32(222, 236, 231, 255);
+        /// <summary>Secondary readable text.</summary>
+        public static readonly Color Muted = new Color32(143, 168, 161, 255);
+        /// <summary>Warning accent. Always pair with a written state.</summary>
+        public static readonly Color Warning = new Color32(255, 230, 109, 255);
+        /// <summary>Error/destructive/development-warning accent. Always pair with text.</summary>
+        public static readonly Color Error = new Color32(255, 107, 107, 255);
+
+        /// <summary>Opens a resizable Forge window with a spacious initial size; an existing window keeps its layout.</summary>
+        /// <param name="minimumSize">The window's smallest supported content size, in Editor points.</param>
+        /// <param name="title">Optional title for a newly created window.</param>
+        /// <returns>The existing or newly opened window.</returns>
+        public static T OpenWindow<T>(Vector2 minimumSize, string title = null) where T : EditorWindow
+        {
+            bool alreadyOpen = EditorWindow.HasOpenInstances<T>();
+            T window = EditorWindow.GetWindow<T>(title);
+            if (alreadyOpen || window.docked || window.maximized) return window;
+
+            window.minSize = minimumSize;
+            // Fit the preferred size to the main Editor area while retaining the window's supported minimum.
+            Rect editor = EditorGUIUtility.GetMainWindowPosition();
+            var size = new Vector2(
+                Mathf.Max(minimumSize.x, Mathf.Min(1000f, editor.width - 40f)),
+                Mathf.Max(minimumSize.y, Mathf.Min(760f, editor.height - 80f)));
+            window.position = new Rect(editor.center - size * 0.5f, size);
+            return window;
+        }
+
+        /// <summary>Attaches the common USS theme without changing any other Unity or vendor surface.</summary>
+        /// <param name="root">Owning window, modal, inspector, or package-extension subtree.</param>
+        public static void ApplyToolkit(VisualElement root)
+        {
+            if (root == null) throw new ArgumentNullException(nameof(root));
+            root.AddToClassList(RootClass);
+            var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(StyleSheetPath);
+            if (sheet != null && !root.styleSheets.Contains(sheet)) root.styleSheets.Add(sheet);
+        }
+    }
+}

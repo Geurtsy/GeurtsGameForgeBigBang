@@ -1,0 +1,51 @@
+# Getting started with BigBang 0.1.0
+
+Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
+
+## Install BigBang
+
+1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
+2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#<released-commit>` with the actual immutable commit from the verified release. The package lives at the repository root and needs no `?path=` suffix. Do not replace `<released-commit>` with `main` or a development branch.
+4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
+
+## Prepare prerequisites
+
+Select **Check prerequisites** to inspect the local environment and installed package inventory. The first release supports exactly Unity 6000.6.3f1 on Windows. Exit Play Mode and wait for imports, compilation or builds before setup.
+
+Use **Get Odin Inspector** and **Get Quantum Console** to open their supported acquisition pages. Your vendor and Unity manage licensing, account login and download. BigBang checks technical API availability separately and does not infer licence ownership from files.
+
+**Open Package Manager** opens Unity's supported window. Choose **My Assets**, select your licensed assets, then use **Download** and **Import**. Alternatively, **Import licensed .unitypackage…** opens a file picker and Unity's native import selection. Preserve the vendor-supported installation paths. BigBang never copies or redistributes commercial assets, selects native import contents, purchases anything or invokes reflected internal Asset Store APIs. See [Unity's import workflow](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions-ap/upm-ui-import).
+
+After relevant imports, require successful compilation and a script reload. Recheck. If compilation evidence is Unknown and both required API sets are available, one explicit check may request one clean readiness compilation. The checker does not keep requesting compilation or retry failures. It requires current Editor-compatible assemblies and actual API surfaces; a define, folder, DLL or stale loaded assembly is insufficient.
+
+The tested compatibility baseline is Odin Inspector **4.0.2.4** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
+
+## Install and continue
+
+Select **Install God** once prerequisites pass and the explicit local package check confirms God is absent. BigBang uses Unity Package Manager to add:
+
+```text
+https://github.com/Geurtsy/com.geurts.gameforge.god.git#3f3c7795ecf01202ec97fcb91ec0db910adbeb2b
+```
+
+That source was verified as **God 0.27.0**. Its own manifest declares Input System 1.20.0, uGUI 2.6.0, JSON serialization and UnityWebRequest modules. UPM resolves God's dependencies normally; BigBang does not patch God or rewrite your manifest/lockfile.
+
+Watch the actual state: **Installing God**, **Installed - validating**, **Installed - compilation failed**, **Installation failed**, **Outcome unknown - check required**, or **God ready**. Package request success alone is insufficient. Readback must match the expected package ID, version, official Git repository and resolved commit, followed by fresh successful compilation and the verified Editor entry point.
+
+Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
+
+In God, refresh the catalogue, install the optional Documentation Companion, and use its existing documentation action. BigBang does not acquire documentation or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
+
+## Recovery and existing installations
+
+- A compatible God at the supported exact pin is reused after verification. Different/newer releases and local, embedded or unsupported sources are preserved and explained. Use God's own package management or Unity Package Manager for a deliberate reconciliation; BigBang never silently replaces or downgrades them.
+- Closing BigBang leaves an already dispatched UPM request running. All windows share one controller. Stop undispatched verification does not claim to cancel an active native request.
+- Same-session script reloads reconcile an existing intent and may continue validation after observed UPM success. A lost request handle remains Unknown and never dispatches again automatically.
+- After a Unity restart, select **Check prerequisites** to reconcile. An unknown request result must be inspected before **Retry God installation** becomes available. Resolve network or authentication errors using your Git credentials, then check and retry explicitly.
+- Fix compilation errors in Unity Console and compile successfully before rechecking. An already broken project may obstruct Editor tools: use **Assets > Import Package > Custom Package** or Unity's **My Assets** workflow manually, resolve incompatible/incomplete imports through vendor guidance, then reopen BigBang.
+- Only the narrowly scoped operation record is written to `Library/GeurtsGameForgeBigBang/operation.json`. If storage is unreadable or has an unsupported schema, inspect that exact record manually after ensuring no UPM operation is active. BigBang does not perform automatic rollback, delete imports, remove God or introduce a recovery framework.
+
+## Remove BigBang
+
+Remove `com.geurts.gameforge.bigbang` through Unity Package Manager. God and imported libraries have independent ownership and remain installed. BigBang has no runtime code, brick registration, player settings or generated project assets. Its disposable Library operation record may remain; deleting it is optional manual housekeeping after native work has finished. Removing BigBang does not remove God, libraries, documentation, scenes or project content.

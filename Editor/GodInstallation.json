@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packageId": "com.geurts.gameforge.god",
+  "version": "0.27.0",
+  "repository": "https://github.com/Geurtsy/com.geurts.gameforge.god.git",
+  "commit": "3f3c7795ecf01202ec97fcb91ec0db910adbeb2b",
+  "unity": "6000.6.3f1",
+  "menuPath": "Tools/Geurts Game Forge/Game Forge God",
+  "entryAssembly": "Geurts.GameForge.God.Editor",
+  "entryType": "Geurts.GameForge.God.Editor.BrickManagerWindow",
+  "entryMethod": "Open",
+  "testedOdin": "4.0.2.4",
+  "testedQuantumConsole": "2.6.7",
+  "capabilities": [
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Attributes", "type": "Sirenix.OdinInspector.RequiredAttribute", "members": [] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Attributes", "type": "Sirenix.OdinInspector.BoxGroupAttribute", "members": [] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Attributes", "type": "Sirenix.OdinInspector.ButtonAttribute", "members": [] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Editor", "type": "Sirenix.OdinInspector.Editor.OdinEditorWindow", "members": ["OnGUI"] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Editor", "type": "Sirenix.OdinInspector.Editor.OdinEditor", "members": [] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.OdinInspector.Editor", "type": "Sirenix.OdinInspector.Editor.PropertyTree", "members": ["Create", "Draw"] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.Utilities", "type": "Sirenix.Utilities.TypeExtensions", "members": [] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.Utilities.Editor", "type": "Sirenix.Utilities.Editor.SirenixGUIStyles", "members": ["Label", "Button", "BoxContainer"] },
+    { "library": "Odin Inspector", "assembly": "Sirenix.Serialization", "type": "Sirenix.Serialization.SerializationUtility", "members": [] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.CommandAttribute", "members": [] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.QuantumConsole", "members": ["OnActivate", "OnDeactivate", "LogToConsoleAsync", "IsActive"] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.QuantumConsoleProcessor", "members": ["GetAllCommands"] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.CommandData", "members": ["CommandName", "ParamCount", "HasParamsArgument", "MethodData"] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.IQcPreprocessor", "members": ["Process", "Priority"] },
+    { "library": "Quantum Console", "assembly": "QFSW.QC", "type": "QFSW.QC.IQcSuggestionFilter", "members": ["IsSuggestionPermitted"] }
+  ]
+}

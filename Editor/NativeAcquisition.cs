@@ -1,0 +1,42 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace Geurts.GameForge.BigBang.Editor
+{
+    internal static class NativeAcquisition
+    {
+        private const string ImportKey = "Geurts.GameForge.BigBang.ImportPending";
+        internal static bool ImportPending => SessionState.GetBool(ImportKey, false);
+        static NativeAcquisition()
+        {
+            AssetDatabase.importPackageCompleted += Ended;
+            AssetDatabase.importPackageCancelled += Ended;
+            AssetDatabase.importPackageFailed += Failed;
+        }
+        private static void Ended(string package) => SessionState.SetBool(ImportKey, false);
+        private static void Failed(string package, string error) => Ended(package);
+        internal static void MyAssets()
+        {
+            if (!EditorApplication.ExecuteMenuItem("Window/Package Management/Package Manager"))
+                throw new InvalidOperationException("Open Window > Package Management > Package Manager manually, then select My Assets.");
+        }
+        internal static void Import()
+        {
+            string busy = PrerequisiteChecker.BusyReason();
+            if (!string.IsNullOrEmpty(busy)) throw new InvalidOperationException(busy);
+            string path = EditorUtility.OpenFilePanel("Select a licensed library package", "", "unitypackage");
+            if (string.IsNullOrEmpty(path)) return;
+            if (!File.Exists(path) || !string.Equals(Path.GetExtension(path), ".unitypackage", StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Select an existing .unitypackage from your licensed vendor distribution.");
+            SessionState.SetBool(ImportKey, true); CompilationEvidence.Invalidate();
+            try { AssetDatabase.ImportPackage(path, true); }
+            catch { SessionState.SetBool(ImportKey, false); throw; }
+        }
+        internal static void Vendor(string library) => Application.OpenURL(library == "Odin Inspector" ?
+            "https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041" :
+            "https://assetstore.unity.com/packages/tools/utilities/quantum-console-211046");
+    }
+}

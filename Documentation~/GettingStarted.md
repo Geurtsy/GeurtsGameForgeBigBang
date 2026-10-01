@@ -37,7 +37,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-In God, refresh the catalogue, install the optional Documentation Companion, and use its existing documentation action. BigBang does not acquire documentation or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
+In God, refresh the catalogue, install the optional Commandments Companion, and use its existing documentation action. BigBang does not acquire documentation or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
 
 ## Recovery and existing installations
 

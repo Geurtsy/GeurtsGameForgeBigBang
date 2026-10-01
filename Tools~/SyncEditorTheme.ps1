@@ -21,7 +21,7 @@ $tokens = Extract-Region '        /// <summary>Revision of the shared visual con
 $opener = Extract-Region '        /// <summary>Opens a resizable Forge window' '        /// <summary>Creates cached styles'
 $toolkit = Extract-Region '        /// <summary>Attaches the common USS theme' '        /// <summary>Draws a numbered section'
 $generated = @"
-// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 // Generated dependency-free UI Toolkit subset. Source God commit: $sourceCommit. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-10-01
+
+- Adopt Commandments guidance names and canonical links; preserve latest-God discovery, package/API identities, Unity metadata GUIDs and existing consumer content.
+
 ## 0.2.0
 
 - Resolve the latest published compatible God release from official stable Git tags on explicit Check and again before Install.

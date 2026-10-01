@@ -10,7 +10,7 @@ The compatibility profile and native evidence currently use God **0.27.0**, Odin
 
 Open **Tools > Geurts Game Forge > BigBang**. Opening the window displays local state only. Use **Check prerequisites**, native library acquisition/import, **Install God**, then **Open Game Forge God**.
 
-BigBang owns initial installation only. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. Documentation Companion remains optional and owns documentation acquisition. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
+BigBang owns initial installation only. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. Commandments Companion remains optional and owns documentation acquisition. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
 The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.0`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.0) includes the exact immutable commit URL. Git and access to this private repository are required.
 

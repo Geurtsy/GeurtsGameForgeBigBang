@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using UnityEditor;
 using UnityEngine;
@@ -67,7 +67,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _open = ActionButton(continuation, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.AddToClassList("forge-primary");
             _openReason = Text(""); continuation.Add(_openReason);
             _handoff = Text(""); continuation.Add(_handoff);
-            continuation.Add(Text("In God, refresh the catalogue and install the optional Documentation Companion. Use its existing documentation action to acquire the Forge guidance. Game scenes and project setup remain later God-owned actions."));
+            continuation.Add(Text("In God, refresh the catalogue and install the optional Commandments Companion. Use its existing documentation action to acquire the Forge guidance. Game scenes and project setup remain later God-owned actions."));
             _actionError = Text(""); _actionError.style.color = BigBangEditorTheme.Error; scroll.Add(_actionError);
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }

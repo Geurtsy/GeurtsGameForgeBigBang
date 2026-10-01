@@ -44,6 +44,41 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { Directory.Delete(root, true); }
         }
+        [TestCase(INSTALL_STAGE.CHECKING)]
+        [TestCase(INSTALL_STAGE.UNKNOWN)]
+        [TestCase(INSTALL_STAGE.CANCELLED)]
+        public void ReadOnlyCheckSurvivesRealStorageAndEditorRestart(INSTALL_STAGE stage)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "bigbang_readonly_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(root);
+            try
+            {
+                var store = new OperationStore(root);
+                store.Save(new OperationRecord { session = "previous", stage = stage });
+                Assert.That(store.Load().target, Is.Null);
+                var profile = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+                var controller = new InstallationController(profile, new InstallationControllerTests.FakePackages(),
+                    new InstallationControllerTests.FakeProbe(), store, new InstallationControllerTests.FakeHandoff(), "new_session");
+                Assert.That(controller.StorageError, Is.Null);
+                controller.Check(); Assert.That(controller.Active, Is.True);
+            }
+            finally { Directory.Delete(root, true); }
+        }
+        [Test] public void RealStoragePreservesFrozenDispatchedTarget()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "bigbang_frozen_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(root);
+            try
+            {
+                var profile = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+                profile.version = "0.28.0"; profile.commit = new string('a', 40);
+                var store = new OperationStore(root); store.Save(new OperationRecord { dispatched = true, target = profile });
+                Assert.That(store.Load().target.Source, Is.EqualTo(profile.Source));
+                store.Save(new OperationRecord { dispatched = true });
+                Assert.Throws<InvalidOperationException>(() => store.Load());
+            }
+            finally { Directory.Delete(root, true); }
+        }
         [Test] public void MalformedOperationIsRejected()
         {
             string root = Path.Combine(Path.GetTempPath(), "bigbang_bad_" + Guid.NewGuid().ToString("N"));

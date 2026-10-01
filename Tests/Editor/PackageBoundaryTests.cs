@@ -20,6 +20,17 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         }
         [Test] public void TargetIsImmutableAndOfficial()
         { var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json")); target.Validate(); Assert.That(target.Source, Does.Not.Contain("#main")); }
+        [TestCase("missing_library")]
+        [TestCase("missing_members")]
+        [TestCase("unknown_library")]
+        public void TargetRejectsIncompleteCapabilityDefinition(string defect)
+        {
+            var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+            if (defect == "missing_library") target.capabilities = target.capabilities.Where(item => item.library == "Odin Inspector").ToArray();
+            if (defect == "missing_members") target.capabilities[0].members = null;
+            if (defect == "unknown_library") target.capabilities[0].library = "Unrecognized tool";
+            Assert.Throws<InvalidOperationException>(() => target.Validate());
+        }
         [Test] public void OperationStoreRoundTripsAndTouchesOnlyLibrary()
         {
             string root = Path.Combine(Path.GetTempPath(), "bigbang_store_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);

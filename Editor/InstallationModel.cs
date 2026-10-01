@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -33,7 +34,11 @@ namespace Geurts.GameForge.BigBang.Editor
                 menuPath != "Tools/Geurts Game Forge/Game Forge God" ||
                 entryAssembly != "Geurts.GameForge.God.Editor" ||
                 entryType != "Geurts.GameForge.God.Editor.BrickManagerWindow" || entryMethod != "Open" ||
-                capabilities == null || capabilities.Length == 0)
+                capabilities == null || capabilities.Length == 0 ||
+                capabilities.Any(item => item == null || string.IsNullOrEmpty(item.assembly) || string.IsNullOrEmpty(item.type) ||
+                    item.members == null || item.members.Any(string.IsNullOrEmpty) ||
+                    item.library != "Odin Inspector" && item.library != "Quantum Console") ||
+                !capabilities.Any(item => item.library == "Odin Inspector") || !capabilities.Any(item => item.library == "Quantum Console"))
                 throw new InvalidOperationException("Unsupported BigBang installation definition. Reinstall the published BigBang package.");
         }
     }

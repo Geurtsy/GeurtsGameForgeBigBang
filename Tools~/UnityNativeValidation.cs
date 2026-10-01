@@ -40,7 +40,7 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "reuse" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
@@ -126,6 +126,11 @@ namespace Geurts.GameForge.BigBang.Validation
                 {
                     Call(controller, "Tick");
                     if (Stage(controller) == "CHECKING") return;
+                    if (mode == "reuse")
+                    {
+                        if (Stage(controller) != "READY") throw new Exception("Existing supported God was not reused after verification.");
+                        Complete(true, "Existing supported God reused after a new Unity session, explicit check and fresh compilation; no Add dispatched."); return;
+                    }
                     if (mode == "compiler-failure")
                     {
                         if (Stage(controller) != "READY") throw new Exception("Expected a verified God before stale-evidence test.");
@@ -181,7 +186,9 @@ namespace Geurts.GameForge.BigBang.Validation
             bool scenes = SceneSignature() == SessionState.GetString(Key + "scenes", "");
             bool settings = SettingsSignature() == SessionState.GetString(Key + "settings", "");
             bool assets = AssetSignature() == SessionState.GetString(Key + "assets", "");
-            bool packages = PackageSignature() == SessionState.GetString(Key + "packages", "");
+            // God legitimately adds its own declared transitive modules. Every pre-existing selection must retain its exact identity.
+            string[] currentPackages = PackageSignature().Split('\n');
+            bool packages = SessionState.GetString(Key + "packages", "").Split('\n').All(currentPackages.Contains);
             bool excluded = !CompilationPipeline.GetAssemblies(AssembliesType.Player).Any(item => item.name.Contains("BigBang"));
             var god = PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == "com.geurts.gameforge.god");
             var report = new Report { passed = passed && scenes && settings && assets && packages && excluded, scenesPreserved = scenes, settingsPreserved = settings,

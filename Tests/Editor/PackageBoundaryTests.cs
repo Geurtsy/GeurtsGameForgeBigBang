@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Compilation;
@@ -38,6 +39,39 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Directory.CreateDirectory(Path.Combine(root, "Library", "GeurtsGameForgeBigBang"));
             try { File.WriteAllText(Path.Combine(root, "Library", "GeurtsGameForgeBigBang", "operation.json"), "{\"schemaVersion\":99}"); Assert.Throws<IOException>(() => new OperationStore(root).Load()); }
             finally { Directory.Delete(root, true); }
+        }
+        [Test] public void CachedCompilationAndUnchangedImportRetainObservedEvidence()
+        {
+            WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN), "Reload must finish before ready.");
+                CompilationEvidence.Record.awaitingReload = false;
+                CompilationEvidence.InputsImported();
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(1));
+            });
+        }
+        [Test] public void ChangedInputsInvalidateSuccessfulLoadedEvidence()
+        {
+            WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
+                CompilationEvidence.Record.awaitingReload = false; CompilationEvidence.Record.inputHash = "different previous bytes";
+                CompilationEvidence.InputsImported();
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+            });
+        }
+        private static void JournalEvent(string method, object argument) => typeof(CompilationEvidence)
+            .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });
+        private static void WithJournal(Action assertion)
+        {
+            var field = typeof(CompilationEvidence).GetField("_record", BindingFlags.Static | BindingFlags.NonPublic);
+            var previous = CompilationEvidence.Record; field.SetValue(null, new CompilationRecord());
+            try { assertion(); }
+            finally { field.SetValue(null, previous); SessionState.SetString("Geurts.GameForge.BigBang.Compilation", JsonUtility.ToJson(previous)); }
         }
         [TestCase(INSTALL_STAGE.INSTALLING, "Installing God")]
         [TestCase(INSTALL_STAGE.VALIDATING, "Installed - validating")]

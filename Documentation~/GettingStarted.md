@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.2.3
+# Getting started with BigBang 0.2.4
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
@@ -6,7 +6,7 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.3`, the immutable release tag. The [0.2.3 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.3) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.4`, the immutable release tag. The [0.2.4 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.4) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](Validation.md) for the remaining coverage.

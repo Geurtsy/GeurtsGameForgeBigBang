@@ -1,6 +1,6 @@
 # Commandments handoff after God installation
 
-Applies to BigBang **0.2.3**, God **0.29.0** and Companion compatibility adapter **0.15.0**.
+Applies to BigBang **0.2.4**, God **0.29.0** and Companion compatibility adapter **0.15.0**.
 
 BigBang remains an independent initial installer. Resolve and freeze the compatible published God release, finish native UPM installation, and require fresh successful compilation/readback before enabling the existing **Open Game Forge God** menu handoff. Opening is explicit; failure to open God does not undo a successful installation.
 

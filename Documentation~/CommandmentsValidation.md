@@ -1,4 +1,4 @@
-# BigBang 0.2.3 Commandments handoff validation
+# BigBang 0.2.4 Commandments handoff validation
 
 The change is limited to handoff guidance and package documentation. All **90 BigBang tests pass** in the combined Windows Unity 6000.6.3f1 suite with God 0.29.0 and adapter 0.15.0. The complete suite passed 580 tests with six existing God scene/reparse skips. The assembly-boundary test still verifies no God, vendor, Input System, uGUI or TextMesh Pro assembly reference and no player assembly.
 

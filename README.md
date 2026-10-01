@@ -1,6 +1,6 @@
 # Geurts Game Forge BigBang
 
-Version **0.2.3**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) points to the service built into God 0.29.0.
+Version **0.2.4**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) points to the service built into God 0.29.0.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -12,6 +12,6 @@ Open **Tools > Geurts Game Forge > BigBang**. Opening the window displays local 
 
 BigBang owns initial installation only. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
-The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.3`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.3) includes the exact immutable commit URL. Git and access to this private repository are required.
+The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.4`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.4) includes the exact immutable commit URL. Git and access to this private repository are required.
 
 This release is a preview. Automated tests and native installation, recovery, handoff and removal checks are recorded separately from visual acceptance. The user explicitly skipped visual and keyboard checks for this work; their coverage remains incomplete. Commercial assets are acquired separately, and consumer installation remains manual.

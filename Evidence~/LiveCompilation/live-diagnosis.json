@@ -1,0 +1,18 @@
+{
+  "unity": "6000.6.3f1",
+  "project": "UNITY_TEST_GeurtsGameForge_BigBang",
+  "installedBigBang": "0.2.2",
+  "observedUtc": "2026-10-01T07:20:46.4642283Z",
+  "compilationState": "UNKNOWN",
+  "unityCompilerFailed": false,
+  "observedAssemblies": 174,
+  "running": false,
+  "awaitingReload": false,
+  "storedHashEmpty": true,
+  "currentHashEmpty": true,
+  "failure": "DirectoryNotFoundException while File.ReadAllBytes reads an existing input at the Windows 260-character path boundary.",
+  "relativeInput": "Library/PackageCache/com.unity.render-pipelines.universal@327d93d1cbc8/Runtime/RendererFeatures/ScreenSpaceReflectionRendererFeature/ScreenSpaceReflectionDepthNormalOnlyTransparentPass.cs",
+  "absolutePathLength": 260,
+  "fixedLiveInstallationVerified": false,
+  "liveInstallationStatus": "The user chose to update BigBang manually. Installed packages are unchanged; the fixed package has not been verified in the live project. The temporary diagnostic was removed."
+}

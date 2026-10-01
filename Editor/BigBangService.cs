@@ -12,6 +12,7 @@ namespace Geurts.GameForge.BigBang.Editor
     {
         private static double _nextPoll;
         private static bool _invalidated;
+        private static IReleaseResolver _resolver;
         internal static readonly InstallationController Controller;
         internal static readonly InstallationTarget Target;
         internal static readonly string InitializationError;
@@ -24,8 +25,10 @@ namespace Geurts.GameForge.BigBang.Editor
                 Target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText(path)); Target.Validate();
                 string session = SessionState.GetString("Geurts.GameForge.BigBang.Session", "");
                 if (string.IsNullOrEmpty(session)) { session = Guid.NewGuid().ToString("N"); SessionState.SetString("Geurts.GameForge.BigBang.Session", session); }
+                string projectRoot = Path.GetDirectoryName(Application.dataPath);
+                _resolver = new GitReleaseResolver(Target, projectRoot);
                 Controller = new InstallationController(Target, new UnityPackageAdapter(), new PrerequisiteChecker(),
-                    new OperationStore(Path.GetDirectoryName(Application.dataPath)), new GodHandoff(), session);
+                    new OperationStore(projectRoot), new GodHandoff(), session, _resolver);
                 CompilationEvidence.Changed += Invalidate;
                 EditorApplication.playModeStateChanged += PlayStateChanged;
                 EditorApplication.update += Update;
@@ -46,6 +49,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         private static void Unsubscribe()
         {
+            _resolver?.Dispose();
             CompilationEvidence.Changed -= Invalidate;
             EditorApplication.playModeStateChanged -= PlayStateChanged;
             EditorApplication.update -= Update;

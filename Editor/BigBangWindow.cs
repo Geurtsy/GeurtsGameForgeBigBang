@@ -13,6 +13,8 @@ namespace Geurts.GameForge.BigBang.Editor
         private Button _check, _install, _open, _import, _cancel;
         private IVisualElementScheduledItem _refresh;
         private string _localError;
+        private Label _target;
+        private TextField _pin;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
@@ -53,13 +55,8 @@ namespace Geurts.GameForge.BigBang.Editor
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
 
             var foundation = Card(scroll, "3. Install foundation");
-            var target = BigBangService.Target;
-            foundation.Add(Text("Supported God: " + (target?.version ?? "Unavailable") + ". Changing this target requires a newer BigBang release."));
-            if (target != null)
-            {
-                var pin = new TextField("Immutable God source") { value = target.Source, isReadOnly = true, multiline = true };
-                foundation.Add(pin);
-            }
+            _target = Text("Latest published God: Not checked. An explicit check reads the official Git repository."); foundation.Add(_target);
+            _pin = new TextField("Selected immutable God source") { isReadOnly = true, multiline = true }; foundation.Add(_pin);
             _installed = Text("Existing God: Not checked"); foundation.Add(_installed);
             _install = ActionButton(foundation, "Install God", () => BigBangService.Controller.Install()); _install.AddToClassList("forge-primary");
             _installReason = Text(""); foundation.Add(_installReason);
@@ -109,6 +106,10 @@ namespace Geurts.GameForge.BigBang.Editor
                 return;
             }
             var record = controller.Record; var readiness = controller.Readiness;
+            var selected = record.dispatched ? record.target : controller.SelectedRelease;
+            _target.text = selected == null ? "Latest published God: Not checked. Select Check prerequisites." :
+                "Selected God: " + selected.version + ". Installation keeps this exact commit fixed; future checks discover newer releases.";
+            _pin.value = selected?.Source ?? "";
             _status.text = StageLabel(record.stage);
             _status.style.color = record.stage == INSTALL_STAGE.READY ? BigBangEditorTheme.Green :
                 record.stage == INSTALL_STAGE.COMPILATION_FAILED || record.stage == INSTALL_STAGE.INSTALLATION_FAILED ? BigBangEditorTheme.Error :
@@ -125,7 +126,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _install.text = record.dispatched && record.stage != INSTALL_STAGE.READY ? "Retry God installation" : "Install God";
             _installReason.text = idle ? controller.InstallReason : busy;
             _openReason.text = idle ? controller.OpenReason : busy;
-            _cancel.SetEnabled(controller.Active && record.requestCompleted);
+            _cancel.SetEnabled(controller.Active && (record.requestCompleted || record.stage == INSTALL_STAGE.CHECKING));
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
         }

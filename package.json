@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.bigbang",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Geurts Game Forge BigBang",
   "description": "Independent Editor installer for prerequisites and a verified immutable God release. Requires Windows and Unity 6000.6.3f1. Commercial assets are acquired separately.",
   "unity": "6000.6",
@@ -10,7 +10,13 @@
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "author": { "name": "Geurts Game Forge", "url": "https://github.com/Geurtsy" },
-  "repository": { "type": "git", "url": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git" },
+  "author": {
+    "name": "Geurts Game Forge",
+    "url": "https://github.com/Geurtsy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git"
+  },
   "documentationUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang/blob/main/Documentation~/GettingStarted.md"
 }

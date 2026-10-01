@@ -1,3 +1,26 @@
+# BigBang 0.2.0 validation
+
+This preview adds fresh official-Git release discovery on each explicit Check and again before Install. Opening remains offline; a resolved version and commit are frozen before native UPM dispatch. Existing God installations are preserved. The user's instruction to skip visual checks continues to apply to this implementation; visual and keyboard acceptance remains incomplete.
+
+Baseline: Windows, Unity **6000.6.3f1**, Test Framework **1.8.0**, real licensed Odin **4.0.2.4** and Quantum Console **2.6.7**. The real repository currently selects God **0.27.0**, commit `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`.
+
+## Current release evidence
+
+The tested production revision is `513211a870cd7bbbcedeb428d643b96bfdad405c`. The [evidence manifest](../Evidence~/LatestGod/validation-manifest.json) binds reports to revisions and Editor/Tests tree hashes. Subsequent release edits contain documentation and evidence only.
+
+- **86 tests**, zero failures/skips in each of three isolated projects: clean absent dependencies, absent dependencies with stale `ODIN_INSPECTOR`, and real God/vendor imports. [Clean](../Evidence~/LatestGod/latest-86-clean-tests.xml), [stale symbol](../Evidence~/LatestGod/latest-86-stale-tests.xml), [populated](../Evidence~/LatestGod/latest-86-vendor-tests.xml).
+- [Real Git discovery and native installation](../Evidence~/LatestGod/latest-native-install-fixed.json) verified the current official tag's package manifest and exact commit, native UPM installation, reload recovery, successful compilation and the God entry point.
+- [Restart and handoff](../Evidence~/LatestGod/latest-native-handoff.json) verified the saved frozen target in a new Editor session and invoked Unity's supported menu API. This proves API execution, not rendered UI acceptance.
+- [Real Git launch failure](../Evidence~/LatestGod/latest-native-release-failure.json) at revision `a7d4cfd44a60a7c911fadb8544945bf0b1763038` blocked installation without falling back to the bundled profile. Only that isolated Editor process's PATH was temporarily changed and restored; credentials were preserved.
+- Native positive reports confirm scenes, settings, asset bytes and unrelated package selections were preserved, and BigBang is excluded from player compilation.
+- Package identity, module-only dependencies, Editor assembly independence, canonical theme parity, Unity-generated metadata and CRLF validation passed.
+
+The decision tests cover semantic tag ordering, annotated tags, malformed/prerelease tags, manifest identity/version checks, rejection of newer Unity requirements, simulated discovery of God 0.28.0, lookup failure after prior success, re-resolution before install, late cancellation, prerequisites/package changes during lookup and frozen target recovery. Real persistence tests cover Unity's inline-null serialization after checks/cancellation and preserve dispatched targets. An initial positive native attempt exposed that storage issue and failed before installation; it is not counted as a pass.
+
+The bundled 0.27.0 definition is a minimum capability/handoff profile, never an offline installation fallback. Later tags must pass metadata compatibility checks; successful compilation and the selected release's actual vendor APIs and supported entry point still gate readiness. Tests do not prove arbitrary future God/vendor releases or real authentication denial. No interactive acquisition, keyboard, visual, light-skin, scaling or docking checks were completed. The live consumer project and installed documentation remain unchanged; the user updates manually.
+
+## Previous release evidence
+
 # BigBang 0.1.0 validation
 
 The initial release is a preview. Automated and native API checks passed. The user explicitly instructed **"Skip the visual checks and continue"** on 1 October 2026. Visual and keyboard acceptance remains incomplete; this exception applies to 0.1.0 and does not relax future Forge UI standards.

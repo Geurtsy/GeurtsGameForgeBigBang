@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="86" result="Passed" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="1.0074973">
+  <test-suite type="TestSuite" id="1000" name="Clean" fullname="Clean" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="1.007497" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1097" name="Geurts.GameForge.BigBang.Editor.Tests.dll" fullname="C:/Users/david/.codex/tmp/bigbang-20261001/Clean/Library/ScriptAssemblies/Geurts.GameForge.BigBang.Editor.Tests.dll" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.995068" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60008" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1098" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.994587" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1099" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.994435" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1100" name="BigBang" fullname="Geurts.GameForge.BigBang" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.994329" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1101" name="Editor" fullname="Geurts.GameForge.BigBang.Editor" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.994195" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1102" name="Tests" fullname="Geurts.GameForge.BigBang.Editor.Tests" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.994029" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1001" name="InstallationControllerTests" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.083935" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1046" name="BusyCheckDoesNotSubmitUPM" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.BusyCheckDoesNotSubmitUPM" methodname="BusyCheckDoesNotSubmitUPM" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="219180448" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.013734" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1037" name="CancellationDoesNotClaimNativeCancellation" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.CancellationDoesNotClaimNativeCancellation" methodname="CancellationDoesNotClaimNativeCancellation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="990889602" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.003888" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1038" name="ClosingAWindowDoesNotLoseControllerOutcome" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ClosingAWindowDoesNotLoseControllerOutcome" methodname="ClosingAWindowDoesNotLoseControllerOutcome" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="691507344" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001637" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1018" name="CompatibleExistingGodIsReused" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.CompatibleExistingGodIsReused" methodname="CompatibleExistingGodIsReused" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="412419237" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000709" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1025" name="DifferentInstallationIsPreserved" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.005466" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1019" name="DifferentInstallationIsPreserved(&quot;Version&quot;,&quot;9.0.0&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Version&quot;,&quot;9.0.0&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1881861510" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000821" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1020" name="DifferentInstallationIsPreserved(&quot;Version&quot;,&quot;0.1.0&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Version&quot;,&quot;0.1.0&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1756489696" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000519" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1021" name="DifferentInstallationIsPreserved(&quot;Source&quot;,&quot;Local&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Source&quot;,&quot;Local&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="221934348" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000484" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1022" name="DifferentInstallationIsPreserved(&quot;Source&quot;,&quot;Embedded&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Source&quot;,&quot;Embedded&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="959949743" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000444" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1023" name="DifferentInstallationIsPreserved(&quot;Repository&quot;,&quot;https://github.com/other/god.git&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Repository&quot;,&quot;https://github.com/other/god.git&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="677462682" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000455" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1024" name="DifferentInstallationIsPreserved(&quot;Commit&quot;,&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(&quot;Commit&quot;,&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" methodname="DifferentInstallationIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1696284466" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000487" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1004" name="DuplicateChecksShareNativeRequest" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DuplicateChecksShareNativeRequest" methodname="DuplicateChecksShareNativeRequest" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="540949416" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000709" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1005" name="DuplicateInstallClicksDispatchOnce" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DuplicateInstallClicksDispatchOnce" methodname="DuplicateInstallClicksDispatchOnce" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1356445431" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000758" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1045" name="ExistingCompiledGodDoesNotRequestCompilation" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ExistingCompiledGodDoesNotRequestCompilation" methodname="ExistingCompiledGodDoesNotRequestCompilation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1730610756" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000545" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1013" name="FailedCompilationBlocksStaleCapabilities" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedCompilationBlocksStaleCapabilities" methodname="FailedCompilationBlocksStaleCapabilities" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="225735259" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001489" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1015" name="FailedInventoryDoesNotAuthorizeRetry" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedInventoryDoesNotAuthorizeRetry" methodname="FailedInventoryDoesNotAuthorizeRetry" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1259641037" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000676" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1007" name="FailedPersistencePreventsDispatch" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedPersistencePreventsDispatch" methodname="FailedPersistencePreventsDispatch" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="441341785" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000803" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1010" name="FreshSuccessfulCompileAndEntryAreRequired" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FreshSuccessfulCompileAndEntryAreRequired" methodname="FreshSuccessfulCompileAndEntryAreRequired" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1440553898" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.002968" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1040" name="HandoffFailureIsSeparateFromInstallationSuccess" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffFailureIsSeparateFromInstallationSuccess" methodname="HandoffFailureIsSeparateFromInstallationSuccess" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1408543689" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.002331" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1042" name="HandoffRechecksCompilationEvidence" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffRechecksCompilationEvidence" methodname="HandoffRechecksCompilationEvidence" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1844348928" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000669" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1041" name="HandoffRechecksCurrentGod" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffRechecksCurrentGod" methodname="HandoffRechecksCurrentGod" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="2060507958" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000712" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1026" name="InstalledPackageAppearingBeforeDispatchIsPreserved" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.InstalledPackageAppearingBeforeDispatchIsPreserved" methodname="InstalledPackageAppearingBeforeDispatchIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="907945948" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000673" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1006" name="IntentIsSavedBeforeDispatchAndTargetIsFrozen" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.IntentIsSavedBeforeDispatchAndTargetIsFrozen" methodname="IntentIsSavedBeforeDispatchAndTargetIsFrozen" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="2139472386" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001305" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1011" name="MissingEntryRemainsValidation" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.MissingEntryRemainsValidation" methodname="MissingEntryRemainsValidation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="2124867738" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001225" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1017" name="NativeSuccessWithoutRegisteredPackageRemainsUnknown" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NativeSuccessWithoutRegisteredPackageRemainsUnknown" methodname="NativeSuccessWithoutRegisteredPackageRemainsUnknown" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="733122484" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001116" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1014" name="NetworkFailureRetainsErrorUntilExplicitCheck" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NetworkFailureRetainsErrorUntilExplicitCheck" methodname="NetworkFailureRetainsErrorUntilExplicitCheck" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="184883434" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000990" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1036" name="NewSessionRequiresExplicitCheck" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NewSessionRequiresExplicitCheck" methodname="NewSessionRequiresExplicitCheck" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1476772787" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001444" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1003" name="NewSessionUsesItsOwnCompilationCounterAfterExplicitCheck" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NewSessionUsesItsOwnCompilationCounterAfterExplicitCheck" methodname="NewSessionUsesItsOwnCompilationCounterAfterExplicitCheck" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="507596353" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001152" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1002" name="OpeningPerformsNoRequests" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.OpeningPerformsNoRequests" methodname="OpeningPerformsNoRequests" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1703374467" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000564" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1033" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.006280" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1027" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;host&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;host&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1556584435" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000749" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1028" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;unity&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;unity&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="879053982" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000576" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1029" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;odin&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;odin&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="7871177" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000899" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1030" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;quantum&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;quantum&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="2142985500" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000917" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1031" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;busy&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;busy&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1084610087" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000954" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1032" name="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;compile&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(&quot;compile&quot;)" methodname="PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="487313867" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001004" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1008" name="ReadFailureBlocksInstallation" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadFailureBlocksInstallation" methodname="ReadFailureBlocksInstallation" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="985545304" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001700" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1044" name="ReadinessChecksDoNotRequestCompilationWithoutLibraries" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadinessChecksDoNotRequestCompilationWithoutLibraries" methodname="ReadinessChecksDoNotRequestCompilationWithoutLibraries" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1456162608" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.003738" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1012" name="ReadinessCompilationRequestedOnlyOnce" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadinessCompilationRequestedOnlyOnce" methodname="ReadinessCompilationRequestedOnlyOnce" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1854281298" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001115" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1034" name="ReloadNeverDuplicatesAdd" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReloadNeverDuplicatesAdd" methodname="ReloadNeverDuplicatesAdd" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1487938243" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001310" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1035" name="SameSessionReloadResumesObservedSuccess" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.SameSessionReloadResumesObservedSuccess" methodname="SameSessionReloadResumesObservedSuccess" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1927728778" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001671" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1009" name="SuccessfulAddAloneDoesNotMeanReady" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.SuccessfulAddAloneDoesNotMeanReady" methodname="SuccessfulAddAloneDoesNotMeanReady" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1914455269" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001403" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1016" name="UnknownDispatchRequiresInspectionBeforeRetry" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnknownDispatchRequiresInspectionBeforeRetry" methodname="UnknownDispatchRequiresInspectionBeforeRetry" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="2136578342" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001816" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1043" name="UnsupportedFrozenDefinitionBlocksRecovery" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnsupportedFrozenDefinitionBlocksRecovery" methodname="UnsupportedFrozenDefinitionBlocksRecovery" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="459317972" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001682" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1039" name="VerificationCanStopWithoutRemovingGod" fullname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.VerificationCanStopWithoutRemovingGod" methodname="VerificationCanStopWithoutRemovingGod" classname="Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests" runstate="Runnable" seed="1700854992" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.002073" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1047" name="PackageBoundaryTests" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.880614" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-suite type="ParameterizedMethod" id="1069" name="AllMaterialStatesHaveWrittenLabels" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.001577" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1063" name="AllMaterialStatesHaveWrittenLabels(INSTALLING,&quot;Installing God&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLING,&quot;Installing God&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="615734552" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000471" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1064" name="AllMaterialStatesHaveWrittenLabels(VALIDATING,&quot;Installed - validating&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(VALIDATING,&quot;Installed - validating&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1243987075" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000099" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1065" name="AllMaterialStatesHaveWrittenLabels(COMPILATION_FAILED,&quot;Installed - compilation failed&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(COMPILATION_FAILED,&quot;Installed - compilation failed&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1140101752" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000060" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1066" name="AllMaterialStatesHaveWrittenLabels(INSTALLATION_FAILED,&quot;Installation failed&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLATION_FAILED,&quot;Installation failed&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1575555722" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000068" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1067" name="AllMaterialStatesHaveWrittenLabels(UNKNOWN,&quot;Outcome unknown - check required&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(UNKNOWN,&quot;Outcome unknown - check required&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="670981342" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000071" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1068" name="AllMaterialStatesHaveWrittenLabels(READY,&quot;God ready&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(READY,&quot;God ready&quot;)" methodname="AllMaterialStatesHaveWrittenLabels" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1765368997" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.000054" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1048" name="AssemblyIsEditorOnlyAndIndependent" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AssemblyIsEditorOnlyAndIndependent" methodname="AssemblyIsEditorOnlyAndIndependent" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1064587354" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.030485" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1061" name="CachedCompilationAndUnchangedImportRetainObservedEvidence" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.CachedCompilationAndUnchangedImportRetainObservedEvidence" methodname="CachedCompilationAndUnchangedImportRetainObservedEvidence" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1904198336" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:22Z" duration="0.380292" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1062" name="ChangedInputsInvalidateSuccessfulLoadedEvidence" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedInputsInvalidateSuccessfulLoadedEvidence" methodname="ChangedInputsInvalidateSuccessfulLoadedEvidence" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="820999373" result="Passed" start-time="2026-10-01 05:06:22Z" end-time="2026-10-01 05:06:23Z" duration="0.368457" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1060" name="MalformedOperationIsRejected" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MalformedOperationIsRejected" methodname="MalformedOperationIsRejected" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="903440438" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.012504" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1054" name="OperationStoreRoundTripsAndTouchesOnlyLibrary" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.OperationStoreRoundTripsAndTouchesOnlyLibrary" methodname="OperationStoreRoundTripsAndTouchesOnlyLibrary" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1847354076" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.015809" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1058" name="ReadOnlyCheckSurvivesRealStorageAndEditorRestart" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.056331" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1055" name="ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CHECKING)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CHECKING)" methodname="ReadOnlyCheckSurvivesRealStorageAndEditorRestart" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="198637252" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.016512" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1056" name="ReadOnlyCheckSurvivesRealStorageAndEditorRestart(UNKNOWN)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(UNKNOWN)" methodname="ReadOnlyCheckSurvivesRealStorageAndEditorRestart" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1301826063" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.011323" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1057" name="ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CANCELLED)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CANCELLED)" methodname="ReadOnlyCheckSurvivesRealStorageAndEditorRestart" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1276658801" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.008888" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1059" name="RealStoragePreservesFrozenDispatchedTarget" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.RealStoragePreservesFrozenDispatchedTarget" methodname="RealStoragePreservesFrozenDispatchedTarget" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="159228366" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.010227" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1049" name="TargetIsImmutableAndOfficial" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetIsImmutableAndOfficial" methodname="TargetIsImmutableAndOfficial" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1426779163" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000705" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1053" name="TargetRejectsIncompleteCapabilityDefinition" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.002200" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1050" name="TargetRejectsIncompleteCapabilityDefinition(&quot;missing_library&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(&quot;missing_library&quot;)" methodname="TargetRejectsIncompleteCapabilityDefinition" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="243914361" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000913" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1051" name="TargetRejectsIncompleteCapabilityDefinition(&quot;missing_members&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(&quot;missing_members&quot;)" methodname="TargetRejectsIncompleteCapabilityDefinition" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="1532119709" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000393" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1052" name="TargetRejectsIncompleteCapabilityDefinition(&quot;unknown_library&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(&quot;unknown_library&quot;)" methodname="TargetRejectsIncompleteCapabilityDefinition" classname="Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests" runstate="Runnable" seed="789232316" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000327" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                </test-suite>
+                <test-suite type="TestFixture" id="1070" name="ReleaseResolutionTests" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.028066" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1079" name="CancelDuringInstallResolutionCannotDispatch" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelDuringInstallResolutionCannotDispatch" methodname="CancelDuringInstallResolutionCannotDispatch" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="2100938562" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001540" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1078" name="CancelledSuccessfulResolutionCannotDispatchOrStartInventory" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelledSuccessfulResolutionCannotDispatchOrStartInventory" methodname="CancelledSuccessfulResolutionCannotDispatchOrStartInventory" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="514245723" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000770" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1072" name="CheckResolvesBeforeInventoryAndCoalescesClicks" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CheckResolvesBeforeInventoryAndCoalescesClicks" methodname="CheckResolvesBeforeInventoryAndCoalescesClicks" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1236838021" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000808" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1073" name="FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget" methodname="FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="476949931" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000868" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1075" name="InstallReleaseFailureDispatchesNothing" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallReleaseFailureDispatchesNothing" methodname="InstallReleaseFailureDispatchesNothing" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="816009114" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000861" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1074" name="InstallResolvesAgainAndFreezesNewReleaseBeforeDispatch" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallResolvesAgainAndFreezesNewReleaseBeforeDispatch" methodname="InstallResolvesAgainAndFreezesNewReleaseBeforeDispatch" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1382309829" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001298" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1096" name="MissingUnityBaselineFailsClosed" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MissingUnityBaselineFailsClosed" methodname="MissingUnityBaselineFailsClosed" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1017659520" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001132" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1093" name="NewerUnityBaselineIsNotSelected" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.002268" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1090" name="NewerUnityBaselineIsNotSelected(&quot;6000.7&quot;,&quot;1f1&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(&quot;6000.7&quot;,&quot;1f1&quot;)" methodname="NewerUnityBaselineIsNotSelected" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="2068876313" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000798" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1091" name="NewerUnityBaselineIsNotSelected(&quot;6000.6&quot;,&quot;4f1&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(&quot;6000.6&quot;,&quot;4f1&quot;)" methodname="NewerUnityBaselineIsNotSelected" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1435437180" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000541" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1092" name="NewerUnityBaselineIsNotSelected(&quot;6000.6&quot;,&quot;3f2&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(&quot;6000.6&quot;,&quot;3f2&quot;)" methodname="NewerUnityBaselineIsNotSelected" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="315225620" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000441" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1071" name="OpeningDoesNotResolveOrAuthorizeBundledTarget" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.OpeningDoesNotResolveOrAuthorizeBundledTarget" methodname="OpeningDoesNotResolveOrAuthorizeBundledTarget" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1483638445" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000545" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1076" name="PackageAppearingDuringRemoteCheckIsPreserved" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PackageAppearingDuringRemoteCheckIsPreserved" methodname="PackageAppearingDuringRemoteCheckIsPreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="220656746" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000959" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1083" name="PeeledCommitSurvivesReorderedRefOutput" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PeeledCommitSurvivesReorderedRefOutput" methodname="PeeledCommitSurvivesReorderedRefOutput" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="468221601" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001819" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1077" name="PrerequisiteLossDuringResolutionPreventsDispatch" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PrerequisiteLossDuringResolutionPreventsDispatch" methodname="PrerequisiteLossDuringResolutionPreventsDispatch" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="2143098011" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000995" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1080" name="ReloadCannotRestartReleaseResolutionOrAdd" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadCannotRestartReleaseResolutionOrAdd" methodname="ReloadCannotRestartReleaseResolutionOrAdd" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="2023338340" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.002649" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1081" name="ReloadKeepsTheActuallyInstalledFrozenRelease" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadKeepsTheActuallyInstalledFrozenRelease" methodname="ReloadKeepsTheActuallyInstalledFrozenRelease" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="977355968" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001835" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1089" name="RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile" methodname="RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="509175537" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001306" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1082" name="TagsSortSemanticallyAndUsePeeledCommit" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagsSortSemanticallyAndUsePeeledCommit" methodname="TagsSortSemanticallyAndUsePeeledCommit" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1917937353" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001192" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1094" name="TagVersionMismatchFailsClosed" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagVersionMismatchFailsClosed" methodname="TagVersionMismatchFailsClosed" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1308225196" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000738" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1088" name="UnreleasedOrMalformedRefsCannotBecomeTargets" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.003454" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1084" name="UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;main&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;main&quot;)" methodname="UnreleasedOrMalformedRefsCannotBecomeTargets" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="234137866" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.001145" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1085" name="UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v1.0&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v1.0&quot;)" methodname="UnreleasedOrMalformedRefsCannotBecomeTargets" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="339500673" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000635" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1086" name="UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v1.0.0-rc.1&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v1.0.0-rc.1&quot;)" methodname="UnreleasedOrMalformedRefsCannotBecomeTargets" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="256993445" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000489" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1087" name="UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v9999999999999999.0.0&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(&quot;v9999999999999999.0.0&quot;)" methodname="UnreleasedOrMalformedRefsCannotBecomeTargets" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="235308705" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000489" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1095" name="WrongPackageFailsClosed" fullname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.WrongPackageFailsClosed" methodname="WrongPackageFailsClosed" classname="Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests" runstate="Runnable" seed="1110848189" result="Passed" start-time="2026-10-01 05:06:23Z" end-time="2026-10-01 05:06:23Z" duration="0.000648" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:\Users\david\.codex\tmp\bigbang-20261001\latest-86-clean-tests.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

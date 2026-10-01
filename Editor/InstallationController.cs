@@ -6,7 +6,10 @@ namespace Geurts.GameForge.BigBang.Editor
     /// <summary>Owns one serialized install, including reload recovery and explicit retry eligibility.</summary>
     internal sealed class InstallationController
     {
-        private readonly InstallationTarget _release;
+        private InstallationTarget _release;
+        private readonly IReleaseResolver _resolver;
+        private bool _releaseKnown, _installAfterResolution, _resolutionCancelled;
+        internal InstallationTarget SelectedRelease => _releaseKnown ? _release : null;
         private readonly IPackageAdapter _packages;
         private readonly IReadinessProbe _probe;
         private readonly IOperationStore _store;
@@ -17,11 +20,12 @@ namespace Geurts.GameForge.BigBang.Editor
         internal Readiness Readiness { get; private set; }
         internal InstalledGod Installed { get; private set; }
         internal string StorageError { get; private set; }
-        internal bool Active => _packages.Busy || Record.stage == INSTALL_STAGE.INSTALLING || Record.stage == INSTALL_STAGE.VALIDATING;
+        internal bool Active => (_resolver?.Busy ?? false) || _packages.Busy || Record.stage == INSTALL_STAGE.INSTALLING || Record.stage == INSTALL_STAGE.VALIDATING;
         internal string InstallReason => !string.IsNullOrEmpty(StorageError) ? StorageError :
             Active ? "Wait for the current operation. Closing the window does not cancel Unity's request." :
             !Record.inventoryKnown ? "Select Check prerequisites to inspect the installed packages first." :
             Installed != null ? "God is already installed. BigBang preserves its version and source." :
+            !_releaseKnown ? "Select Check prerequisites to resolve the latest published God release from its official Git repository." :
             Readiness?.BlockReason ?? "Select Check prerequisites.";
         internal bool CanInstall => string.IsNullOrEmpty(InstallReason);
         internal string OpenReason => Record.stage != INSTALL_STAGE.READY ? "God must pass installation and compilation verification first." :
@@ -29,10 +33,10 @@ namespace Geurts.GameForge.BigBang.Editor
         internal bool CanOpen => string.IsNullOrEmpty(OpenReason);
 
         internal InstallationController(InstallationTarget release, IPackageAdapter packages, IReadinessProbe probe,
-            IOperationStore store, IGodHandoff handoff, string session)
+            IOperationStore store, IGodHandoff handoff, string session, IReleaseResolver resolver = null)
         {
             release.Validate(); _release = release.Freeze(); _packages = packages; _probe = probe;
-            _store = store; _handoff = handoff; _session = session;
+            _store = store; _handoff = handoff; _session = session; _resolver = resolver; _releaseKnown = resolver == null;
             try { Record = store.Load(); }
             catch (Exception exception) { StorageError = "Operation state could not be read. " + exception.Message; }
             Record = Record ?? new OperationRecord { stage = INSTALL_STAGE.NOT_CHECKED, session = session };
@@ -44,6 +48,8 @@ namespace Geurts.GameForge.BigBang.Editor
                 if (Record.stage != INSTALL_STAGE.NOT_CHECKED)
                     SetLocal(INSTALL_STAGE.UNKNOWN, "Previous Unity session: select Check prerequisites to reconcile the interrupted or saved outcome.");
             }
+            else if (Record.stage == INSTALL_STAGE.CHECKING)
+                SetLocal(INSTALL_STAGE.UNKNOWN, "Release check interrupted by reload. Select Check prerequisites; no installation was dispatched.");
             else if (Record.stage == INSTALL_STAGE.INSTALLING || Record.stage == INSTALL_STAGE.VALIDATING)
             {
                 // A reload never re-submits an Add. Only an observed success can resume validation locally.
@@ -55,7 +61,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void Check()
         {
-            if (_packages.Busy || !string.IsNullOrEmpty(StorageError)) return;
+            if (_packages.Busy || (_resolver?.Busy ?? false) || !string.IsNullOrEmpty(StorageError)) return;
             Readiness = _probe.Inspect(Target);
             if (!string.IsNullOrEmpty(Readiness.BusyReason)) { Record.message = Readiness.BusyReason; return; }
             // Compilation serials belong to one Unity launch; an old session's counter cannot gate this launch.
@@ -63,13 +69,37 @@ namespace Geurts.GameForge.BigBang.Editor
             if (Record.session != _session) Record.compilationAtStart = -1;
             Record.session = _session; Record.compilationRequested = false;
             Record.inventoryKnown = false; _resumeVerification = false;
-            try { _packages.List(); _listing = true; Set(INSTALL_STAGE.CHECKING, "Checking local Unity Package Manager state."); }
+            try
+            {
+                if (_resolver != null) { Resolve(false); return; }
+                ListPackages();
+            }
             catch (Exception exception) { FailUnknown(exception.Message); }
+        }
+
+        private void ListPackages()
+        { _packages.List(); _listing = true; Set(INSTALL_STAGE.CHECKING, "Checking local Unity Package Manager state."); }
+
+        private void Resolve(bool install)
+        {
+            _releaseKnown = false; _installAfterResolution = install; _resolutionCancelled = false;
+            Set(INSTALL_STAGE.CHECKING, "Checking the latest published compatible God release in its official Git repository.");
+            _resolver.Begin();
         }
 
         internal void Install()
         {
             if (!CanInstall) return;
+            if (_resolver != null)
+            {
+                try { Resolve(true); } catch (Exception exception) { FailUnknown(exception.Message); }
+                return;
+            }
+            DispatchInstall();
+        }
+
+        private void DispatchInstall()
+        {
             Readiness = _probe.Inspect(_release);
             Installed = _packages.ReadLocal();
             if (Installed != null) { Reconcile(); return; }
@@ -95,6 +125,15 @@ namespace Geurts.GameForge.BigBang.Editor
 
         private void TickCore()
         {
+            if (_resolver != null && _resolver.Poll(out ReleaseResult release))
+            {
+                if (_resolutionCancelled) { _resolutionCancelled = false; return; }
+                if (!string.IsNullOrEmpty(release.Error) || release.Target == null)
+                { _releaseKnown = false; _installAfterResolution = false; FailUnknown(release.Error ?? "No verified God release available."); return; }
+                release.Target.Validate(); _release = release.Target.Freeze(); _releaseKnown = true;
+                if (_installAfterResolution) { _installAfterResolution = false; DispatchInstall(); }
+                else ListPackages();
+            }
             if (_packages.Poll(out PackageResult result))
             {
                 if (_listing)
@@ -129,7 +168,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (Installed != null && !Installed.Matches(Target))
             {
                 _resumeVerification = false;
-                Set(INSTALL_STAGE.EXISTING_UNSUPPORTED, "Existing God preserved: " + Installed.Description + ". BigBang supports " + Target.version + " at its published pin. Reconcile through God or Unity Package Manager manually.");
+                Set(INSTALL_STAGE.EXISTING_UNSUPPORTED, "Existing God preserved: " + Installed.Description + ". Selected God release: " + Target.version + ". Reconcile through God or Unity Package Manager manually.");
                 return;
             }
             if (Installed == null)
@@ -198,6 +237,11 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void Cancel()
         {
+            if (_resolver?.Busy ?? false)
+            {
+                _resolver.Cancel(); _resolutionCancelled = true; _installAfterResolution = false; _releaseKnown = false;
+                Set(INSTALL_STAGE.CANCELLED, "Release check stopped. No God installation was dispatched."); return;
+            }
             if (_packages.Busy || Record.dispatched && !Record.requestCompleted)
             { Record.message = "Unity's active native request cannot be cancelled by BigBang. Select Check prerequisites after it finishes."; Persist(); return; }
             _resumeVerification = false;

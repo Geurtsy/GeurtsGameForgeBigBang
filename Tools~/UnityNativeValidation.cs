@@ -40,7 +40,7 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
@@ -131,12 +131,25 @@ namespace Geurts.GameForge.BigBang.Validation
                     if (state == "FAILED") throw new Exception("Fresh readiness compilation failed: " + Value(readiness, "CompileDetails"));
                     if (state != "SUCCEEDED") return;
                     if (!(bool)Value(readiness, "Odin") || !(bool)Value(readiness, "Quantum")) throw new Exception(Value(readiness, "OdinDetails") + " / " + Value(readiness, "QuantumDetails"));
+                    if (mode == "release-failure")
+                    {
+                        SessionState.SetString(Key + "originalPath", Environment.GetEnvironmentVariable("PATH") ?? "");
+                        Environment.SetEnvironmentVariable("PATH", "");
+                    }
                     SessionState.SetString(Key + "phase", "check"); Call(controller, "Check"); return;
                 }
                 if (phase == "check")
                 {
                     Call(controller, "Tick");
                     if (Stage(controller) == "CHECKING" || Stage(controller) == "VALIDATING") return;
+                    if (mode == "release-failure")
+                    {
+                        if (Stage(controller) != "UNKNOWN" || (bool)Value(controller, "CanInstall") ||
+                            (bool)Value(Value(controller, "Record"), "dispatched") || Value(controller, "SelectedRelease") != null ||
+                            PackageInfo.GetAllRegisteredPackages().Any(item => item.name == "com.geurts.gameforge.god"))
+                            throw new Exception("A failed real Git check authorized or installed a fallback target.");
+                        Complete(true, "A real Git launch failure blocked installation, retained its error and did not use the bundled profile as a target."); return;
+                    }
                     if (mode == "reuse")
                     {
                         if (Stage(controller) != "READY") throw new Exception("Existing supported God was not reused after verification.");
@@ -204,6 +217,8 @@ namespace Geurts.GameForge.BigBang.Validation
         { public bool passed, scenesPreserved, settingsPreserved, assetsPreserved, unrelatedPackagesPreserved, playerExcluded; public string unity, mode, message, godVersion, godCommit, godSource; }
         private static void Complete(bool passed, string message)
         {
+            string originalPath = SessionState.GetString(Key + "originalPath", "");
+            if (!string.IsNullOrEmpty(originalPath)) { Environment.SetEnvironmentVariable("PATH", originalPath); SessionState.EraseString(Key + "originalPath"); }
             bool scenes = SceneSignature() == SessionState.GetString(Key + "scenes", "");
             bool settings = SettingsSignature() == SessionState.GetString(Key + "settings", "");
             bool assets = AssetSignature() == SessionState.GetString(Key + "assets", "");

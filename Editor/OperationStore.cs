@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -38,6 +39,15 @@ namespace Geurts.GameForge.BigBang.Editor
             OperationRecord record = JsonUtility.FromJson<OperationRecord>(json);
             if (record == null || record.schemaVersion != 1 || !Enum.IsDefined(typeof(INSTALL_STAGE), record.stage))
                 throw new IOException("Malformed or unsupported saved BigBang operation.");
+            // Unity serializes a null inline class as an empty object. A read-only check has no target.
+            InstallationTarget target = record.target;
+            if (!record.dispatched && target != null && target.schemaVersion == 0 &&
+                new[] { target.packageId, target.version, target.repository, target.commit, target.unity,
+                    target.menuPath, target.entryAssembly, target.entryType, target.entryMethod,
+                    target.testedOdin, target.testedQuantumConsole }.All(string.IsNullOrEmpty) &&
+                (target.capabilities == null || target.capabilities.Length == 0)) record.target = null;
+            if (record.dispatched && record.target == null) throw new IOException("Dispatched operation has no frozen target.");
+            record.target?.Validate();
             return record;
         }
         public void Save(OperationRecord record)

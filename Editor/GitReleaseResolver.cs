@@ -1,0 +1,190 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace Geurts.GameForge.BigBang.Editor
+{
+    internal sealed class ReleaseResult
+    {
+        internal InstallationTarget Target;
+        internal string Error;
+    }
+    internal interface IReleaseResolver : IDisposable
+    {
+        bool Busy { get; }
+        void Begin();
+        bool Poll(out ReleaseResult result);
+        void Cancel();
+    }
+
+    /// <summary>Reads stable release tags from the official repository only after an explicit action.</summary>
+    internal sealed class GitReleaseResolver : IReleaseResolver
+    {
+        internal sealed class ReleaseTag
+        {
+            internal string Name, Commit;
+            internal Version Version;
+        }
+        [Serializable] private sealed class Manifest { public string name, version, unity, unityRelease; }
+        private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
+        private readonly InstallationTarget _profile;
+        private readonly string _root;
+        private CancellationTokenSource _cancellation;
+        private Task<Snapshot> _task;
+        private ReleaseTag[] _tags;
+        private int _index;
+        private string _cache;
+        private readonly object _processLock = new object();
+        private Process _process;
+        public bool Busy => _task != null;
+
+        internal GitReleaseResolver(InstallationTarget profile, string projectRoot)
+        { _profile = profile.Freeze(); _root = Path.GetFullPath(projectRoot); }
+
+        /// <summary>Starts an explicit repository read; never submits a package installation.</summary>
+        public void Begin()
+        {
+            if (Busy) throw new InvalidOperationException("A God release check is already running.");
+            _cancellation = new CancellationTokenSource(); _index = 0;
+            _cache = Path.Combine(_root, "Library", "GeurtsGameForgeBigBang", "ReleaseCache", Guid.NewGuid().ToString("N"));
+            ValidateCachePath();
+            _task = Task.Run(() =>
+            {
+                string refs = Git("ls-remote", "--tags", _profile.repository);
+                _tags = ParseTags(refs).Where(tag => tag.Version >= Version.Parse(_profile.version)).ToArray();
+                if (_tags.Length == 0) throw new IOException("No supported stable God release tags were found.");
+                ValidateCachePath(); Directory.CreateDirectory(_cache); ValidateCachePath();
+                Git("init", "--bare", _cache);
+                return Fetch(_tags[0]);
+            });
+        }
+
+        /// <summary>Returns a verified release or a visible failure on the Editor thread.</summary>
+        public bool Poll(out ReleaseResult result)
+        {
+            result = null;
+            if (_task == null || !_task.IsCompleted) return false;
+            Task<Snapshot> completed = _task; _task = null;
+            try
+            {
+                Snapshot snapshot = completed.GetAwaiter().GetResult();
+                if (!TryTarget(snapshot.Tag, snapshot.Manifest, _profile, out InstallationTarget target))
+                {
+                    if (++_index >= _tags.Length) throw new IOException("No published God release supports Unity 6000.6.3f1 and this API profile.");
+                    _task = Task.Run(() => Fetch(_tags[_index])); return false;
+                }
+                result = new ReleaseResult { Target = target };
+            }
+            catch (Exception exception) { result = new ReleaseResult { Error = "God release check failed. " + exception.Message + " Check Git access, then check again. No bundled or cached target will be installed." }; }
+            _cancellation.Dispose(); _cancellation = null;
+            return true;
+        }
+
+        private Snapshot Fetch(ReleaseTag tag)
+        {
+            Git("-C", _cache, "fetch", "--depth=1", "--no-tags", _profile.repository, "refs/tags/" + tag.Name);
+            string fetched = Git("-C", _cache, "rev-parse", "FETCH_HEAD^{commit}").Trim();
+            if (fetched != tag.Commit) throw new IOException("The release tag changed during verification. Check again before installing.");
+            return new Snapshot { Tag = tag, Manifest = Git("-C", _cache, "show", tag.Commit + ":package.json") };
+        }
+
+        internal static ReleaseTag[] ParseTags(string refs)
+        {
+            var tags = new Dictionary<string, ReleaseTag>(StringComparer.Ordinal);
+            foreach (string line in (refs ?? "").Split('\n'))
+            {
+                Match match = Regex.Match(line.Trim(), @"^(?<hash>[a-f0-9]{40})\s+refs/tags/(?<name>v(?<version>\d+\.\d+\.\d+))(?<peeled>\^\{\})?$");
+                if (!match.Success || !Version.TryParse(match.Groups["version"].Value, out Version version)) continue;
+                string name = match.Groups["name"].Value;
+                if (!tags.ContainsKey(name) || match.Groups["peeled"].Success)
+                    tags[name] = new ReleaseTag { Name = name, Version = version, Commit = match.Groups["hash"].Value };
+            }
+            return tags.Values.OrderByDescending(tag => tag.Version).ToArray();
+        }
+
+        internal static bool TryTarget(ReleaseTag tag, string json, InstallationTarget profile, out InstallationTarget target)
+        {
+            target = null;
+            Manifest manifest = JsonUtility.FromJson<Manifest>(json);
+            if (manifest == null || manifest.name != profile.packageId || manifest.version != tag.Version.ToString())
+                throw new IOException("The published God tag and package identity/version do not match.");
+            if (!Version.TryParse(manifest.unity, out Version minimum)) throw new IOException("God's manifest has no valid Unity baseline.");
+            if (minimum > new Version(6000, 6)) return false;
+            if (minimum == new Version(6000, 6))
+            {
+                Match patch = Regex.Match(manifest.unityRelease ?? "", @"^(\d+)f(\d+)$");
+                if (!patch.Success) throw new IOException("God's manifest has no supported stable Unity patch.");
+                if (!int.TryParse(patch.Groups[1].Value, out int number) || !int.TryParse(patch.Groups[2].Value, out int revision) || number > 3 || number == 3 && revision > 1) return false;
+            }
+            target = profile.Freeze(); target.version = manifest.version; target.commit = tag.Commit; target.Validate();
+            return true;
+        }
+
+        private string Git(params string[] arguments)
+        {
+            _cancellation.Token.ThrowIfCancellationRequested(); ValidateCachePath();
+            var start = new ProcessStartInfo("git", string.Join(" ", arguments.Select(value => "\"" + value + "\"")))
+            { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
+                RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = _root };
+            start.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0";
+            using (var process = Process.Start(start))
+            {
+                if (process == null) throw new IOException("Git could not start. Install Git for Windows and restart Unity.");
+                lock (_processLock)
+                {
+                    _process = process;
+                    if (_cancellation.IsCancellationRequested && !process.HasExited) process.Kill();
+                }
+                try
+                {
+                Task<string> output = process.StandardOutput.ReadToEndAsync(), error = process.StandardError.ReadToEndAsync();
+                var timer = Stopwatch.StartNew();
+                while (!process.WaitForExit(100))
+                    if (_cancellation.IsCancellationRequested || timer.Elapsed.TotalSeconds > 90)
+                    { process.Kill(); process.WaitForExit(); throw new IOException("Git release check cancelled or timed out."); }
+                string stdout = output.GetAwaiter().GetResult(), stderr = error.GetAwaiter().GetResult();
+                if (process.ExitCode != 0) throw new IOException("Git returned " + process.ExitCode + ": " + stderr.Substring(0, Math.Min(stderr.Length, 2048)));
+                return stdout;
+                }
+                finally { lock (_processLock) { if (_process == process) _process = null; } }
+            }
+        }
+
+        private void ValidateCachePath()
+        {
+            if (!_cache.StartsWith(_root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || _cache.Contains('"'))
+                throw new IOException("Invalid release cache path.");
+            string path = _cache;
+            while (path != null)
+            {
+                if ((Directory.Exists(path) || File.Exists(path)) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+                    throw new IOException("God release cache refuses reparse points.");
+                if (string.Equals(path, _root, StringComparison.OrdinalIgnoreCase)) break;
+                path = Path.GetDirectoryName(path);
+            }
+        }
+        /// <summary>Cancels the read and terminates only its owned Git process.</summary>
+        public void Cancel()
+        {
+            _cancellation?.Cancel();
+            lock (_processLock)
+            {
+                try { if (_process != null && !_process.HasExited) _process.Kill(); }
+                catch (InvalidOperationException) { /* The owned process already exited. */ }
+            }
+        }
+        /// <summary>Stops owned work before an Editor reload or shutdown.</summary>
+        public void Dispose()
+        {
+            Cancel();
+            _task?.ContinueWith(completed => { var ignored = completed.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
+        }
+    }
+}

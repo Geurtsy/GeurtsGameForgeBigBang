@@ -1,0 +1,28 @@
+{
+  "package": "com.geurts.gameforge.bigbang",
+  "version": "0.2.0",
+  "verifiedUtc": "2026-10-01T05:11:18.4261360Z",
+  "unity": "6000.6.3f1",
+  "testFramework": "1.8.0",
+  "finalTestedProductionCommit": "513211a870cd7bbbcedeb428d643b96bfdad405c",
+  "editorTree": "ab89036a92806acce51df3e6d0c45b167205fde8",
+  "testsTree": "a1b1b4e9e080d166c1b342eb0c7f4ef81f806e91",
+  "godVersion": "0.27.0",
+  "godCommit": "3f3c7795ecf01202ec97fcb91ec0db910adbeb2b",
+  "testsPerEnvironment": 86,
+  "finalReports": [
+    "latest-86-clean-tests.xml",
+    "latest-86-stale-tests.xml",
+    "latest-86-vendor-tests.xml",
+    "latest-native-install-fixed.json",
+    "latest-native-handoff.json"
+  ],
+  "earlierReports": [
+    {
+      "revision": "a7d4cfd44a60a7c911fadb8544945bf0b1763038",
+      "file": "latest-native-release-failure.json"
+    }
+  ],
+  "visualAcceptance": "Skipped at explicit user direction; coverage incomplete",
+  "consumerChanged": false
+}

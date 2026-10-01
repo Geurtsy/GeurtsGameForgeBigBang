@@ -125,7 +125,7 @@ namespace Geurts.GameForge.BigBang.Validation
                 if (phase == "check")
                 {
                     Call(controller, "Tick");
-                    if (Stage(controller) == "CHECKING") return;
+                    if (Stage(controller) == "CHECKING" || Stage(controller) == "VALIDATING") return;
                     if (mode == "reuse")
                     {
                         if (Stage(controller) != "READY") throw new Exception("Existing supported God was not reused after verification.");

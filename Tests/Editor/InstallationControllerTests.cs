@@ -37,6 +37,15 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         }
 
         [Test] public void OpeningPerformsNoRequests() { Assert.That(_packages.Adds + _packages.Lists + _probe.Compiles + _handoff.Opens, Is.Zero); Assert.That(_controller.CanInstall, Is.False); }
+        [Test] public void NewSessionUsesItsOwnCompilationCounterAfterExplicitCheck()
+        {
+            _store.Saved = new OperationRecord { session = "previous", stage = INSTALL_STAGE.READY, target = _target.Freeze(),
+                dispatched = true, requestCompleted = true, requestSucceeded = true, compilationAtStart = 40 };
+            _probe.Value.CompilationSerial = 1; _controller = Create("new_session");
+            Assert.That(_controller.CanOpen, Is.False);
+            Check(God());
+            Assert.That(_controller.CanOpen, Is.True); Assert.That(_packages.Adds, Is.Zero);
+        }
         [Test] public void DuplicateChecksShareNativeRequest() { _controller.Check(); _controller.Check(); Assert.That(_packages.Lists, Is.EqualTo(1)); }
         [Test] public void DuplicateInstallClicksDispatchOnce() { Check(); _controller.Install(); _controller.Install(); Assert.That(_packages.Adds, Is.EqualTo(1)); }
         [Test] public void IntentIsSavedBeforeDispatchAndTargetIsFrozen()

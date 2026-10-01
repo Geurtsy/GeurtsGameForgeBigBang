@@ -58,6 +58,9 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_packages.Busy || !string.IsNullOrEmpty(StorageError)) return;
             Readiness = _probe.Inspect(Target);
             if (!string.IsNullOrEmpty(Readiness.BusyReason)) { Record.message = Readiness.BusyReason; return; }
+            // Compilation serials belong to one Unity launch; an old session's counter cannot gate this launch.
+            // The explicit check still requires successful evidence observed in the current session.
+            if (Record.session != _session) Record.compilationAtStart = -1;
             Record.session = _session; Record.compilationRequested = false;
             Record.inventoryKnown = false; _resumeVerification = false;
             try { _packages.List(); _listing = true; Set(INSTALL_STAGE.CHECKING, "Checking local Unity Package Manager state."); }

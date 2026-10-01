@@ -38,9 +38,13 @@ namespace Geurts.GameForge.BigBang.Validation
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
             if (mode != "invalid-source")
             {
+                Scene previous = SceneManager.GetActiveScene();
+                if (previous.IsValid() && string.IsNullOrEmpty(previous.path))
+                    EditorSceneManager.SaveScene(previous, "Assets/BigBangSavedFixture-" + Guid.NewGuid().ToString("N") + ".unity");
                 Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
                 var rootObject = new GameObject("BigBang preservation fixture"); SceneManager.MoveGameObjectToScene(rootObject, scene);
                 EditorSceneManager.MarkSceneDirty(scene);
+                if (previous.IsValid()) EditorSceneManager.MarkSceneDirty(previous);
             }
             SessionState.SetString(Key + "scenes", SceneSignature());
             SessionState.SetString(Key + "settings", SettingsSignature());

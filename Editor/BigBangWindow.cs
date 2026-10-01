@@ -48,7 +48,7 @@ namespace Geurts.GameForge.BigBang.Editor
             ActionButton(libraries, "Get Quantum Console", () => NativeAcquisition.Vendor("Quantum Console"));
             ActionButton(libraries, "Open Package Manager", NativeAcquisition.MyAssets);
             libraries.Add(Text("In Package Manager choose My Assets, sign in, then select each library's Download and Import actions. Keep its vendor-supported folder paths. After import and compilation, select Check prerequisites."));
-            libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI). Use Unity Package Manager to install compatible Input System 1.20.0 and uGUI 2.6.0 if they are missing, then import the library. God also declares its own dependencies; BigBang leaves their resolution to UPM."));
+            libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI); its bundled Extras also use Unity's Screen Capture module. Use Unity Package Manager to enable missing vendor prerequisites, then import the library. See the package's Getting Started guide for tested versions. God declares its own dependencies and UPM resolves them."));
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
 

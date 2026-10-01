@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "assetsPreserved": true,
+    "unrelatedPackagesPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "compilation-recovery",
+    "message": "Interrupted running/requested state recovered through an actual script reload; local service readiness refreshed without an explicit check; a fresh compile and explicit check restored God readiness without Add.",
+    "godVersion": "0.27.0",
+    "godCommit": "3f3c7795ecf01202ec97fcb91ec0db910adbeb2b",
+    "godSource": "com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#3f3c7795ecf01202ec97fcb91ec0db910adbeb2b"
+}

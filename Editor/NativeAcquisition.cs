@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    [InitializeOnLoad]
     internal static class NativeAcquisition
     {
         private const string ImportKey = "Geurts.GameForge.BigBang.ImportPending";

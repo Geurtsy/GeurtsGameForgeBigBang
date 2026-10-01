@@ -12,6 +12,8 @@ namespace Geurts.GameForge.BigBang.Editor
     {
         private static double _nextPoll;
         private static bool _invalidated;
+        private static COMPILE_STATE _lastCompilation;
+        private static string _lastBusyReason;
         private static IReleaseResolver _resolver;
         internal static readonly InstallationController Controller;
         internal static readonly InstallationTarget Target;
@@ -29,6 +31,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 _resolver = new GitReleaseResolver(Target, projectRoot);
                 Controller = new InstallationController(Target, new UnityPackageAdapter(), new PrerequisiteChecker(),
                     new OperationStore(projectRoot), new GodHandoff(), session, _resolver);
+                _invalidated = true;
                 CompilationEvidence.Changed += Invalidate;
                 EditorApplication.playModeStateChanged += PlayStateChanged;
                 EditorApplication.update += Update;
@@ -43,8 +46,13 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             if (EditorApplication.timeSinceStartup < _nextPoll) return;
             _nextPoll = EditorApplication.timeSinceStartup + 0.25;
-            if (!Controller.Active && !_invalidated) return;
-            if (_invalidated) { _invalidated = false; Controller.RefreshLocal(); }
+            // Finish callbacks can occur while Unity still reports busy. Observe the later idle transition locally.
+            COMPILE_STATE compilation = CompilationEvidence.State;
+            string busy = PrerequisiteChecker.BusyReason();
+            bool localChanged = compilation != _lastCompilation || busy != _lastBusyReason;
+            _lastCompilation = compilation; _lastBusyReason = busy;
+            if (!Controller.Active && !_invalidated && !localChanged) return;
+            if (_invalidated || localChanged) { _invalidated = false; Controller.RefreshLocal(); }
             Controller.Tick(); Changed?.Invoke();
         }
         private static void Unsubscribe()

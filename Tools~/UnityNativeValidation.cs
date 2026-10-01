@@ -40,7 +40,7 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure" && mode != "compilation-recovery") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
@@ -117,8 +117,30 @@ namespace Geurts.GameForge.BigBang.Validation
                 if (controller == null) throw new Exception("BigBang service is unavailable.");
                 if (phase == "start")
                 {
+                    if (mode == "compilation-recovery")
+                    {
+                        Type recoveryJournal = Service.Assembly.GetType("Geurts.GameForge.BigBang.Editor.CompilationEvidence");
+                        object record = recoveryJournal.GetProperty("Record", Flags).GetValue(null);
+                        record.GetType().GetField("running").SetValue(record, true);
+                        record.GetType().GetField("requested").SetValue(record, true);
+                        record.GetType().GetField("awaitingReload").SetValue(record, false);
+                        SessionState.SetString("Geurts.GameForge.BigBang.Compilation", JsonUtility.ToJson(record));
+                        SessionState.SetString(Key + "phase", "recover_reload");
+                        EditorUtility.RequestScriptReload(); return;
+                    }
                     SessionState.SetString(Key + "phase", "compile");
                     Type journal = Service.Assembly.GetType("Geurts.GameForge.BigBang.Editor.CompilationEvidence");
+                    journal.GetMethod("Request", Flags).Invoke(null, null); return;
+                }
+                if (phase == "recover_reload")
+                {
+                    Type journal = Service.Assembly.GetType("Geurts.GameForge.BigBang.Editor.CompilationEvidence");
+                    object record = journal.GetProperty("Record", Flags).GetValue(null);
+                    if ((bool)Value(record, "running") || (bool)Value(record, "requested")) throw new Exception("Reload retained stuck running/requested flags.");
+                    object readiness = Value(controller, "Readiness");
+                    if (readiness == null) return; // The local service refresh runs independently of this fixture.
+                    if (Value(readiness, "Compilation").ToString() == "RUNNING") throw new Exception("Service retained stale running readiness after reload.");
+                    SessionState.SetString(Key + "phase", "compile");
                     journal.GetMethod("Request", Flags).Invoke(null, null); return;
                 }
                 if (phase == "compile")
@@ -150,10 +172,10 @@ namespace Geurts.GameForge.BigBang.Validation
                             throw new Exception("A failed real Git check authorized or installed a fallback target.");
                         Complete(true, "A real Git launch failure blocked installation, retained its error and did not use the bundled profile as a target."); return;
                     }
-                    if (mode == "reuse")
+                    if (mode == "reuse" || mode == "compilation-recovery")
                     {
                         if (Stage(controller) != "READY") throw new Exception("Existing supported God was not reused after verification.");
-                        Complete(true, "Existing supported God reused after a new Unity session, explicit check and fresh compilation; no Add dispatched."); return;
+                        Complete(true, mode == "compilation-recovery" ? "Interrupted running/requested state recovered through an actual script reload; local service readiness refreshed without an explicit check; a fresh compile and explicit check restored God readiness without Add." : "Existing supported God reused after a new Unity session, explicit check and fresh compilation; no Add dispatched."); return;
                     }
                     if (mode == "handoff")
                     {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 - 2026-10-01
+
+- Recover interrupted compilation tracking after script reload without treating stale assemblies as successful evidence.
+- Match boxed compilation contexts by value and always clear completed running/request flags, including unmatched callbacks.
+- Refresh local readiness when Unity's compilation/import activity settles, without a network request or automatic installation.
+- Subscribe to native import completion/cancellation on domain initialization instead of waiting for a window refresh.
+
 ## 0.2.1 - 2026-10-01
 
 - Adopt Commandments guidance names and canonical links; preserve latest-God discovery, package/API identities, Unity metadata GUIDs and existing consumer content.

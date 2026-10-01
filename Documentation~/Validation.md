@@ -1,3 +1,19 @@
+# BigBang 0.2.2 compilation recovery validation
+
+Fixes interrupted compilation tracking and stale local readiness after Unity finishes a compile/reload. Running/requested flags no longer persist indefinitely across a domain reload. An incomplete cycle returns to Unknown; fresh compilation evidence remains required. Equal boxed contexts finish the same cycle, while unmatched completion clears activity without granting success. Local idle transitions refresh readiness without a remote query or package installation.
+
+Tested production revision: `ed1dc82aba73eafb5a651063a4151841b3ccfdb0`. [The evidence manifest](../Evidence~/CompilationRecovery/validation-manifest.json) binds reports to its Editor/Tests trees. Release documentation/evidence does not change those trees.
+
+- **90 passed, zero failures/skips**, in each of three Git-resolved Unity 6000.6.3f1 environments: [clean dependencies absent](../Evidence~/CompilationRecovery/recovery-90-clean-tests.xml), [absent with stale Odin symbol](../Evidence~/CompilationRecovery/recovery-90-stale-tests.xml), and [real vendor/God imports](../Evidence~/CompilationRecovery/recovery-90-vendor-tests.xml).
+- [Actual domain reload recovery](../Evidence~/CompilationRecovery/native-compilation-recovery.json): an injected interrupted running/requested journal survived an actual script reload; the service refreshed local readiness without an explicit check. A new successful compile and explicit check restored verified God readiness without an Add.
+- [Actual compiler failure and recovery](../Evidence~/CompilationRecovery/recovery-native-compiler-failure.json): the owned temporary `#error` script blocked actions while stale God/vendor assemblies remained loaded. AssetDatabase cleanup, successful compilation and explicit verification restored readiness.
+- Both native runs preserve scenes, settings, asset bytes and unrelated packages, and confirm BigBang is excluded from player compilation. The existing frozen God 0.27.0 commit was preserved even though the official repository now publishes God 0.28.0.
+- Package identity, metadata, Editor/module boundaries, authored CRLF and generated theme parity against the upstream God 0.28.0 source passed.
+
+Real libraries: Odin 4.0.2.4 and Quantum Console 2.6.7; Test Framework 1.8.0. The upstream 0.2.1 Commandments rename and theme provenance are preserved. No new acquisition-dialog, visual, keyboard, docking or scaling acceptance is claimed; the user-directed visual gap remains. The user's live test project, package choices and open Editor were not changed. Consumers update through Unity Package Manager manually; restart once after upgrading an affected old session, then select Check prerequisites.
+
+## Earlier release evidence
+
 # BigBang 0.2.1 Commandments migration validation
 
 The rename preserves the published latest-God discovery workflow and minimum capability profile. The [evidence manifest](../Evidence~/CommandmentsMigration/manifest.json) binds the tested candidate and Editor/Tests trees. Later release edits contain documentation and evidence only.

@@ -1,0 +1,19 @@
+{
+  "package": "com.geurts.gameforge.bigbang",
+  "version": "0.2.2",
+  "verifiedUtc": "2026-10-01T06:34:10.067106+00:00",
+  "unity": "6000.6.3f1",
+  "testedProductionCommit": "ed1dc82aba73eafb5a651063a4151841b3ccfdb0",
+  "editorTree": "6a5feee3c9d8ca96f621e93502dbc7e68b0e6115",
+  "testsTree": "2b94e6f02c79d5d505fb3fc751501c85b6bc6c04",
+  "testsPerEnvironment": 90,
+  "reports": [
+    "recovery-90-clean-tests.xml",
+    "recovery-90-stale-tests.xml",
+    "recovery-90-vendor-tests.xml",
+    "native-compilation-recovery.json",
+    "recovery-native-compiler-failure.json"
+  ],
+  "visualAcceptance": "Unverified; user explicitly skipped visual checks",
+  "consumerChanged": false
+}

@@ -1,0 +1,12 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "invalid-source",
+    "message": "Native UPM rejected the invalid immutable source: Unable to add package [https://github.com/Geurtsy/com.geurts.gameforge.god.git#0000000000000000000000000000000000000000]:\n  Could not clone [https://github.com/Geurtsy/com.geurts.gameforge.god.git]. Make sure [0000000000000000000000000000000000000000] is a valid branch name, tag or full commit hash on the remote registry.",
+    "godVersion": "",
+    "godCommit": "",
+    "godSource": ""
+}

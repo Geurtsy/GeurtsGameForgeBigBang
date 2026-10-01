@@ -40,7 +40,7 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "reuse" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
@@ -60,6 +60,17 @@ namespace Geurts.GameForge.BigBang.Validation
             SessionState.SetString(Key + "packages", PackageSignature());
             Debug.Log("BigBang native fixture started: " + mode);
             EditorApplication.update -= Poll; EditorApplication.update += Poll;
+        }
+
+        /// <summary>Removes only the owned stale-symbol fixture in an explicitly isolated validation project.</summary>
+        public static void ClearStaleDefine()
+        {
+            string root = Path.GetDirectoryName(Application.dataPath);
+            string responseFile = Path.Combine(root, "Assets", "csc.rsp");
+            if (!File.Exists(Path.Combine(root, "Assets", "BigBangValidationMarker.txt")) ||
+                !File.Exists(responseFile) || File.ReadAllText(responseFile).Trim() != "-define:ODIN_INSPECTOR")
+                throw new InvalidOperationException("The isolated marker and exact owned stale-symbol fixture are required.");
+            if (!AssetDatabase.DeleteAsset("Assets/csc.rsp")) throw new IOException("Could not remove the owned stale-symbol fixture.");
         }
 
         private static string Argument(string[] args, string name)
@@ -130,6 +141,16 @@ namespace Geurts.GameForge.BigBang.Validation
                     {
                         if (Stage(controller) != "READY") throw new Exception("Existing supported God was not reused after verification.");
                         Complete(true, "Existing supported God reused after a new Unity session, explicit check and fresh compilation; no Add dispatched."); return;
+                    }
+                    if (mode == "handoff")
+                    {
+                        if (Stage(controller) != "READY") throw new Exception("God is not ready for handoff.");
+                        Call(controller, "OpenGod");
+                        string error = Value(Value(controller, "Record"), "handoffError") as string;
+                        if (!string.IsNullOrEmpty(error)) throw new Exception(error);
+                        if (!Resources.FindObjectsOfTypeAll<EditorWindow>().Any(item => item.GetType().FullName == "Geurts.GameForge.God.Editor.BrickManagerWindow"))
+                            throw new Exception("Native menu did not create the expected God Editor window.");
+                        Complete(true, "Verified God handoff executed through Unity's supported menu API in batch mode; God Editor window created. This is not rendered UI acceptance."); return;
                     }
                     if (mode == "compiler-failure")
                     {

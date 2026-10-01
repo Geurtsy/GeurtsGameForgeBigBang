@@ -1,0 +1,39 @@
+{
+  "package": "com.geurts.gameforge.bigbang",
+  "version": "0.1.0",
+  "verifiedUtc": "2026-10-01T02:33:04Z",
+  "unity": "6000.6.3f1",
+  "testFramework": "1.8.0",
+  "odin": "4.0.2.4",
+  "quantumConsole": "2.6.7",
+  "godVersion": "0.27.0",
+  "godCommit": "3f3c7795ecf01202ec97fcb91ec0db910adbeb2b",
+  "finalTestedProductionCommit": "eca5722987d396e07ee25ac40737599978449fbc",
+  "editorTree": "0ea82ffc3e647cac052a595b98fa878f18e75f15",
+  "testsTree": "de587a97af9dfd4b1f3a9f14c97d83bf52e65cd8",
+  "finalReports": [
+    "clean-nosymbol58-tests.xml",
+    "clean-final58-tests.xml",
+    "vendor-final58-tests.xml",
+    "native-install-release.json",
+    "native-compiler-recovery.json",
+    "native-handoff.json",
+    "native-removal.json"
+  ],
+  "earlierReports": [
+    {
+      "file": "native-install-final-retry.json",
+      "revision": "b54bff7f22062e90e34b87956f7ad2b51b23bf07"
+    },
+    {
+      "file": "invalid-source.json",
+      "revision": "55752a2708723a669f637c7842b181d051f1892d"
+    },
+    {
+      "file": "native-network-failure.json",
+      "revision": "eca5722987d396e07ee25ac40737599978449fbc"
+    }
+  ],
+  "visualAcceptance": "SKIPPED by explicit user instruction; incomplete",
+  "consumerInstallation": "Not performed; manual user action"
+}

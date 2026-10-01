@@ -8,4 +8,4 @@
 - Explicit native acquisition/import assistance and verified God menu handoff.
 - Generated dependency-free canonical Forge UI Toolkit theme subset.
 
-Release is subject to the acceptance gates recorded in `Documentation~/Validation.md`.
+- Records automated and native API evidence in `Documentation~/Validation.md`; visual and keyboard acceptance remains incomplete after the user's explicit instruction to skip those checks for this release.

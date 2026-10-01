@@ -1,9 +1,38 @@
 # BigBang 0.1.0 validation
 
-Implementation candidate. Acceptance evidence is recorded here after actual checks complete. A candidate commit is not a published release.
+The initial release is a preview. Automated and native API checks passed. The user explicitly instructed **"Skip the visual checks and continue"** on 1 October 2026. Visual and keyboard acceptance remains incomplete; this exception applies to 0.1.0 and does not relax future Forge UI standards.
 
-Required baseline: Windows, Unity **6000.6.3f1**, God **0.27.0** at `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`, Odin Inspector **4.0.2.4**, Quantum Console **2.6.7**.
+Baseline: Windows, Unity **6000.6.3f1**, Unity Test Framework **1.8.0**, God **0.27.0** at `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`, licensed Odin Inspector **4.0.2.4**, Quantum Console **2.6.7**. Quantum Console's native source-import prerequisites used Input System **1.20.0**, uGUI **2.6.0** (including TextMesh Pro) and Screen Capture module **1.0.0**. Those are vendor/project setup, not BigBang dependencies.
 
-The live Unity project, installed packages, managed documentation snapshot, scenes, assets and settings remain outside the implementation mutation boundary. Tests use isolated projects and Git candidate pins.
+## Completed evidence
 
-Pending gates: package independence and stale vendor symbols; controller failure/recovery tests; real vendor/API checks and native UPM installation; package removal/player boundary; preservation; theme parity; actual normal/narrow UI rendering, host skins/scaling and keyboard interaction. Missing interactive evidence remains a publication acceptance gap, subject to the manifest-selected UI Theme and Automation rules.
+All projects resolve BigBang from its real private Git repository. The final tested production revision is `eca5722987d396e07ee25ac40737599978449fbc`; the release adds documentation, evidence and maintenance fixtures without changing its `Editor/` or `Tests/` trees. [The evidence manifest](../Evidence~/validation-manifest.json) binds reports to tested revisions and tree hashes.
+
+| Check | Actual result | Evidence |
+|---|---|---|
+| Clean project without God, Odin, Quantum Console, Input System, uGUI or TMP | 58 passed, 0 failed, 0 skipped | [XML](../Evidence~/clean-nosymbol58-tests.xml) |
+| Same absent dependencies with stale `ODIN_INSPECTOR` symbol | 58 passed, 0 failed, 0 skipped | [XML](../Evidence~/clean-final58-tests.xml) |
+| Populated isolated project with real licensed libraries and God | 58 passed, 0 failed, 0 skipped | [XML](../Evidence~/vendor-final58-tests.xml) |
+| Fresh native installation using the final production revision | God identity, version, official Git source and resolved commit verified; successful compile and correct entry point establish God ready | [Report](../Evidence~/native-install-release.json) |
+| Actual compiler failure with stale God/vendor assemblies still loaded | Install and handoff blocked; removing the owned failure fixture, successful compilation and an explicit check restored readiness | [Report](../Evidence~/native-compiler-recovery.json) |
+| Unity restart, existing God reuse and explicit handoff | Current-session verification passed and Unity's supported menu API created the God Editor window | [Report](../Evidence~/native-handoff.json) |
+| Native UPM network failure and invalid Git commit | Unity returned actual errors and no God package was installed | [Network](../Evidence~/native-network-failure.json), [invalid source](../Evidence~/invalid-source.json) |
+| Removing BigBang through native UPM | God version, source, commit and compiled Editor assembly retained | [Report](../Evidence~/native-removal.json) |
+| Preservation and Editor boundary | Native reports confirm dirty saved/untitled scene signatures, settings, asset bytes and existing package selections were preserved; BigBang is absent from Unity's player compilation graph | Native reports above |
+| Package and theme maintenance | Closed target, dependency independence, Editor-only assembly, Unity-generated unique metadata, authored CRLF and canonical theme parity passed | `Tools~/ValidatePackage.ps1`, `Tools~/SyncEditorTheme.ps1 -Check` |
+
+The 58 decision tests cover missing/partial/incompatible prerequisites, activity blockers, failed/unknown compilation, duplicate clicks, frozen intent, storage failure, unknown native outcomes, retry, reload/restart, window-independent ownership, newer/unsupported existing God, malformed definitions and handoff errors. Simulated decisions supplement the real imports and native requests; they do not prove arbitrary commercial-library versions or a real authentication-denial scenario. Authentication failures were covered as simulated native errors without changing the user's credentials.
+
+The native projects passed preservation checks with newly resolved God dependencies allowed, while every previously selected unrelated package retained its original version/source/commit. Project settings and Assets are hashed around each operation; dirty and untitled scene state is compared through Unity APIs. The intentional `#error` fixture was removed through AssetDatabase and recovery was verified. No BigBang compiler errors or deprecation warnings remain. Existing third-party Quantum Console warnings are recorded separately in local logs. An earlier fresh-project attempt exited unexpectedly without a report and was not counted as a pass; the completed runs above exited successfully.
+
+## Unverified coverage
+
+Normal and narrow dark-host screenshots at 100% scaling were captured before the user stopped visual testing. [Normal](../Evidence~/UI/normal-dark-100.png) and [narrow](../Evidence~/UI/narrow-dark-100.png) are representative evidence only. Docked behavior, scrolling/expanded messages, light host skin, high scaling, all interaction states, keyboard navigation/activation and text selection/copy have no completed acceptance result. The batch handoff proves supported API execution, not rendered God UI acceptance. Native My Assets login/download and interactive `.unitypackage` selection were not exercised. No Windows player build or runtime God migration was required or claimed for this Editor-only installer.
+
+The live Unity project, scenes, installed packages and managed documentation snapshot were not changed by this implementation. The user installs released packages and updates documentation manually.
+
+## Repeatable maintenance
+
+Run `Tools~/ValidatePackage.ps1 -GodRoot <checkout-at-the-recorded-God-commit>`. Run Edit Mode tests in isolated Git-resolved projects with `-runTests -testPlatform EditMode -assemblyNames Geurts.GameForge.BigBang.Editor.Tests -testResults <xml> -logFile <log>`; do not add `-quit` to asynchronous test runs.
+
+For native checks, copy `Tools~/UnityNativeValidation.cs` into an explicitly isolated project's `Assets/Editor`, create its required `Assets/BigBangValidationMarker.txt`, and invoke `Geurts.GameForge.BigBang.Validation.UnityNativeValidation.Run` with `-bigbangValidationMode install|reuse|handoff|compiler-failure|network-failure|invalid-source|remove` and an absolute `-bigbangValidationReport` path. Each invocation selects one mode. The fixture owns its temporary scenes/failure asset and exits only after a report. It must never run in the user's live project. Keep commercial imports private and use their licensed supported paths. Full local logs are retained outside the release; only structured reports, test results and representative screenshots are committed.

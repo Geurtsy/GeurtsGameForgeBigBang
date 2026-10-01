@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "assetsPreserved": true,
+    "unrelatedPackagesPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "network-failure",
+    "message": "Native UPM reported the expected network-failure: Unable to add package [https://127.0.0.1:1/GeurtsGameForgeGod.git#3f3c7795ecf01202ec97fcb91ec0db910adbeb2b]:\n  Error when executing git command. fatal: unable to access 'https://127.0.0.1:1/GeurtsGameForgeGod.git/': Failed to connect to 127.0.0.1:1 after 1 ms: Could not connect to server\n",
+    "godVersion": "",
+    "godCommit": "",
+    "godSource": ""
+}

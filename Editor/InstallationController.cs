@@ -209,7 +209,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 (Installed == null && Readiness.Compilation == COMPILE_STATE.SUCCEEDED)) return;
             Record.compilationRequested = true;
             if (!Persist()) return;
-            try { _probe.RequestCompilation(); Record.message += " One readiness compilation requested; recheck after Unity reloads."; Persist(); }
+            try { _probe.RequestCompilation(); Record.message += " One readiness compilation requested; readiness updates when Unity finishes."; Persist(); }
             catch (Exception exception) { _resumeVerification = false; FailUnknown("Readiness compilation could not be requested: " + exception.Message); }
         }
 

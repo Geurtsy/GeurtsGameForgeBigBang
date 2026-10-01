@@ -5,6 +5,14 @@
 - Hand over to God 0.29.0's built-in Commandments view. Explain the passive adapter transition for existing installs without adding content acquisition or a God/Companion assembly dependency.
 
 
+## 0.2.3 - 2026-10-01
+
+- Read compilation inputs beyond the Windows path-length boundary and show an actionable file error if verification cannot complete.
+- Request normal incremental compilation for readiness instead of clearing Unity's build cache.
+
+- Accept a successful cached-only compilation without waiting for an unnecessary script reload; changed assemblies still require reload.
+- Cover cached-only, changed-output, compiler-failure and startup-unknown behavior in regression tests.
+
 ## 0.2.2 - 2026-10-01
 
 - Recover interrupted compilation tracking after script reload without treating stale assemblies as successful evidence.

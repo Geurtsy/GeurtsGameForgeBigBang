@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "assetsPreserved": true,
+    "unrelatedPackagesPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "install",
+    "message": "God ready: verified 0.28.0 / Git / https://github.com/Geurtsy/com.geurts.gameforge.god.git#237996d4a48462ccc577c2b29a81b524fb63be20. Open Game Forge God to continue.",
+    "godVersion": "0.28.0",
+    "godCommit": "237996d4a48462ccc577c2b29a81b524fb63be20",
+    "godSource": "com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#237996d4a48462ccc577c2b29a81b524fb63be20"
+}

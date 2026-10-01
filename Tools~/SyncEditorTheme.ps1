@@ -4,9 +4,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
-$sourceCommit = '3f3c7795ecf01202ec97fcb91ec0db910adbeb2b'
+$sourceCommit = '099170e7179ac51467d83ac4162631521088ca94'
 $resolved = (git -C $GodRoot rev-parse HEAD).Trim()
-if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.27.0 theme source commit.' }
+if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.28.0 theme source commit.' }
 $dirty = git -C $GodRoot status --porcelain -- Editor/ForgeEditorTheme.cs Editor/ForgeEditorTheme.uss
 if ($dirty) { throw 'Canonical theme source has uncommitted changes.' }
 $source = [IO.File]::ReadAllText((Join-Path $GodRoot 'Editor/ForgeEditorTheme.cs'))
@@ -21,7 +21,7 @@ $tokens = Extract-Region '        /// <summary>Revision of the shared visual con
 $opener = Extract-Region '        /// <summary>Opens a resizable Forge window' '        /// <summary>Creates cached styles'
 $toolkit = Extract-Region '        /// <summary>Attaches the common USS theme' '        /// <summary>Draws a numbered section'
 $generated = @"
-// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 // Generated dependency-free UI Toolkit subset. Source God commit: $sourceCommit. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;

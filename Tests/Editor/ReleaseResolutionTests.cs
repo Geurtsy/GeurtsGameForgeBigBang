@@ -21,7 +21,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             _store = new InstallationControllerTests.FakeStore(); _resolver = new FakeResolver();
             _controller = Create();
         }
-        private InstallationController Create() => new InstallationController(_profile, _packages, _probe, _store,
+        private InstallationController Create(IOperationStore store = null) => new InstallationController(_profile, _packages, _probe, store ?? _store,
             new InstallationControllerTests.FakeHandoff(), "test_session", _resolver);
         private InstallationTarget Release(string version = "0.28.0")
         { var target = _profile.Freeze(); target.version = version; target.commit = new string('a', 40); return target; }
@@ -77,16 +77,23 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         { _controller.GetLatestSource(); _resolver = new FakeResolver(); _controller = Create(); _controller.Tick(); Assert.That(_resolver.Starts + _packages.Adds, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.UNKNOWN)); }
         [Test] public void LatestSourceAfterCompileReloadEnablesInstallWithoutAnotherCompile()
         {
-            _probe.Value.Compilation = COMPILE_STATE.UNKNOWN;
-            _controller.Check(); _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
-            Assert.That(_probe.Compiles, Is.EqualTo(1));
-            _probe.Value.Compilation = COMPILE_STATE.SUCCEEDED; _probe.Value.CompilationSerial++;
-            _packages = new InstallationControllerTests.FakePackages(); _resolver = new FakeResolver(); _controller = Create();
-            _controller.RefreshLocal(); Assert.That(_controller.CanInstall, Is.False);
-            _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
-            _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
-            Assert.That(_controller.CanInstall, Is.True); Assert.That(_probe.Compiles, Is.EqualTo(1));
-            Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
+            string root = Path.Combine(Path.GetTempPath(), "BigBangReloadTest-" + Guid.NewGuid().ToString("N"));
+            var store = new OperationStore(root);
+            try
+            {
+                _controller = Create(store);
+                _probe.Value.Compilation = COMPILE_STATE.UNKNOWN;
+                _controller.Check(); _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+                Assert.That(_probe.Compiles, Is.EqualTo(1));
+                _probe.Value.Compilation = COMPILE_STATE.SUCCEEDED; _probe.Value.CompilationSerial++;
+                _packages = new InstallationControllerTests.FakePackages(); _resolver = new FakeResolver(); _controller = Create(store);
+                _controller.RefreshLocal(); Assert.That(_controller.CanInstall, Is.False);
+                _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
+                _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+                Assert.That(_controller.CanInstall, Is.True); Assert.That(_probe.Compiles, Is.EqualTo(1));
+                Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         }
         [Test] public void LocalRecheckKeepsVerifiedSourceWithoutGitRequests()
         {

@@ -25,14 +25,14 @@ namespace Geurts.GameForge.BigBang.Editor
         private const string Key = "Geurts.GameForge.BigBang.Compilation";
         private static CompilationRecord _record;
         private static object _context;
+        private static bool _tracking;
         internal static event Action Changed;
         internal static CompilationRecord Record => _record;
 
         static CompilationEvidence()
         {
             _record = JsonUtility.FromJson<CompilationRecord>(SessionState.GetString(Key, "{}")) ?? new CompilationRecord();
-            // This constructor executes in the newly loaded domain, after a successful tracked compile.
-            if (_record.awaitingReload && !_record.failed) { _record.awaitingReload = false; Save(); }
+            RecoverReload();
             CompilationPipeline.compilationStarted += Started;
             CompilationPipeline.assemblyCompilationFinished += AssemblyFinished;
             CompilationPipeline.assemblyCompilationNotRequired += AssemblyNotRequired;
@@ -41,6 +41,18 @@ namespace Geurts.GameForge.BigBang.Editor
             AssetDatabase.importPackageCompleted += ImportEnded;
             AssetDatabase.importPackageCancelled += ImportEnded;
             AssetDatabase.importPackageFailed += ImportFailed;
+        }
+
+        private static void RecoverReload()
+        {
+            // A running cycle belongs to the old domain. Without its finish callback, keep evidence Unknown.
+            if (_record.running)
+            {
+                _record.running = false; _record.awaitingReload = false; _record.inputHash = "";
+                _record.revision++;
+            }
+            else if (_record.awaitingReload && !_record.failed) _record.awaitingReload = false;
+            _record.requested = false; _context = null; _tracking = false; Save();
         }
 
         internal static void Invalidate()
@@ -57,7 +69,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static void ImportFailed(string package, string error) { Invalidate(); }
         private static void Started(object context)
         {
-            _context = context;
+            _context = context; _tracking = true;
             _record.running = true; _record.failed = false; _record.errors = "";
             _record.inputHash = InputHash();
             _record.assemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
@@ -85,9 +97,14 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         private static void Finished(object context)
         {
-            if (!ReferenceEquals(_context, context)) { _record.inputHash = ""; Invalidate(); return; }
-            _context = null;
+            // Unity can provide separately boxed values for the same compilation context.
+            bool matched = _tracking && Equals(_context, context);
+            _context = null; _tracking = false;
             _record.running = false; _record.requested = false; _record.serial++;
+            if (!matched)
+            {
+                _record.awaitingReload = false; _record.inputHash = ""; Invalidate(); return;
+            }
             if (_record.inputHash != InputHash()) _record.inputHash = "";
             _record.completedRevision = _record.revision;
             _record.awaitingReload = !_record.failed && _record.assemblies > 0;

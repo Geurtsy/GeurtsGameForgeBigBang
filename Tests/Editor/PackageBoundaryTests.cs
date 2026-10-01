@@ -110,14 +110,68 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
         }
+        [Test] public void BoxedCompilationContextsCompleteByValue()
+        {
+            WithJournal(() =>
+            {
+                object started = (object)37L, finished = (object)37L;
+                Assert.That(ReferenceEquals(started, finished), Is.False);
+                JournalEvent("Started", started); JournalEvent("AssemblyNotRequired", "cached.dll");
+                JournalEvent("Finished", finished);
+                Assert.That(CompilationEvidence.Record.running, Is.False);
+                Assert.That(CompilationEvidence.Record.awaitingReload, Is.True);
+                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+            });
+        }
+        [Test] public void UnmatchedFinishStopsRunningWithoutAuthorizingSuccess()
+        {
+            WithJournal(() =>
+            {
+                JournalEvent("Started", new object()); CompilationEvidence.Record.requested = true;
+                JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", new object());
+                Assert.That(CompilationEvidence.Record.running, Is.False);
+                Assert.That(CompilationEvidence.Record.requested, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+            });
+        }
+        [Test] public void InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence()
+        {
+            WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll"); CompilationEvidence.Record.requested = true;
+                JournalReload();
+                Assert.That(CompilationEvidence.Record.running, Is.False);
+                Assert.That(CompilationEvidence.Record.requested, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context); JournalReload();
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+            });
+        }
+        [Test] public void InterruptedFailedCycleKeepsItsErrorsAfterReload()
+        {
+            WithJournal(() =>
+            {
+                JournalEvent("Started", new object()); CompilationEvidence.Record.failed = true;
+                CompilationEvidence.Record.errors = "Compiler failure"; JournalReload();
+                Assert.That(CompilationEvidence.Record.running, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
+                Assert.That(CompilationEvidence.Record.errors, Is.EqualTo("Compiler failure"));
+            });
+        }
+        private static void JournalReload() => typeof(CompilationEvidence).GetMethod("RecoverReload", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
         private static void JournalEvent(string method, object argument) => typeof(CompilationEvidence)
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });
         private static void WithJournal(Action assertion)
         {
             var field = typeof(CompilationEvidence).GetField("_record", BindingFlags.Static | BindingFlags.NonPublic);
             var previous = CompilationEvidence.Record; field.SetValue(null, new CompilationRecord());
+            var context = typeof(CompilationEvidence).GetField("_context", BindingFlags.Static | BindingFlags.NonPublic);
+            var tracking = typeof(CompilationEvidence).GetField("_tracking", BindingFlags.Static | BindingFlags.NonPublic);
+            object previousContext = context.GetValue(null), previousTracking = tracking.GetValue(null);
             try { assertion(); }
-            finally { field.SetValue(null, previous); SessionState.SetString("Geurts.GameForge.BigBang.Compilation", JsonUtility.ToJson(previous)); }
+            finally { field.SetValue(null, previous); context.SetValue(null, previousContext); tracking.SetValue(null, previousTracking); SessionState.SetString("Geurts.GameForge.BigBang.Compilation", JsonUtility.ToJson(previous)); }
         }
         [TestCase(INSTALL_STAGE.INSTALLING, "Installing God")]
         [TestCase(INSTALL_STAGE.VALIDATING, "Installed - validating")]

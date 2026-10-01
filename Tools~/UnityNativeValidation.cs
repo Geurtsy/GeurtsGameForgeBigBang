@@ -40,11 +40,11 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "remove" && mode != "invalid-source") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
-            if (mode != "invalid-source")
+            if (mode != "invalid-source" && mode != "network-failure")
             {
                 Scene previous = SceneManager.GetActiveScene();
                 if (previous.IsValid() && string.IsNullOrEmpty(previous.path))
@@ -56,6 +56,8 @@ namespace Geurts.GameForge.BigBang.Validation
             }
             SessionState.SetString(Key + "scenes", SceneSignature());
             SessionState.SetString(Key + "settings", SettingsSignature());
+            SessionState.SetString(Key + "assets", AssetSignature());
+            SessionState.SetString(Key + "packages", PackageSignature());
             Debug.Log("BigBang native fixture started: " + mode);
             EditorApplication.update -= Poll; EditorApplication.update += Poll;
         }
@@ -88,13 +90,17 @@ namespace Geurts.GameForge.BigBang.Validation
                     if (!AppDomain.CurrentDomain.GetAssemblies().Any(item => item.GetName().Name == "Geurts.GameForge.God.Editor")) throw new Exception("God Editor assembly unavailable after removal.");
                     Complete(true, "BigBang removed through native UPM; God identity, source, commit and Editor assembly retained."); return;
                 }
-                if (mode == "invalid-source")
+                if (mode == "invalid-source" || mode == "network-failure")
                 {
-                    if (phase == "start") { SessionState.SetString(Key + "phase", "invalid_source"); _native = Client.Add("https://github.com/Geurtsy/com.geurts.gameforge.god.git#0000000000000000000000000000000000000000"); return; }
+                    if (phase == "start")
+                    {
+                        SessionState.SetString(Key + "phase", "invalid_source");
+                        _native = Client.Add(mode == "network-failure" ? "https://127.0.0.1:1/GeurtsGameForgeGod.git#3f3c7795ecf01202ec97fcb91ec0db910adbeb2b" : "https://github.com/Geurtsy/com.geurts.gameforge.god.git#0000000000000000000000000000000000000000"); return;
+                    }
                     if (_native == null || !_native.IsCompleted) return;
                     if (_native.Status != StatusCode.Failure) throw new Exception("Invalid Git commit unexpectedly resolved.");
                     if (PackageInfo.GetAllRegisteredPackages().Any(item => item.name == "com.geurts.gameforge.god")) throw new Exception("Invalid-source failure installed God.");
-                    Complete(true, "Native UPM rejected the invalid immutable source: " + _native.Error?.message); return;
+                    Complete(true, "Native UPM reported the expected " + mode + ": " + _native.Error?.message); return;
                 }
                 object controller = Controller;
                 if (controller == null) throw new Exception("BigBang service is unavailable.");
@@ -109,7 +115,7 @@ namespace Geurts.GameForge.BigBang.Validation
                     Call(controller, "RefreshLocal"); object readiness = Value(controller, "Readiness");
                     Type journal = Service.Assembly.GetType("Geurts.GameForge.BigBang.Editor.CompilationEvidence");
                     File.WriteAllText(SessionState.GetString(Key + "report", "") + ".progress.json",
-                        JsonUtility.ToJson(journal.GetProperty("Record", Flags).GetValue(null), true) + "\n" + JsonUtility.ToJson(readiness, true));
+                        JsonUtility.ToJson(journal.GetProperty("Record", Flags).GetValue(null), true) + "\nCompilation=" + Value(readiness, "Compilation") + "\n" + Value(readiness, "CompileDetails"));
                     string state = Value(readiness, "Compilation").ToString();
                     if (state == "FAILED") throw new Exception("Fresh readiness compilation failed: " + Value(readiness, "CompileDetails"));
                     if (state != "SUCCEEDED") return;
@@ -120,33 +126,66 @@ namespace Geurts.GameForge.BigBang.Validation
                 {
                     Call(controller, "Tick");
                     if (Stage(controller) == "CHECKING") return;
+                    if (mode == "compiler-failure")
+                    {
+                        if (Stage(controller) != "READY") throw new Exception("Expected a verified God before stale-evidence test.");
+                        string invalid = "Assets/Editor/BigBangExpectedCompilationFailure.cs";
+                        if (File.Exists(invalid)) throw new IOException("Owned failure fixture path is already occupied.");
+                        SessionState.SetString(Key + "phase", "expect_failure");
+                        File.WriteAllText(invalid, "#error BigBang expected compilation failure\n");
+                        AssetDatabase.ImportAsset(invalid, ImportAssetOptions.ForceUpdate); return;
+                    }
                     if (!(bool)Value(controller, "CanInstall")) throw new Exception("Fresh install is not eligible: " + Value(controller, "InstallReason"));
                     SessionState.SetString(Key + "phase", "install"); Call(controller, "Install"); return;
+                }
+                if (phase == "expect_failure")
+                {
+                    Call(controller, "RefreshLocal"); object readiness = Value(controller, "Readiness");
+                    if (Value(readiness, "Compilation").ToString() != "FAILED") return;
+                    if ((bool)Value(controller, "CanInstall") || (bool)Value(controller, "CanOpen")) throw new Exception("Stale loaded assemblies enabled an action after compilation failure.");
+                    if (!(bool)Value(readiness, "Entry") || !(bool)Value(readiness, "Odin") || !(bool)Value(readiness, "Quantum")) throw new Exception("The failure case did not retain representative stale loaded God/vendor APIs.");
+                    SessionState.SetString(Key + "phase", "recover_failure");
+                    if (!AssetDatabase.DeleteAsset("Assets/Editor/BigBangExpectedCompilationFailure.cs")) throw new IOException("Could not remove owned failure fixture.");
+                    return;
+                }
+                if (phase == "recover_failure")
+                {
+                    Call(controller, "RefreshLocal"); object readiness = Value(controller, "Readiness");
+                    if (Value(readiness, "Compilation").ToString() != "SUCCEEDED") return;
+                    SessionState.SetString(Key + "phase", "recovered_check"); Call(controller, "Check"); return;
                 }
                 Call(controller, "Tick");
                 string stage = Stage(controller);
                 if (stage == "INSTALLATION_FAILED" || stage == "COMPILATION_FAILED" || stage == "EXISTING_UNSUPPORTED") throw new Exception(Value(Value(controller, "Record"), "message").ToString());
                 if (stage == "UNKNOWN" && !SessionState.GetBool(Key + "reconciled", false))
                 { SessionState.SetBool(Key + "reconciled", true); Call(controller, "Check"); return; }
-                if (stage == "READY") Complete(true, Value(Value(controller, "Record"), "message").ToString());
+                if (stage == "READY") Complete(true, (mode == "compiler-failure" ? "Native compilation failure blocked stale God/vendor assemblies; successful recovery and explicit check restored readiness. " : "") + Value(Value(controller, "Record"), "message"));
             }
             catch (Exception exception) { Complete(false, (exception.InnerException ?? exception).ToString()); }
         }
 
         private static string SceneSignature() => string.Join("\n", Enumerable.Range(0, SceneManager.sceneCount).Select(index =>
         { Scene scene = SceneManager.GetSceneAt(index); return scene.path + "|" + scene.name + "|" + scene.isDirty + "|" + string.Join(",", scene.GetRootGameObjects().Select(item => item.name)); }));
-        private static string SettingsSignature() => string.Join("\n", new[] { "ProjectSettings/ProjectSettings.asset", "ProjectSettings/QualitySettings.asset", "ProjectSettings/EditorBuildSettings.asset" }.Select(path =>
+        private static string SettingsSignature() => FileSignature(Directory.GetFiles("ProjectSettings", "*", SearchOption.AllDirectories));
+        private static string AssetSignature() => FileSignature(Directory.GetFiles("Assets", "*", SearchOption.AllDirectories));
+        private static string PackageSignature() => string.Join("\n", PackageInfo.GetAllRegisteredPackages()
+            .Where(item => item.name != "com.geurts.gameforge.god" && item.name != "com.geurts.gameforge.bigbang")
+            .OrderBy(item => item.name).Select(item => item.name + "|" + item.version + "|" + item.source + "|" + item.git?.hash));
+        private static string FileSignature(string[] paths) => string.Join("\n", paths.OrderBy(path => path).Select(path =>
         { using (var sha = System.Security.Cryptography.SHA256.Create()) return path + "|" + (File.Exists(path) ? BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))) : "absent"); }));
 
         [Serializable] private sealed class Report
-        { public bool passed, scenesPreserved, settingsPreserved, playerExcluded; public string unity, mode, message, godVersion, godCommit, godSource; }
+        { public bool passed, scenesPreserved, settingsPreserved, assetsPreserved, unrelatedPackagesPreserved, playerExcluded; public string unity, mode, message, godVersion, godCommit, godSource; }
         private static void Complete(bool passed, string message)
         {
             bool scenes = SceneSignature() == SessionState.GetString(Key + "scenes", "");
             bool settings = SettingsSignature() == SessionState.GetString(Key + "settings", "");
+            bool assets = AssetSignature() == SessionState.GetString(Key + "assets", "");
+            bool packages = PackageSignature() == SessionState.GetString(Key + "packages", "");
             bool excluded = !CompilationPipeline.GetAssemblies(AssembliesType.Player).Any(item => item.name.Contains("BigBang"));
             var god = PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == "com.geurts.gameforge.god");
-            var report = new Report { passed = passed && scenes && settings && excluded, scenesPreserved = scenes, settingsPreserved = settings, playerExcluded = excluded,
+            var report = new Report { passed = passed && scenes && settings && assets && packages && excluded, scenesPreserved = scenes, settingsPreserved = settings,
+                assetsPreserved = assets, unrelatedPackagesPreserved = packages, playerExcluded = excluded,
                 unity = Application.unityVersion, mode = SessionState.GetString(Key + "mode", ""), message = message,
                 godVersion = god?.version, godCommit = god?.git?.hash, godSource = god?.packageId };
             File.WriteAllText(SessionState.GetString(Key + "report", ""), JsonUtility.ToJson(report, true));

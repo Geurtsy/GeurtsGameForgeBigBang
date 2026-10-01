@@ -14,7 +14,7 @@ namespace Geurts.GameForge.BigBang.Editor
     internal sealed class CompilationRecord
     {
         public int serial, revision, completedRevision, assemblies;
-        public bool running, failed, awaitingReload, requested;
+        public bool running, failed, awaitingReload, requested, pendingInputs;
         public string errors, inputHash;
     }
 
@@ -49,7 +49,8 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             // Reload/import callbacks can report unchanged inputs after a successful cached compilation.
             // Only identical bytes from that observed cycle retain evidence; any input change invalidates it.
-            if (string.IsNullOrEmpty(_record.inputHash) || _record.inputHash != InputHash()) Invalidate();
+            if (_record.pendingInputs) return;
+            _record.pendingInputs = true; Save(); Changed?.Invoke();
         }
         private static void ImportStarted(string package) { Invalidate(); }
         private static void ImportEnded(string package) { Invalidate(); }
@@ -98,6 +99,13 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 if (_record.running || EditorApplication.isCompiling) return COMPILE_STATE.RUNNING;
                 if (_record.failed || EditorUtility.scriptCompilationFailed) return COMPILE_STATE.FAILED;
+                if (_record.pendingInputs)
+                {
+                    if (EditorApplication.isUpdating) return COMPILE_STATE.UNKNOWN;
+                    _record.pendingInputs = false;
+                    if (string.IsNullOrEmpty(_record.inputHash) || _record.inputHash != InputHash()) Invalidate();
+                    else Save();
+                }
                 if (_record.serial == 0 || _record.assemblies == 0 || string.IsNullOrEmpty(_record.inputHash) || _record.awaitingReload ||
                     _record.completedRevision != _record.revision) return COMPILE_STATE.UNKNOWN;
                 return COMPILE_STATE.SUCCEEDED;

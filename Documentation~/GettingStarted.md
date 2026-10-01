@@ -48,6 +48,8 @@ In God, refresh the catalogue, install the optional Commandments Companion, and 
 - Fix compilation errors in Unity Console and compile successfully before rechecking. An already broken project may obstruct Editor tools: use **Assets > Import Package > Custom Package** or Unity's **My Assets** workflow manually, resolve incompatible/incomplete imports through vendor guidance, then reopen BigBang.
 - The operation record is written to `Library/GeurtsGameForgeBigBang/operation.json`. Private read-only Git metadata is cached beside it in `ReleaseCache/`; it supplies no executable setup instructions and is never an offline installation fallback. If storage is unreadable or has an unsupported schema, inspect that exact record manually after ensuring no UPM operation is active. BigBang does not perform automatic rollback, delete imports, remove God or introduce a recovery framework.
 
+If compilation was interrupted, BigBang returns to **Unknown** and allows **Check prerequisites** to request fresh evidence once Unity is idle. Update older BigBang versions through Package Manager, restart Unity once to clear the old session, then check again. Actual compiler errors still require fixes in Unity Console; this recovery does not bypass them.
+
 ## Remove BigBang
 
 Remove `com.geurts.gameforge.bigbang` through Unity Package Manager. God and imported libraries have independent ownership and remain installed. BigBang has no runtime code, brick registration, player settings or generated project assets. Its disposable Library operation record may remain; deleting it is optional manual housekeeping after native work has finished. Removing BigBang does not remove God, libraries, documentation, scenes or project content.

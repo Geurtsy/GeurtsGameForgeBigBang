@@ -32,7 +32,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (!File.Exists(path) || !string.Equals(Path.GetExtension(path), ".unitypackage", StringComparison.OrdinalIgnoreCase))
                 throw new IOException("Select an existing .unitypackage from your licensed vendor distribution.");
             SessionState.SetBool(ImportKey, true); CompilationEvidence.Invalidate();
-            try { AssetDatabase.ImportPackage(path, true); }
+            try { UnityEditor.AssetPackage.Package.Import(path, true); }
             catch { SessionState.SetBool(ImportKey, false); throw; }
         }
         internal static void Vendor(string library) => Application.OpenURL(library == "Odin Inspector" ?

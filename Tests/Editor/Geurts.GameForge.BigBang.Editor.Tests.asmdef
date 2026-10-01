@@ -1,8 +1,9 @@
 {
   "name": "Geurts.GameForge.BigBang.Editor.Tests",
   "rootNamespace": "Geurts.GameForge.BigBang.Editor.Tests",
-  "references": ["Geurts.GameForge.BigBang.Editor", "UnityEditor.TestRunner", "UnityEngine.TestRunner"],
+  "references": ["Geurts.GameForge.BigBang.Editor"],
   "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
   "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll"],
   "autoReferenced": false,

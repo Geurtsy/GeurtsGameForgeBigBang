@@ -75,7 +75,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static Label Text(string text, string style = null)
         {
             var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal;
-            label.textSelection.isSelectable = true;
+            label.selection.isSelectable = true;
             if (style != null) label.AddToClassList(style);
             return label;
         }

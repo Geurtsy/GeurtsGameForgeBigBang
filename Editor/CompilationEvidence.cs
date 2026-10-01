@@ -2,6 +2,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using UnityEditor;
 using UnityEditor.Compilation;
 using UnityEngine;
@@ -13,7 +15,7 @@ namespace Geurts.GameForge.BigBang.Editor
     {
         public int serial, revision, completedRevision, assemblies;
         public bool running, failed, awaitingReload, requested;
-        public string errors;
+        public string errors, inputHash;
     }
 
     /// <summary>Session-only compilation evidence. Startup never assumes that stale loaded assemblies are healthy.</summary>
@@ -22,6 +24,7 @@ namespace Geurts.GameForge.BigBang.Editor
     {
         private const string Key = "Geurts.GameForge.BigBang.Compilation";
         private static CompilationRecord _record;
+        private static object _context;
         internal static event Action Changed;
         internal static CompilationRecord Record => _record;
 
@@ -32,6 +35,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_record.awaitingReload && !_record.failed) { _record.awaitingReload = false; Save(); }
             CompilationPipeline.compilationStarted += Started;
             CompilationPipeline.assemblyCompilationFinished += AssemblyFinished;
+            CompilationPipeline.assemblyCompilationNotRequired += AssemblyNotRequired;
             CompilationPipeline.compilationFinished += Finished;
             AssetDatabase.importPackageStarted += ImportStarted;
             AssetDatabase.importPackageCompleted += ImportEnded;
@@ -41,12 +45,20 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal static void Invalidate()
         { _record.revision++; Save(); Changed?.Invoke(); }
+        internal static void InputsImported()
+        {
+            // Reload/import callbacks can report unchanged inputs after a successful cached compilation.
+            // Only identical bytes from that observed cycle retain evidence; any input change invalidates it.
+            if (string.IsNullOrEmpty(_record.inputHash) || _record.inputHash != InputHash()) Invalidate();
+        }
         private static void ImportStarted(string package) { Invalidate(); }
         private static void ImportEnded(string package) { Invalidate(); }
         private static void ImportFailed(string package, string error) { Invalidate(); }
         private static void Started(object context)
         {
+            _context = context;
             _record.running = true; _record.failed = false; _record.errors = "";
+            _record.inputHash = InputHash();
             _record.assemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
@@ -64,9 +76,18 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             Save();
         }
+        private static void AssemblyNotRequired(string assemblyPath)
+        {
+            // Unity's supported event confirms that this assembly participates using a valid cached result.
+            if (!_record.running) return;
+            _record.assemblies++; Save();
+        }
         private static void Finished(object context)
         {
+            if (!ReferenceEquals(_context, context)) { _record.inputHash = ""; Invalidate(); return; }
+            _context = null;
             _record.running = false; _record.requested = false; _record.serial++;
+            if (_record.inputHash != InputHash()) _record.inputHash = "";
             _record.completedRevision = _record.revision;
             _record.awaitingReload = !_record.failed && _record.assemblies > 0;
             Save(); Changed?.Invoke();
@@ -77,7 +98,7 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 if (_record.running || EditorApplication.isCompiling) return COMPILE_STATE.RUNNING;
                 if (_record.failed || EditorUtility.scriptCompilationFailed) return COMPILE_STATE.FAILED;
-                if (_record.serial == 0 || _record.assemblies == 0 || _record.awaitingReload ||
+                if (_record.serial == 0 || _record.assemblies == 0 || string.IsNullOrEmpty(_record.inputHash) || _record.awaitingReload ||
                     _record.completedRevision != _record.revision) return COMPILE_STATE.UNKNOWN;
                 return COMPILE_STATE.SUCCEEDED;
             }
@@ -89,15 +110,34 @@ namespace Geurts.GameForge.BigBang.Editor
             CompilationPipeline.RequestScriptCompilation(RequestScriptCompilationOptions.CleanBuildCache);
         }
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
+        private static string InputHash()
+        {
+            try
+            {
+                var paths = AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
+                    .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
+                    .Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json" })
+                    .Select(Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+                var inputs = new StringBuilder();
+                using (var sha = SHA256.Create())
+                {
+                    foreach (string path in paths)
+                        inputs.Append(path).Append('|').Append(File.Exists(path) ? Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))) : "absent").Append('\n');
+                    return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(inputs.ToString())));
+                }
+            }
+            catch (IOException) { return ""; }
+            catch (UnauthorizedAccessException) { return ""; }
+        }
     }
 
     internal sealed class CompilationInputWatcher : AssetPostprocessor
     {
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] previous)
         {
-            if (imported.Concat(deleted).Concat(moved).Concat(previous).Any(Relevant)) CompilationEvidence.Invalidate();
+            if (imported.Concat(deleted).Concat(moved).Concat(previous).Any(Relevant)) CompilationEvidence.InputsImported();
         }
-        private static bool Relevant(string path)
+        internal static bool Relevant(string path)
         {
             string extension = Path.GetExtension(path);
             return extension == ".cs" || extension == ".dll" || extension == ".asmdef" || extension == ".asmref" ||

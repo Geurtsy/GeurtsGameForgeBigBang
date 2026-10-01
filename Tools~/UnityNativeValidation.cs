@@ -22,7 +22,15 @@ namespace Geurts.GameForge.BigBang.Validation
         private static Request _native;
         private static double _nextPoll;
         private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-        static UnityNativeValidation() { if (SessionState.GetBool(Key + "active", false)) EditorApplication.update += Poll; }
+        static UnityNativeValidation()
+        {
+            Debug.Log("BigBang native fixture loaded: active=" + SessionState.GetBool(Key + "active", false) + ", phase=" + SessionState.GetString(Key + "phase", ""));
+            CompilationPipeline.compilationStarted += context => Debug.Log("BigBang fixture: compilation started.");
+            CompilationPipeline.assemblyCompilationFinished += (path, messages) => Debug.Log("BigBang fixture: assembly finished " + path + " / messages=" + messages.Length);
+            CompilationPipeline.assemblyCompilationNotRequired += path => Debug.Log("BigBang fixture: cached assembly " + path);
+            CompilationPipeline.compilationFinished += context => Debug.Log("BigBang fixture: compilation finished.");
+            if (SessionState.GetBool(Key + "active", false)) EditorApplication.update += Poll;
+        }
 
         /// <summary>Runs only the explicitly selected isolated native validation mode; state survives script reloads.</summary>
         public static void Run()
@@ -48,6 +56,7 @@ namespace Geurts.GameForge.BigBang.Validation
             }
             SessionState.SetString(Key + "scenes", SceneSignature());
             SessionState.SetString(Key + "settings", SettingsSignature());
+            Debug.Log("BigBang native fixture started: " + mode);
             EditorApplication.update -= Poll; EditorApplication.update += Poll;
         }
 
@@ -98,6 +107,9 @@ namespace Geurts.GameForge.BigBang.Validation
                 if (phase == "compile")
                 {
                     Call(controller, "RefreshLocal"); object readiness = Value(controller, "Readiness");
+                    Type journal = Service.Assembly.GetType("Geurts.GameForge.BigBang.Editor.CompilationEvidence");
+                    File.WriteAllText(SessionState.GetString(Key + "report", "") + ".progress.json",
+                        JsonUtility.ToJson(journal.GetProperty("Record", Flags).GetValue(null), true) + "\n" + JsonUtility.ToJson(readiness, true));
                     string state = Value(readiness, "Compilation").ToString();
                     if (state == "FAILED") throw new Exception("Fresh readiness compilation failed: " + Value(readiness, "CompileDetails"));
                     if (state != "SUCCEEDED") return;

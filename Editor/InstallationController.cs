@@ -20,12 +20,13 @@ namespace Geurts.GameForge.BigBang.Editor
         internal Readiness Readiness { get; private set; }
         internal InstalledGod Installed { get; private set; }
         internal string StorageError { get; private set; }
+        internal bool ResolvingRelease => _resolver?.Busy ?? false;
         internal bool Active => (_resolver?.Busy ?? false) || _packages.Busy || Record.stage == INSTALL_STAGE.INSTALLING || Record.stage == INSTALL_STAGE.VALIDATING;
         internal string InstallReason => !string.IsNullOrEmpty(StorageError) ? StorageError :
             Active ? "Wait for the current operation. Closing the window does not cancel Unity's request." :
             !Record.inventoryKnown ? "Select Check prerequisites to inspect the installed packages first." :
             Installed != null ? "God is already installed. BigBang preserves its version and source." :
-            !_releaseKnown ? "Select Check prerequisites to resolve the latest published God release from its official Git repository." :
+            !_releaseKnown ? "Select Get Latest Git Source to find the latest published God release, then install." :
             Readiness?.BlockReason ?? "Select Check prerequisites.";
         internal bool CanInstall => string.IsNullOrEmpty(InstallReason);
         internal string OpenReason => Record.stage != INSTALL_STAGE.READY ? "God must pass installation and compilation verification first." :
@@ -49,7 +50,7 @@ namespace Geurts.GameForge.BigBang.Editor
                     SetLocal(INSTALL_STAGE.UNKNOWN, "Previous Unity session: select Check prerequisites to reconcile the interrupted or saved outcome.");
             }
             else if (Record.stage == INSTALL_STAGE.CHECKING)
-                SetLocal(INSTALL_STAGE.UNKNOWN, "Release check interrupted by reload. Select Check prerequisites; no installation was dispatched.");
+                SetLocal(INSTALL_STAGE.UNKNOWN, "Setup check interrupted by reload. Check prerequisites, then Get Latest Git Source; no installation was dispatched.");
             else if (Record.stage == INSTALL_STAGE.INSTALLING || Record.stage == INSTALL_STAGE.VALIDATING)
             {
                 // A reload never re-submits an Add. Only an observed success can resume validation locally.
@@ -61,20 +62,34 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void Check()
         {
-            if (_packages.Busy || (_resolver?.Busy ?? false) || !string.IsNullOrEmpty(StorageError)) return;
-            Readiness = _probe.Inspect(Target);
-            if (!string.IsNullOrEmpty(Readiness.BusyReason)) { Record.message = Readiness.BusyReason; return; }
-            // Compilation serials belong to one Unity launch; an old session's counter cannot gate this launch.
-            // The explicit check still requires successful evidence observed in the current session.
-            if (Record.session != _session) Record.compilationAtStart = -1;
-            Record.session = _session; Record.compilationRequested = false;
-            Record.inventoryKnown = false; _resumeVerification = false;
+            if (!PrepareCheck()) return;
+            try { ListPackages(); }
+            catch (Exception exception) { FailUnknown(exception.Message); }
+        }
+
+        /// <summary>Explicitly retrieves the current God release independently of the local prerequisite action.</summary>
+        internal void GetLatestSource()
+        {
+            if (!PrepareCheck()) return;
             try
             {
                 if (_resolver != null) { Resolve(false); return; }
                 ListPackages();
             }
             catch (Exception exception) { FailUnknown(exception.Message); }
+        }
+
+        private bool PrepareCheck()
+        {
+            if (_packages.Busy || ResolvingRelease || !string.IsNullOrEmpty(StorageError)) return false;
+            Readiness = _probe.Inspect(Target);
+            if (!string.IsNullOrEmpty(Readiness.BusyReason)) { Record.message = Readiness.BusyReason; return false; }
+            // Compilation serials belong to one Unity launch; an old session's counter cannot gate this launch.
+            // The explicit check still requires successful evidence observed in the current session.
+            if (Record.session != _session) Record.compilationAtStart = -1;
+            Record.session = _session; Record.compilationRequested = false;
+            Record.inventoryKnown = false; _resumeVerification = false;
+            return true;
         }
 
         private void ListPackages()

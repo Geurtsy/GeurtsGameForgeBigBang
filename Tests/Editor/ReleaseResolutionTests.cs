@@ -27,20 +27,28 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         { var target = _profile.Freeze(); target.version = version; target.commit = new string('a', 40); return target; }
         private void Checked()
         {
-            _controller.Check(); _resolver.Complete(new ReleaseResult { Target = _profile.Freeze() }); _controller.Tick();
+            _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Target = _profile.Freeze() }); _controller.Tick();
             _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
         }
         [Test] public void OpeningDoesNotResolveOrAuthorizeBundledTarget()
         { Assert.That(_resolver.Starts, Is.Zero); Assert.That(_controller.SelectedRelease, Is.Null); Assert.That(_controller.CanInstall, Is.False); }
-        [Test] public void CheckResolvesBeforeInventoryAndCoalescesClicks()
+        [Test] public void LocalPrerequisitesDoNotStartGitResolution()
         {
-            _controller.Check(); _controller.Check(); Assert.That(_resolver.Starts, Is.EqualTo(1)); Assert.That(_packages.Lists, Is.Zero);
+            _controller.Check(); _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+            Assert.That(_resolver.Starts, Is.Zero); Assert.That(_packages.Lists, Is.EqualTo(1));
+            Assert.That(_controller.Readiness.Compilation, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+            Assert.That(_controller.CanInstall, Is.False);
+            Assert.That(_controller.InstallReason, Does.Contain("Get Latest Git Source"));
+        }
+        [Test] public void LatestSourceResolvesBeforeInventoryAndCoalescesClicks()
+        {
+            _controller.GetLatestSource(); _controller.GetLatestSource(); Assert.That(_resolver.Starts, Is.EqualTo(1)); Assert.That(_packages.Lists, Is.Zero);
             _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
             Assert.That(_packages.Lists, Is.EqualTo(1)); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
         }
         [Test] public void FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget()
         {
-            Checked(); _controller.Check(); _resolver.Complete(new ReleaseResult { Error = "Authentication unavailable" }); _controller.Tick();
+            Checked(); _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Error = "Authentication unavailable" }); _controller.Tick();
             _controller.Install(); Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.CanInstall, Is.False);
             Assert.That(_controller.SelectedRelease, Is.Null); Assert.That(_controller.Record.error, Does.Contain("Authentication"));
         }
@@ -62,11 +70,34 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         [Test] public void PrerequisiteLossDuringResolutionPreventsDispatch()
         { Checked(); _controller.Install(); _probe.Value.Odin = false; _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick(); Assert.That(_packages.Adds, Is.Zero); }
         [Test] public void CancelledSuccessfulResolutionCannotDispatchOrStartInventory()
-        { _controller.Check(); _controller.Cancel(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick(); Assert.That(_packages.Adds + _packages.Lists, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.CANCELLED)); }
+        { _controller.GetLatestSource(); _controller.Cancel(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick(); Assert.That(_packages.Adds + _packages.Lists, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.CANCELLED)); }
         [Test] public void CancelDuringInstallResolutionCannotDispatch()
         { Checked(); _controller.Install(); _controller.Cancel(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick(); Assert.That(_packages.Adds, Is.Zero); }
         [Test] public void ReloadCannotRestartReleaseResolutionOrAdd()
-        { _controller.Check(); _resolver = new FakeResolver(); _controller = Create(); _controller.Tick(); Assert.That(_resolver.Starts + _packages.Adds, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.UNKNOWN)); }
+        { _controller.GetLatestSource(); _resolver = new FakeResolver(); _controller = Create(); _controller.Tick(); Assert.That(_resolver.Starts + _packages.Adds, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.UNKNOWN)); }
+        [Test] public void LatestSourceAfterCompileReloadEnablesInstallWithoutAnotherCompile()
+        {
+            _probe.Value.Compilation = COMPILE_STATE.UNKNOWN;
+            _controller.Check(); _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+            Assert.That(_probe.Compiles, Is.EqualTo(1));
+            _probe.Value.Compilation = COMPILE_STATE.SUCCEEDED; _probe.Value.CompilationSerial++;
+            _packages = new InstallationControllerTests.FakePackages(); _resolver = new FakeResolver(); _controller = Create();
+            _controller.RefreshLocal(); Assert.That(_controller.CanInstall, Is.False);
+            _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
+            _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+            Assert.That(_controller.CanInstall, Is.True); Assert.That(_probe.Compiles, Is.EqualTo(1));
+            Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
+        }
+        [Test] public void LocalRecheckKeepsVerifiedSourceWithoutGitRequests()
+        {
+            Checked(); _controller.Check(); _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
+            Assert.That(_resolver.Starts, Is.EqualTo(1)); Assert.That(_controller.CanInstall, Is.True);
+        }
+        [Test] public void BusyLatestSourceDoesNotStartGitOrPackageRequests()
+        {
+            _probe.Value.BusyReason = "Wait for Unity compilation."; _controller.GetLatestSource();
+            Assert.That(_resolver.Starts + _packages.Lists + _packages.Adds, Is.Zero);
+        }
         [Test] public void ReloadKeepsTheActuallyInstalledFrozenRelease()
         {
             Checked(); _controller.Install(); var latest = Release(); _resolver.Complete(new ReleaseResult { Target = latest }); _controller.Tick();

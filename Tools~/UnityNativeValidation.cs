@@ -40,7 +40,7 @@ namespace Geurts.GameForge.BigBang.Validation
             string[] args = Environment.GetCommandLineArgs();
             string mode = Argument(args, "-bigbangValidationMode");
             string report = Path.GetFullPath(Argument(args, "-bigbangValidationReport"));
-            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure" && mode != "compilation-recovery") throw new InvalidOperationException("Unknown validation mode.");
+            if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure" && mode != "compilation-recovery" && mode != "source-button") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
             SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
@@ -158,12 +158,34 @@ namespace Geurts.GameForge.BigBang.Validation
                         SessionState.SetString(Key + "originalPath", Environment.GetEnvironmentVariable("PATH") ?? "");
                         Environment.SetEnvironmentVariable("PATH", "");
                     }
-                    SessionState.SetString(Key + "phase", "check"); Call(controller, "Check"); return;
+                    if (mode == "source-button") { SessionState.SetString(Key + "phase", "local_check"); Call(controller, "Check"); return; }
+                    SessionState.SetString(Key + "phase", "check"); Call(controller, "GetLatestSource"); return;
+                }
+                if (phase == "local_check")
+                {
+                    Call(controller, "Tick");
+                    if ((bool)Value(controller, "Active")) return;
+                    if (Value(controller, "SelectedRelease") != null || (bool)Value(controller, "CanInstall")) throw new Exception("Local check unexpectedly resolved Git or authorized installation.");
+                    SessionState.SetString(Key + "phase", "source_reload");
+                    EditorUtility.RequestScriptReload(); return;
+                }
+                if (phase == "source_reload")
+                {
+                    SessionState.SetString(Key + "phase", "check"); Call(controller, "GetLatestSource"); return;
                 }
                 if (phase == "check")
                 {
                     Call(controller, "Tick");
                     if (Stage(controller) == "CHECKING" || Stage(controller) == "VALIDATING") return;
+                    if (mode == "source-button")
+                    {
+                        Call(controller, "RefreshLocal");
+                        if (!(bool)Value(controller, "CanInstall")) throw new Exception("Source action did not enable installation: " + Value(controller, "InstallReason"));
+                        if (Value(Value(controller, "Readiness"), "Compilation").ToString() != "SUCCEEDED") throw new Exception("Source action lost successful compilation evidence.");
+                        if ((bool)Value(Value(controller, "Record"), "dispatched")) throw new Exception("Source lookup dispatched installation.");
+                        object source = Value(controller, "SelectedRelease");
+                        Complete(true, "Local prerequisites passed; after a real domain reload Get Latest Git Source selected God " + Value(source, "version") + " at " + Value(source, "commit") + " and enabled Install God without installing."); return;
+                    }
                     if (mode == "release-failure")
                     {
                         if (Stage(controller) != "UNKNOWN" || (bool)Value(controller, "CanInstall") ||
@@ -213,13 +235,13 @@ namespace Geurts.GameForge.BigBang.Validation
                 {
                     Call(controller, "RefreshLocal"); object readiness = Value(controller, "Readiness");
                     if (Value(readiness, "Compilation").ToString() != "SUCCEEDED") return;
-                    SessionState.SetString(Key + "phase", "recovered_check"); Call(controller, "Check"); return;
+                    SessionState.SetString(Key + "phase", "recovered_check"); Call(controller, "GetLatestSource"); return;
                 }
                 Call(controller, "Tick");
                 string stage = Stage(controller);
                 if (stage == "INSTALLATION_FAILED" || stage == "COMPILATION_FAILED" || stage == "EXISTING_UNSUPPORTED") throw new Exception(Value(Value(controller, "Record"), "message").ToString());
                 if (stage == "UNKNOWN" && !SessionState.GetBool(Key + "reconciled", false))
-                { SessionState.SetBool(Key + "reconciled", true); Call(controller, "Check"); return; }
+                { SessionState.SetBool(Key + "reconciled", true); Call(controller, "GetLatestSource"); return; }
                 if (stage == "READY") Complete(true, (mode == "compiler-failure" ? "Native compilation failure blocked stale God/vendor assemblies; successful recovery and explicit check restored readiness. " : "") + Value(Value(controller, "Record"), "message"));
             }
             catch (Exception exception) { Complete(false, (exception.InnerException ?? exception).ToString()); }

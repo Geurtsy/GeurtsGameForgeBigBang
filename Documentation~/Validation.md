@@ -1,3 +1,18 @@
+# BigBang 0.2.3 long-path compilation validation
+
+The live Unity project reproduced the reported failure: the 0.2.2 checker observed 174 assemblies and a completed reload without compiler errors, but returned Unknown because reading an existing URP source at exactly 260 path characters threw DirectoryNotFoundException. The error had been swallowed into an empty input fingerprint. [Live diagnosis](../Evidence~/LiveCompilation/live-diagnosis.json).
+
+Version 0.2.3 separates normalized path identity from extended-length Windows file access, streams input hashes, reports unreadable inputs with a path and reason, and requests normal incremental compilation without clearing Unity build caches. Cached-only success requires no reload; changed assemblies still require reload, and compiler errors continue to block readiness.
+
+- **101 passed, zero failures/skips** in each Git-resolved Unity 6000.6.3f1 environment: [clean](../Evidence~/LiveCompilation/clean-tests.xml), [stale Odin symbol](../Evidence~/LiveCompilation/stale-tests.xml), and [real Odin/Quantum Console/God imports](../Evidence~/LiveCompilation/vendor-tests.xml). Real-file tests cover 260/320-character paths, changed contents, missing inputs, held file locks and path normalization.
+- [Native compiler failure and recovery](../Evidence~/LiveCompilation/native-compiler-failure.json) confirms errors block stale loaded assemblies and a subsequent successful compilation restores readiness, with scenes, settings, assets and unrelated packages preserved.
+- [Real Git release discovery](../Evidence~/LiveCompilation/latest-god-discovery.json) fetched God **0.28.1**, commit `0aade4123361066dec8b0438af453354963462a0`. Existing God 0.27.0 was preserved by that fixture. The bundled minimum profile is not an install fallback; each new Install performs a fresh release lookup.
+- [Live project preservation](../Evidence~/LiveCompilation/live-preservation.json): all 765 pre-existing project files, including package manifests/locks and settings, retained their hashes. The temporary diagnostic was removed. The user explicitly chose manual BigBang installation; fixed-version verification in the open project remains unperformed. No God installation or visual/keyboard acceptance is claimed.
+
+The [evidence manifest](../Evidence~/LiveCompilation/validation-manifest.json) records tested commits and Editor/Tests tree identities. Final source `bbea59668eb0afc39827b7cf7d01097055d34303` includes a readiness-message wording correction after native testing at `02d10785ebfd1e28c83259d93d9b84d74f5c579a`; all three 101-test reports use the final source. Package/theme validation and CRLF/diff checks also pass.
+
+The reports below are historical evidence for earlier releases.
+
 # BigBang 0.2.2 compilation recovery validation
 
 Fixes interrupted compilation tracking and stale local readiness after Unity finishes a compile/reload. Running/requested flags no longer persist indefinitely across a domain reload. An incomplete cycle returns to Unknown; fresh compilation evidence remains required. Equal boxed contexts finish the same cycle, while unmatched completion clears activity without granting success. Local idle transitions refresh readiness without a remote query or package installation.

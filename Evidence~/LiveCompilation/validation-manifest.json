@@ -1,0 +1,31 @@
+{
+  "package": "com.geurts.gameforge.bigbang",
+  "version": "0.2.3",
+  "verifiedUtc": "2026-10-01T07:50:16.7106423Z",
+  "unity": "6000.6.3f1",
+  "testedProductionCommit": "bbea59668eb0afc39827b7cf7d01097055d34303",
+  "editorTree": "4611f4f6dda515702596600accf19b5d2e4f6d96",
+  "testsTree": "86b7ba22446b76971a1cd04788b13e750119d6e9",
+  "nativeTestCommit": "02d10785ebfd1e28c83259d93d9b84d74f5c579a",
+  "nativeEditorTree": "98d6fbdf659002779e26e3ea21c7ba3fa99f5d45",
+  "nativeDifference": "Final source only changes the readiness message from waiting for a reload to waiting for Unity to finish.",
+  "testsPerEnvironment": 101,
+  "environments": [
+    "clean",
+    "stale Odin symbol",
+    "real Odin and Quantum Console imports"
+  ],
+  "reports": [
+    "clean-tests.xml",
+    "stale-tests.xml",
+    "vendor-tests.xml",
+    "native-compiler-failure.json",
+    "live-diagnosis.json",
+    "live-preservation.json",
+    "latest-god-discovery.json"
+  ],
+  "visualAcceptance": "Not exercised",
+  "consumerPackagesChanged": false,
+  "fixedLiveInstallationVerified": false,
+  "consumerUpdateChoice": "User will update BigBang manually"
+}

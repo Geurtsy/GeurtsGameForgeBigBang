@@ -1,0 +1,9 @@
+{
+  "nativeFixture": "compiler-failure",
+  "source": "Real GitReleaseResolver Check prerequisite lookup in isolated LatestVendor",
+  "selectedVersion": "0.28.1",
+  "resolvedCommit": "0aade4123361066dec8b0438af453354963462a0",
+  "existingGodPreserved": "0.27.0",
+  "installFallbackUsed": false,
+  "note": "The native resolver cache FETCH_HEAD and root package manifest were read back after the completed check. Existing God is intentionally preserved; this is release discovery evidence, not a new God installation."
+}

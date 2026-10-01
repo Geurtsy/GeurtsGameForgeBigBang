@@ -9,7 +9,7 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.3.0`, the immutable release tag. The [0.3.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.3.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
-This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](Validation.md) for the remaining coverage.
+This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](SeparateGitSourceValidation.md) for the remaining coverage.
 
 ## Prepare prerequisites
 

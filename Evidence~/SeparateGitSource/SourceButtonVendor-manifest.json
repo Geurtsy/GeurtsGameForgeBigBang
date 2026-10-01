@@ -1,0 +1,12 @@
+{
+  "testables": [
+    "com.geurts.gameforge.bigbang"
+  ],
+  "dependencies": {
+    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#d71f7419f625cb1aed1f73ac138a6853d7ac1b69",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.test-framework": "1.8.0",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.modules.screencapture": "1.0.0"
+  }
+}

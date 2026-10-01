@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - 2026-10-01
+
+- Accept a successful cached-only compilation without waiting for an unnecessary script reload; changed assemblies still require reload.
+- Cover cached-only, changed-output, compiler-failure and startup-unknown behavior in regression tests.
+
 ## 0.2.2 - 2026-10-01
 
 - Recover interrupted compilation tracking after script reload without treating stale assemblies as successful evidence.

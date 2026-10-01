@@ -86,17 +86,60 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             try { File.WriteAllText(Path.Combine(root, "Library", "GeurtsGameForgeBigBang", "operation.json"), "{\"schemaVersion\":99}"); Assert.Throws<IOException>(() => new OperationStore(root).Load()); }
             finally { Directory.Delete(root, true); }
         }
-        [Test] public void CachedCompilationAndUnchangedImportRetainObservedEvidence()
+        [Test] public void CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport()
         {
             WithJournal(() =>
             {
                 object context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN), "Reload must finish before ready.");
-                CompilationEvidence.Record.awaitingReload = false;
+                Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED), "Unchanged loaded assemblies need no reload.");
                 CompilationEvidence.InputsImported();
                 Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
                 Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(1));
+                Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.Zero);
+            });
+        }
+        [Test] public void ChangedAssemblyRequiresReloadBeforeReadiness()
+        {
+            WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll");
+                JournalAssemblyFinished("changed.dll"); JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(2));
+                Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.EqualTo(1));
+                Assert.That(CompilationEvidence.Record.awaitingReload, Is.True);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN), "Idle alone must not authorize changed assemblies before reload.");
+                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+
+                context = new object(); JournalEvent("Started", context);
+                JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.Zero);
+                Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+            });
+        }
+        [Test] public void FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded()
+        {
+            WithJournal(() =>
+            {
+                object context = new object(); JournalEvent("Started", context);
+                JournalAssemblyFinished("failed.dll", new CompilerMessage
+                { type = CompilerMessageType.Error, file = "Assets/failed.cs", message = "Expected compiler failure", line = 1 });
+                JournalEvent("Finished", context);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
+                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
+                Assert.That(CompilationEvidence.Record.errors, Does.Contain("Expected compiler failure"));
+            });
+        }
+        [Test] public void IdleWithoutObservedCompilationRemainsUnknown()
+        {
+            WithJournal(() =>
+            {
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(CompilationEvidence.Record.serial, Is.Zero);
             });
         }
         [Test] public void ChangedInputsInvalidateSuccessfulLoadedEvidence()
@@ -105,7 +148,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             {
                 object context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
-                CompilationEvidence.Record.awaitingReload = false; CompilationEvidence.Record.inputHash = "different previous bytes";
+                CompilationEvidence.Record.inputHash = "different previous bytes";
                 CompilationEvidence.InputsImported();
                 Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
@@ -119,8 +162,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalEvent("Started", started); JournalEvent("AssemblyNotRequired", "cached.dll");
                 JournalEvent("Finished", finished);
                 Assert.That(CompilationEvidence.Record.running, Is.False);
-                Assert.That(CompilationEvidence.Record.awaitingReload, Is.True);
-                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
+                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
         [Test] public void UnmatchedFinishStopsRunningWithoutAuthorizingSuccess()
@@ -163,6 +206,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         private static void JournalReload() => typeof(CompilationEvidence).GetMethod("RecoverReload", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
         private static void JournalEvent(string method, object argument) => typeof(CompilationEvidence)
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });
+        private static void JournalAssemblyFinished(string path, params CompilerMessage[] messages) => typeof(CompilationEvidence)
+            .GetMethod("AssemblyFinished", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { path, messages });
         private static void WithJournal(Action assertion)
         {
             var field = typeof(CompilationEvidence).GetField("_record", BindingFlags.Static | BindingFlags.NonPublic);

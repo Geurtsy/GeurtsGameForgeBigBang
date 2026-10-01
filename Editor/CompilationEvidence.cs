@@ -13,7 +13,7 @@ namespace Geurts.GameForge.BigBang.Editor
     [Serializable]
     internal sealed class CompilationRecord
     {
-        public int serial, revision, completedRevision, assemblies;
+        public int serial, revision, completedRevision, assemblies, compiledAssemblies;
         public bool running, failed, awaitingReload, requested, pendingInputs;
         public string errors, inputHash;
     }
@@ -72,11 +72,11 @@ namespace Geurts.GameForge.BigBang.Editor
             _context = context; _tracking = true;
             _record.running = true; _record.failed = false; _record.errors = "";
             _record.inputHash = InputHash();
-            _record.assemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
+            _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
         {
-            _record.assemblies++;
+            _record.assemblies++; _record.compiledAssemblies++;
             foreach (var message in messages)
             {
                 bool obsoleteForge = message.type == CompilerMessageType.Warning &&
@@ -107,7 +107,9 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             if (_record.inputHash != InputHash()) _record.inputHash = "";
             _record.completedRevision = _record.revision;
-            _record.awaitingReload = !_record.failed && _record.assemblies > 0;
+            // Cached-only cycles leave loaded assemblies unchanged, so Unity need not reload the domain.
+            // A finished assembly callback still requires reload, even if compilation produced identical bytes.
+            _record.awaitingReload = !_record.failed && _record.compiledAssemblies > 0;
             Save(); Changed?.Invoke();
         }
         internal static COMPILE_STATE State

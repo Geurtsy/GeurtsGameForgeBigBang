@@ -67,7 +67,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _open = ActionButton(continuation, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.AddToClassList("forge-primary");
             _openReason = Text(""); continuation.Add(_openReason);
             _handoff = Text(""); continuation.Add(_handoff);
-            continuation.Add(Text("In God, refresh the catalogue and install the optional Commandments Companion. Use its existing documentation action to acquire the Forge guidance. Game scenes and project setup remain later God-owned actions."));
+            continuation.Add(Text("In God 0.29.0 or newer, open the built-in Commandments view and use its separately confirmed content update. Update older God through God first; update any installed old Companion to its passive 0.15.0 adapter. BigBang does not acquire content. Game scenes and project setup remain later God-owned actions."));
             _actionError = Text(""); _actionError.style.color = BigBangEditorTheme.Error; scroll.Add(_actionError);
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }

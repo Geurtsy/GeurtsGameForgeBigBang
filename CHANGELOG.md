@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Hand over to God 0.29.0's built-in Commandments view. Explain the passive adapter transition for existing installs without adding content acquisition or a God/Companion assembly dependency.
+
+
 ## 0.2.3 - 2026-10-01
 
 - Read compilation inputs beyond the Windows path-length boundary and show an actionable file error if verification cannot complete.

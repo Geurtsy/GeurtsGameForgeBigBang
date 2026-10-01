@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "scenesPreserved": true,
+    "settingsPreserved": true,
+    "assetsPreserved": true,
+    "unrelatedPackagesPreserved": true,
+    "playerExcluded": true,
+    "unity": "6000.6.3f1",
+    "mode": "source-button",
+    "message": "Local prerequisites passed; after a real domain reload Get Latest Git Source selected God 0.30.0 at 7b7e8b973b978f70b95f4f78c99712354cd8d5c2 and enabled Install God without installing.",
+    "godVersion": "",
+    "godCommit": "",
+    "godSource": ""
+}

@@ -10,7 +10,7 @@ namespace Geurts.GameForge.BigBang.Editor
     public sealed class BigBangWindow : EditorWindow
     {
         private Label _status, _details, _odin, _quantum, _compilation, _installed, _installReason, _openReason, _handoff, _actionError;
-        private Button _check, _install, _open, _import, _cancel;
+        private Button _check, _getSource, _install, _open, _import, _cancel;
         private IVisualElementScheduledItem _refresh;
         private string _localError;
         private Label _target;
@@ -54,9 +54,11 @@ namespace Geurts.GameForge.BigBang.Editor
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
 
-            var foundation = Card(scroll, "3. Install foundation");
-            _target = Text("Latest published God: Not checked. An explicit check reads the official Git repository."); foundation.Add(_target);
-            _pin = new TextField("Selected immutable God source") { isReadOnly = true, multiline = true }; foundation.Add(_pin);
+            var foundation = Card(scroll, "3. Get latest source and install");
+            _getSource = ActionButton(foundation, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
+            _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); foundation.Add(_target);
+            _pin = new TextField("God Git source") { isReadOnly = true, multiline = true }; foundation.Add(_pin);
+            foundation.Add(Text("After compilation or a script reload, use Get Latest Git Source to retrieve the latest release. Install God checks for a newer release again before downloading."));
             _installed = Text("Existing God: Not checked"); foundation.Add(_installed);
             _install = ActionButton(foundation, "Install God", () => BigBangService.Controller.Install()); _install.AddToClassList("forge-primary");
             _installReason = Text(""); foundation.Add(_installReason);
@@ -102,17 +104,17 @@ namespace Geurts.GameForge.BigBang.Editor
             if (controller == null)
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;
-                foreach (var button in new[] { _check, _install, _open, _import, _cancel }) button?.SetEnabled(false);
+                foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel }) button?.SetEnabled(false);
                 return;
             }
             var record = controller.Record; var readiness = controller.Readiness;
             var latest = controller.SelectedRelease;
             var selected = record.dispatched ? record.target : latest;
-            _target.text = latest == null ? "Latest published God: Not checked. Select Check prerequisites." :
+            _target.text = latest == null ? "Latest published God: Not checked. Select Get Latest Git Source." :
                 "Latest published compatible God: " + latest.version + ".";
             if (record.dispatched && selected != null) _target.text += " Existing installation/operation target: " + selected.version + ". Its exact commit remains fixed.";
             _pin.value = selected?.Source ?? "";
-            _status.text = StageLabel(record.stage);
+            _status.text = controller.ResolvingRelease ? "Getting latest Git source" : StageLabel(record.stage);
             _status.style.color = record.stage == INSTALL_STAGE.READY ? BigBangEditorTheme.Green :
                 record.stage == INSTALL_STAGE.COMPILATION_FAILED || record.stage == INSTALL_STAGE.INSTALLATION_FAILED ? BigBangEditorTheme.Error :
                 record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED ? BigBangEditorTheme.Warning : BigBangEditorTheme.Text;
@@ -123,6 +125,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _installed.text = controller.Installed == null ? "Existing God: " + (record.inventoryKnown ? "Not installed" : "Not checked") : "Existing God: " + controller.Installed.Description;
             string busy = PrerequisiteChecker.BusyReason(); bool idle = string.IsNullOrEmpty(busy);
             _check.SetEnabled(idle && !controller.Active);
+            _getSource.SetEnabled(idle && !controller.Active);
             _import.SetEnabled(idle && !controller.Active);
             _install.SetEnabled(idle && controller.CanInstall); _open.SetEnabled(idle && controller.CanOpen);
             _install.text = record.dispatched && record.stage != INSTALL_STAGE.READY ? "Retry God installation" : "Install God";

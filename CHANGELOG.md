@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-10-01
+
+- Separate local prerequisite checks from the explicit Get Latest Git Source action.
+- Allow source discovery after successful compilation or script reload without repeating compilation.
+- Keep Install God checking the latest stable compatible release before freezing its Git commit.
+- Preserve the 0.2.4 God-owned Commandments handoff.
+
 ## 0.2.4
 
 - Hand over to God 0.29.0's built-in Commandments view. Explain the passive adapter transition for existing installs without adding content acquisition or a God/Companion assembly dependency.

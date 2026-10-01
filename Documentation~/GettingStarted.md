@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.2.4
+# Getting started with BigBang 0.3.0
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
@@ -6,14 +6,14 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.2.4`, the immutable release tag. The [0.2.4 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.2.4) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.3.0`, the immutable release tag. The [0.3.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.3.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
-This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](Validation.md) for the remaining coverage.
+This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](SeparateGitSourceValidation.md) for the remaining coverage.
 
 ## Prepare prerequisites
 
-Select **Check prerequisites** to inspect the local environment, resolve the latest published compatible God release from its official Git repository, and inspect installed packages. Git access is required for this explicit check; opening the window remains offline. This release supports exactly Unity 6000.6.3f1 on Windows. Exit Play Mode and wait for imports, compilation or builds before setup.
+Select **Check prerequisites** to inspect the local environment, compilation and installed packages. This check requires no remote Git lookup. Opening the window remains offline. This release supports exactly Unity 6000.6.3f1 on Windows. Exit Play Mode and wait for imports, compilation or builds before setup.
 
 Use **Get Odin Inspector** and **Get Quantum Console** to open their supported acquisition pages. Your vendor and Unity manage licensing, account login and download. BigBang checks technical API availability separately and does not infer licence ownership from files.
 
@@ -23,15 +23,15 @@ Complete the vendor's prerequisite setup before importing its source. The tested
 
 After relevant imports, require successful compilation and any reload needed for changed assemblies. Recheck. If compilation evidence is Unknown and both required API sets are available, one explicit check may request one incremental readiness compilation without clearing Unity build caches. Unchanged cached assemblies need no additional reload. Long Windows package paths are supported; unreadable inputs show the affected file and reason. The checker does not keep requesting compilation or retry failures. It requires current Editor-compatible assemblies and actual API surfaces; a define, folder, DLL or stale loaded assembly is insufficient.
 
-The tested compatibility baseline is Odin Inspector **4.0.2.4** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
+The tested compatibility baseline is Odin Inspector **4.0.3.0** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
 
 ## Install and continue
 
-Select **Install God** once prerequisites pass and the explicit local package check confirms God is absent. BigBang checks the official repository again, selects the newest compatible stable `vMAJOR.MINOR.PATCH` release tag, resolves it to its exact commit and verifies the root God package manifest. It displays the selected version/source, persists the fixed operation target, then adds that exact Git source through Unity Package Manager. A release published during installation does not change the operation.
+Once compilation succeeds, select **Get Latest Git Source** in step 3. This separate action retrieves and displays the latest published compatible God release and its verified Git source. Repeat it after a script reload if the source says Not checked. It does not install a package or request another compilation when current evidence has succeeded. Select **Install God** once prerequisites pass, the source is verified and the explicit local package check confirms God is absent. BigBang checks the official repository again, selects the newest compatible stable `vMAJOR.MINOR.PATCH` release tag, resolves it to its exact commit and verifies the root God package manifest. It displays the selected version/source, persists the fixed operation target, then adds that exact Git source through Unity Package Manager. A release published during installation does not change the operation.
 
 The existing-installation compatibility fixture uses **God 0.27.0**, commit `3f3c7795ecf01202ec97fcb91ec0db910adbeb2b`. This historical fixture is not the latest-release selection or an install fallback. Every new installation selects the latest compatible stable release from Git at that time. God 0.27.0 declares Input System 1.20.0, uGUI 2.6.0, JSON serialization and UnityWebRequest modules. UPM resolves the selected God's own dependencies normally; BigBang does not patch God or rewrite your manifest/lockfile.
 
-Only stable release tags with a matching package identity/version and compatible Unity minimum are eligible. Branches and prerelease tags are excluded. Tags that move while being fetched, malformed manifests and failed Git/authentication checks block installation with an explanation; no bundled or previously cached target is silently installed. Resolve Git access and check again. BigBang preserves every existing God installation and does not act as its updater.
+Only stable release tags with a matching package identity/version and compatible Unity minimum are eligible. Branches and prerelease tags are excluded. Tags that move while being fetched, malformed manifests and failed Git/authentication checks block installation with an explanation; no bundled or previously cached target is silently installed. Resolve Git access and select **Get Latest Git Source** again. BigBang preserves every existing God installation and does not act as its updater.
 
 Watch the actual state: **Installing God**, **Installed - validating**, **Installed - compilation failed**, **Installation failed**, **Outcome unknown - check required**, or **God ready**. Package request success alone is insufficient. Readback must match the expected package ID, version, official Git repository and resolved commit, followed by fresh successful compilation and the verified Editor entry point.
 

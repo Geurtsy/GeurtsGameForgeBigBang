@@ -106,9 +106,11 @@ namespace Geurts.GameForge.BigBang.Editor
                 return;
             }
             var record = controller.Record; var readiness = controller.Readiness;
-            var selected = record.dispatched ? record.target : controller.SelectedRelease;
-            _target.text = selected == null ? "Latest published God: Not checked. Select Check prerequisites." :
-                "Selected God: " + selected.version + ". Installation keeps this exact commit fixed; future checks discover newer releases.";
+            var latest = controller.SelectedRelease;
+            var selected = record.dispatched ? record.target : latest;
+            _target.text = latest == null ? "Latest published God: Not checked. Select Check prerequisites." :
+                "Latest published compatible God: " + latest.version + ".";
+            if (record.dispatched && selected != null) _target.text += " Existing installation/operation target: " + selected.version + ". Its exact commit remains fixed.";
             _pin.value = selected?.Source ?? "";
             _status.text = StageLabel(record.stage);
             _status.style.color = record.stage == INSTALL_STAGE.READY ? BigBangEditorTheme.Green :

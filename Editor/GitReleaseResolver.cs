@@ -48,6 +48,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal GitReleaseResolver(InstallationTarget profile, string projectRoot)
         { _profile = profile.Freeze(); _root = Path.GetFullPath(projectRoot); }
 
+        /// <summary>Starts an explicit repository read; never submits a package installation.</summary>
         public void Begin()
         {
             if (Busy) throw new InvalidOperationException("A God release check is already running.");
@@ -65,6 +66,7 @@ namespace Geurts.GameForge.BigBang.Editor
             });
         }
 
+        /// <summary>Returns a verified release or a visible failure on the Editor thread.</summary>
         public bool Poll(out ReleaseResult result)
         {
             result = null;
@@ -168,11 +170,17 @@ namespace Geurts.GameForge.BigBang.Editor
                 path = Path.GetDirectoryName(path);
             }
         }
+        /// <summary>Cancels the read and terminates only its owned Git process.</summary>
         public void Cancel()
         {
             _cancellation?.Cancel();
-            lock (_processLock) { if (_process != null && !_process.HasExited) _process.Kill(); }
+            lock (_processLock)
+            {
+                try { if (_process != null && !_process.HasExited) _process.Kill(); }
+                catch (InvalidOperationException) { /* The owned process already exited. */ }
+            }
         }
+        /// <summary>Stops owned work before an Editor reload or shutdown.</summary>
         public void Dispose()
         {
             Cancel();

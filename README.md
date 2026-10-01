@@ -1,6 +1,6 @@
 # Geurts Game Forge BigBang
 
-Version **0.2.3**. Independent Windows Editor installer for Unity **6000.6.3f1**.
+Version **0.2.3**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) points to the service built into God 0.29.0.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 

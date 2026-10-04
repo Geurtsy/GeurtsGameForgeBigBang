@@ -1,4 +1,1 @@
 * text=auto eol=crlf
-# Unity-generated metadata retains Unity's serialization bytes.
-*.meta text eol=lf
-*.png binary

@@ -1,5 +1,5 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
-// Generated dependency-free UI Toolkit subset. Source God commit: 099170e7179ac51467d83ac4162631521088ca94. Regenerate with Tools~/SyncEditorTheme.ps1.
+// Generated dependency-free UI Toolkit subset. Source God commit: b42012288c26e3b7a3ab72834f37026859b6f925. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;
 using UnityEngine;
@@ -45,13 +45,21 @@ namespace Geurts.GameForge.BigBang.Editor
             if (alreadyOpen || window.docked || window.maximized) return window;
 
             window.minSize = minimumSize;
+            SetInitialSize(window, minimumSize);
+            return window;
+        }
+
+        /// <summary>Fits the canonical initial size for a newly created modal utility; existing windows should keep their position.</summary>
+        public static void SetInitialSize(EditorWindow window, Vector2 minimumSize)
+        {
+            if (window == null) throw new ArgumentNullException(nameof(window));
+            window.minSize = minimumSize;
             // Fit the preferred size to the main Editor area while retaining the window's supported minimum.
             Rect editor = EditorGUIUtility.GetMainWindowPosition();
             var size = new Vector2(
                 Mathf.Max(minimumSize.x, Mathf.Min(1000f, editor.width - 40f)),
                 Mathf.Max(minimumSize.y, Mathf.Min(760f, editor.height - 80f)));
             window.position = new Rect(editor.center - size * 0.5f, size);
-            return window;
         }
 
         /// <summary>Attaches the common USS theme without changing any other Unity or vendor surface.</summary>

@@ -1,0 +1,110 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace Geurts.GameForge.BigBang.Editor.Tests
+{
+    internal sealed class BigBangAppearanceTests
+    {
+        [Test] public void ClosedHeaderRetainsUncheckedWarningErrorAndCorrection()
+        {
+            var section = new BigBangSection("native_section", "Local status", false);
+            Assert.That(section.Status.text, Does.StartWith("Not checked"));
+            Assert.That(section.Status.GetFirstAncestorOfType<Foldout>(), Is.Null);
+            Assert.That(section.Icon.image, Is.Not.Null);
+            var original = section.Icon.image;
+            section.SetStatus("Warning", "Read the local reason."); Assert.That(section.Status.text, Does.Contain("Warning")); Assert.That(section.Icon.image, Is.Not.SameAs(original));
+            section.SetStatus("Error", "Recorded operation failed."); Assert.That(section.Status.text, Does.Contain("Error"));
+            Assert.That(section.Foldout.value, Is.False);
+            section.SetStatus("Information", "Corrected local evidence."); Assert.That(section.Status.text, Does.Not.Contain("failed")); Assert.That(section.Foldout.value, Is.False);
+        }
+        [Test] public void ReconstructionRetainsFoldingAndPinnedOperationControls()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            try
+            {
+                window.CreateGUI(); var root = window.rootVisualElement;
+                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(4));
+                var section = root.Q<BigBangSection>("bigbang_source"); section.Foldout.value = false;
+                foreach (string name in new[] { "bigbang_install", "bigbang_cancel", "bigbang_open", "bigbang_source_pin", "bigbang_action_error" })
+                {
+                    var element = root.Q(name); Assert.That(element, Is.Not.Null, name);
+                    Assert.That(element.GetFirstAncestorOfType<ScrollView>(), Is.Null, name);
+                    Assert.That(element.GetFirstAncestorOfType<Foldout>(), Is.Null, name);
+                }
+                window.CreateGUI(); Assert.That(root.Q<BigBangSection>("bigbang_source").Foldout.value, Is.False);
+                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(4));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
+        [Test] public void ClosedScopesShowActualRecordedFailureAndClearAfterCorrectionWithoutRequests()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>(); var packages = new Packages(); var probe = new Probe(); var store = new Store(); var handoff = new Handoff();
+            var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+            var controller = new InstallationController(target, packages, probe, store, handoff, "appearance_fixture");
+            try
+            {
+                window.CreateGUI(); foreach (var section in window.rootVisualElement.Query<BigBangSection>().ToList()) section.Foldout.value = false;
+                controller.Record.stage = INSTALL_STAGE.INSTALLATION_FAILED; controller.Record.message = "Recorded native request failed; inspect before retry.";
+                controller.Record.handoffError = "The selected God route was not available.";
+                window.RefreshView(controller);
+                var source = window.rootVisualElement.Q<BigBangSection>("bigbang_source"); var continuation = window.rootVisualElement.Q<BigBangSection>("bigbang_continuation");
+                Assert.That(source.Status.text, Does.Contain("Error").And.Contain("native request failed")); Assert.That(source.Icon.image, Is.Not.Null);
+                Assert.That(continuation.Status.text, Does.Contain("Error").And.Contain("route was not available"));
+                controller.Record.stage = INSTALL_STAGE.NOT_CHECKED; controller.Record.message = "Explicit check required."; controller.Record.handoffError = null;
+                window.RefreshView(controller); Assert.That(source.Status.text, Does.Not.Contain("native request failed")); Assert.That(continuation.Status.text, Does.StartWith("Not checked"));
+                Assert.That(source.Foldout.value, Is.False); Assert.That(continuation.Foldout.value, Is.False);
+                Assert.That(packages.Requests + probe.Requests + store.Saves + handoff.Opens, Is.Zero, "Presentation must not inspect, acquire, save or install to clear a badge.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
+        [Test] public void EarlyReleasePreventsLateTreeReacquisition()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            try
+            {
+                window.CreateGUI(); var root = window.rootVisualElement; var controls = root.Q("bigbang_operation_controls");
+                typeof(BigBangWindow).GetMethod("Release", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, null);
+                window.CreateGUI(); Assert.That(root.Q("bigbang_operation_controls"), Is.SameAs(controls));
+                Assert.That(typeof(BigBangWindow).GetField("_refresh", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window), Is.Null);
+                Assert.That(typeof(BigBangWindow).GetField("_subscribed", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window), Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
+        [UnityTest] public IEnumerator NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites()
+        {
+            string manifest = File.ReadAllText("Packages/manifest.json"), lockfile = File.ReadAllText("Packages/packages-lock.json");
+            string operationPath = "Library/GeurtsGameForgeBigBang/operation.json"; string operation = File.Exists(operationPath) ? File.ReadAllText(operationPath) : null;
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            try
+            {
+                window.Show(); yield return null; window.CreateGUI(); yield return null;
+                foreach (var section in window.rootVisualElement.Query<BigBangSection>().ToList())
+                {
+                    section.Foldout.value = false; yield return null;
+                    Assert.That(section.Status.panel, Is.Not.Null); Assert.That(section.Status.visible, Is.True); Assert.That(section.Status.text, Is.Not.Empty); Assert.That(section.Icon.image, Is.Not.Null);
+                }
+                Assert.That(window.rootVisualElement.Q<TextField>("bigbang_source_pin").isReadOnly, Is.True);
+                Assert.That(File.ReadAllText("Packages/manifest.json"), Is.EqualTo(manifest)); Assert.That(File.ReadAllText("Packages/packages-lock.json"), Is.EqualTo(lockfile));
+                Assert.That(File.Exists(operationPath) ? File.ReadAllText(operationPath) : null, Is.EqualTo(operation));
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally { window.Close(); }
+        }
+        private sealed class Packages : IPackageAdapter
+        { internal int Requests; public bool Busy => false; public void List() => Requests++; public void Add(string source) => Requests++; public bool Poll(out PackageResult result) { result = null; return false; } public InstalledGod ReadLocal() => null; }
+        private sealed class Probe : IReadinessProbe
+        { internal int Requests; public Readiness Inspect(InstallationTarget target) { Requests++; return new Readiness(); } public void RequestCompilation() => Requests++; }
+        private sealed class Store : IOperationStore
+        { internal int Saves; public OperationRecord Load() => new OperationRecord { session = "appearance_fixture" }; public void Save(OperationRecord record) => Saves++; }
+        private sealed class Handoff : IGodHandoff { internal int Opens; public bool Open(string route) { Opens++; return false; } }
+    }
+}

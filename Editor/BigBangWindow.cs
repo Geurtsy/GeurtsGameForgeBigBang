@@ -1,5 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -15,17 +17,37 @@ namespace Geurts.GameForge.BigBang.Editor
         private string _localError;
         private Label _target;
         private TextField _pin;
+        private readonly Dictionary<string, BigBangSection> _sections = new Dictionary<string, BigBangSection>();
+        private ScrollView _scroll;
+        private bool _subscribed, _lifetimeEnded;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
         public static void Open() => BigBangEditorTheme.OpenWindow<BigBangWindow>(new Vector2(360, 300), "BigBang");
 
-        private void OnEnable() { BigBangService.Changed += RefreshView; }
-        private void OnDisable() { BigBangService.Changed -= RefreshView; _refresh?.Pause(); }
+        private void OnEnable()
+        {
+            _lifetimeEnded = false; if (_subscribed) return; _subscribed = true;
+            BigBangService.Changed += RefreshView;
+            AssemblyReloadEvents.beforeAssemblyReload += Release;
+            EditorApplication.quitting += Release;
+        }
+        private void OnDisable() => Release();
+        private void Release()
+        {
+            _lifetimeEnded = true; _refresh?.Pause(); _refresh = null;
+            if (!_subscribed) return; _subscribed = false;
+            BigBangService.Changed -= RefreshView;
+            AssemblyReloadEvents.beforeAssemblyReload -= Release;
+            EditorApplication.quitting -= Release;
+        }
 
         /// <summary>Builds the local UI without starting checks, downloads, imports or installations.</summary>
         public void CreateGUI()
         {
+            if (_lifetimeEnded) return;
+            var expansion = _sections.ToDictionary(item => item.Key, item => item.Value.Foldout.value);
+            Vector2 offset = _scroll?.scrollOffset ?? Vector2.zero; _sections.Clear();
             var root = rootVisualElement; root.Clear(); BigBangEditorTheme.ApplyToolkit(root);
             var header = new VisualElement(); header.AddToClassList("forge-header"); root.Add(header);
             header.Add(Text("Geurts Game Forge", "forge-eyebrow"));
@@ -33,18 +55,17 @@ namespace Geurts.GameForge.BigBang.Editor
             header.Add(Text("Prepare the required libraries and install Geurts Game Forge God."));
             _status = Text("Not checked"); header.Add(_status);
             _details = Text(""); header.Add(_details);
-            var scroll = new ScrollView(); scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
-            var operationDetails = new Foldout { text = "Operation details", value = false };
-            _details.RemoveFromHierarchy(); operationDetails.Add(_details); scroll.Add(operationDetails);
+            var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
+            var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); root.Add(actions);
 
-            var prerequisites = Card(scroll, "1. Check prerequisites");
+            var prerequisites = Card(scroll, "bigbang_prerequisites", "1. Check prerequisites", expansion);
             prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
             _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
             _odin = Text("Odin Inspector: Not checked"); prerequisites.Add(_odin);
             _quantum = Text("Quantum Console: Not checked"); prerequisites.Add(_quantum);
             _compilation = Text("Compilation: Unknown"); prerequisites.Add(_compilation);
 
-            var libraries = Card(scroll, "2. Prepare libraries");
+            var libraries = Card(scroll, "bigbang_libraries", "2. Prepare libraries", expansion);
             libraries.Add(Text("Acquire licensed Odin Inspector and Quantum Console through their vendor. Unity and the vendor manage your account, licence, download and import selection."));
             ActionButton(libraries, "Get Odin Inspector", () => NativeAcquisition.Vendor("Odin Inspector"));
             ActionButton(libraries, "Get Quantum Console", () => NativeAcquisition.Vendor("Quantum Console"));
@@ -54,23 +75,24 @@ namespace Geurts.GameForge.BigBang.Editor
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
 
-            var foundation = Card(scroll, "3. Get latest source and install");
+            var foundation = Card(scroll, "bigbang_source", "3. Get latest source and install", expansion);
             _getSource = ActionButton(foundation, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
-            _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); foundation.Add(_target);
-            _pin = new TextField("God Git source") { isReadOnly = true, multiline = true }; foundation.Add(_pin);
+            _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); actions.Add(_target);
+            _pin = new TextField("God Git source") { name = "bigbang_source_pin", isReadOnly = true, multiline = true }; actions.Add(_pin);
             foundation.Add(Text("After compilation or a script reload, use Get Latest Git Source to retrieve the latest release. Install God checks for a newer release again before downloading."));
             _installed = Text("Existing God: Not checked"); foundation.Add(_installed);
-            _install = ActionButton(foundation, "Install God", () => BigBangService.Controller.Install()); _install.AddToClassList("forge-primary");
-            _installReason = Text(""); foundation.Add(_installReason);
-            _cancel = ActionButton(foundation, "Stop undispatched verification", () => BigBangService.Controller.Cancel());
+            _install = ActionButton(actions, "Install God", () => BigBangService.Controller.Install()); _install.name = "bigbang_install"; _install.AddToClassList("forge-primary");
+            _installReason = Text(""); actions.Add(_installReason);
+            _cancel = ActionButton(actions, "Stop undispatched verification", () => BigBangService.Controller.Cancel()); _cancel.name = "bigbang_cancel";
             foundation.Add(Text("An active Unity Package Manager request continues when this window closes. BigBang preserves existing installations and never removes or downgrades God."));
 
-            var continuation = Card(scroll, "4. Continue");
-            _open = ActionButton(continuation, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.AddToClassList("forge-primary");
-            _openReason = Text(""); continuation.Add(_openReason);
-            _handoff = Text(""); continuation.Add(_handoff);
+            var continuation = Card(scroll, "bigbang_continuation", "4. Continue", expansion);
+            _open = ActionButton(actions, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.name = "bigbang_open"; _open.AddToClassList("forge-primary");
+            _openReason = Text(""); actions.Add(_openReason);
+            _handoff = Text(""); actions.Add(_handoff);
             continuation.Add(Text("In God 0.29.0 or newer, open the built-in Commandments view and use its separately confirmed content update. Update older God through God first; update any installed old Companion to its passive 0.15.0 adapter. BigBang does not acquire content. Game scenes and project setup remain later God-owned actions."));
-            _actionError = Text(""); _actionError.style.color = BigBangEditorTheme.Error; scroll.Add(_actionError);
+            _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error; actions.Add(_actionError);
+            scroll.scrollOffset = offset;
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }
 
@@ -82,11 +104,10 @@ namespace Geurts.GameForge.BigBang.Editor
             if (style != null) label.AddToClassList(style);
             return label;
         }
-        private static VisualElement Card(VisualElement parent, string title)
+        private VisualElement Card(VisualElement parent, string id, string title, IReadOnlyDictionary<string, bool> expansion)
         {
-            var card = new VisualElement(); card.AddToClassList("forge-card"); parent.Add(card);
-            var label = Text(title); label.style.unityFontStyleAndWeight = FontStyle.Bold; label.style.marginBottom = 8; card.Add(label);
-            return card;
+            var card = new BigBangSection(id, title, !expansion.TryGetValue(id, out var prior) || prior);
+            _sections.Add(id, card); parent.Add(card); return card.Foldout;
         }
         private Button ActionButton(VisualElement parent, string title, Action action)
         {
@@ -97,13 +118,14 @@ namespace Geurts.GameForge.BigBang.Editor
             }) { text = title };
             parent.Add(button); return button;
         }
-        private void RefreshView()
+        private void RefreshView() => RefreshView(BigBangService.Controller);
+        internal void RefreshView(InstallationController controller)
         {
-            if (_status == null) return;
-            var controller = BigBangService.Controller;
+            if (_lifetimeEnded || _status == null) return;
             if (controller == null)
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;
+                foreach (var section in _sections.Values) section.SetStatus("Error", BigBangService.InitializationError);
                 foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel }) button?.SetEnabled(false);
                 return;
             }
@@ -134,6 +156,10 @@ namespace Geurts.GameForge.BigBang.Editor
             _cancel.SetEnabled(controller.Active && (record.requestCompleted || record.stage == INSTALL_STAGE.CHECKING));
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
+            _sections["bigbang_prerequisites"].SetStatus(readiness == null ? "Not checked" : readiness.Compilation == COMPILE_STATE.FAILED ? "Error" : !string.IsNullOrEmpty(readiness.BlockReason) ? "Warning" : "Information", readiness == null ? "Select Check prerequisites." : string.IsNullOrEmpty(readiness.BlockReason) ? "The last local prerequisite check is available." : readiness.BlockReason);
+            _sections["bigbang_libraries"].SetStatus(readiness == null ? "Not checked" : !readiness.Odin || !readiness.Quantum ? "Warning" : "Information", readiness == null ? "Technical availability has not been checked; acquisition stays explicit." : !readiness.Odin || !readiness.Quantum ? "Read the individual local availability reasons inside this section." : "Local technical availability is recorded; licence ownership is not inferred.");
+            _sections["bigbang_source"].SetStatus(record.stage == INSTALL_STAGE.INSTALLATION_FAILED || !string.IsNullOrEmpty(controller.StorageError) ? "Error" : selected == null ? "Not checked" : record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED ? "Warning" : "Information", !string.IsNullOrEmpty(controller.StorageError) ? controller.StorageError : selected == null ? "Get Latest Git Source is explicit; no source lookup occurs on opening." : record.message ?? "The immutable selected source is displayed beside the operation controls.");
+            _sections["bigbang_continuation"].SetStatus(!string.IsNullOrEmpty(record.handoffError) ? "Error" : controller.CanOpen ? "Information" : record.stage == INSTALL_STAGE.COMPILATION_FAILED ? "Error" : "Not checked", !string.IsNullOrEmpty(record.handoffError) ? record.handoffError : controller.CanOpen ? "Verified God handoff is available explicitly." : controller.OpenReason);
         }
         internal static string StageLabel(INSTALL_STAGE stage)
         {

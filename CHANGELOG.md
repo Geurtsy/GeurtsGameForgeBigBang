@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Adopt native boxed collapsible steps with independent existing-controller status, visible closed-header text/icons and retained expansion state.
+- Pin source/admission, installation/handoff/cancellation controls and failure reports outside the main body scroll. Preserve original installer, recovery, compilation and acquisition behavior.
+- Release window callbacks/schedule before reload and shutdown; log unexpected explicit-action exceptions once through Unity while retaining inline correction.
+- Regenerate canonical theme subset from immutable God0.33.1 provenance with parity tooling; retain metadata/GUIDs and source policies. BigBang dependency compliance/rework is exempt.
+- Preserve manual installation and live project boundaries; full rendered/physical acceptance remains unverified.
+
 ## 0.3.0 - 2026-10-01
 
 - Separate local prerequisite checks from the explicit Get Latest Git Source action.

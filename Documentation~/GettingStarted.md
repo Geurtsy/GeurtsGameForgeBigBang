@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.3.0
+# Getting started with BigBang 0.4.0
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
@@ -6,7 +6,7 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.3.0`, the immutable release tag. The [0.3.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.3.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.4.0`, the immutable release tag. The [0.4.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.4.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](SeparateGitSourceValidation.md) for the remaining coverage.
@@ -23,7 +23,7 @@ Complete the vendor's prerequisite setup before importing its source. The tested
 
 After relevant imports, require successful compilation and any reload needed for changed assemblies. Recheck. If compilation evidence is Unknown and both required API sets are available, one explicit check may request one incremental readiness compilation without clearing Unity build caches. Unchanged cached assemblies need no additional reload. Long Windows package paths are supported; unreadable inputs show the affected file and reason. The checker does not keep requesting compilation or retry failures. It requires current Editor-compatible assemblies and actual API surfaces; a define, folder, DLL or stale loaded assembly is insufficient.
 
-The tested compatibility baseline is Odin Inspector **4.0.3.0** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
+The tested compatibility baseline is Odin Inspector **4.0.4.0** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
 
 ## Install and continue
 

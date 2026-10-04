@@ -1,0 +1,154 @@
+{
+  "nativeSourceAction": {
+    "passed": true,
+    "checks": 25,
+    "helperSha256": "c65b1c179f1261fb5bbf577fe2633eb1dfe050579e1443182142ebae28897179",
+    "probeSha256": "260e40ed24a9c4260231656fdd1b1addb016ed00abf662ee5c1c2e323ddcb5de",
+    "checksPerformed": [
+      "Actual package installation controller exists",
+      "Opening starts no release lookup or installer operation",
+      "Closed native header retains written evidence: bigbang_prerequisites",
+      "Closed native header retains severity icon: bigbang_prerequisites",
+      "Closed native header retains written evidence: bigbang_libraries",
+      "Closed native header retains severity icon: bigbang_libraries",
+      "Closed native header retains written evidence: bigbang_source",
+      "Closed native header retains severity icon: bigbang_source",
+      "Closed native header retains written evidence: bigbang_continuation",
+      "Closed native header retains severity icon: bigbang_continuation",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_install",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_cancel",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_open",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_source_pin",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_action_error",
+      "Required operation control/report is outside collapsible body scrolling: bigbang_operation_message",
+      "Native action available: Get Latest Git Source",
+      "Explicit native latest-source action starts real owning Git resolver",
+      "Real release lookup completed successfully: Prepare the libraries and verify compilation before installing God.",
+      "Actual authoritative immutable God release readback matches published0.33.1",
+      "Native pinned read-only source shows the actual resolved immutable commit",
+      "Source discovery dispatches no installation",
+      "Native source discovery preserves package manifests and lock bytes",
+      "Native source discovery preserves the exact documentation snapshot",
+      "Native source discovery creates or saves no scene"
+    ],
+    "logSha256": "96f07e1d35cf6ec0d02917259fbdca52aeff0b7074cb85614d6c1460d36f1583",
+    "exitCode": 0
+  },
+  "auditedMain": "f8f6c7aeac145575fa308af8ac50a57564277d17",
+  "limitations": [
+    "Full rendered normal/narrow/floating/docked/light/dark/high-scale layout, long-message geometry and physical keyboard/mouse acceptance remain unverified.",
+    "Native scripted controls and actual source resolution do not establish physical focus or final rendered reachability at every window size.",
+    "God/vendor dependency compliance is exempt. Existing installation/prerequisite behavior was preserved; these checks do not impose a new dependency requirement.",
+    "No live consumer/open Unity state or project-local Commandments was modified. Users install published updates manually. Optional FMOD/passive adapter and final framework work remain separate."
+  ],
+  "attemptInterpretation": [
+    "V1 at0ca07 selected only43controller cases because PowerShell array concatenation did not construct distinct filters. All43passed but this was insufficient acceptance. Fixed the harness filter; no assertion or production shortcut.",
+    "Existing metadata-LF and PNG-binary policies were restored at87bade after detecting accidental replacement of the existing .gitattributes; finalized policy tree equals auditedmain.",
+    "V2 at87bade109/109 includes all104selected original behavior cases plusfive new actual section/window/lifetime checks.",
+    "Finala8e adds Unity exception logging for unexpected explicit actions and a native scripted submission regression. All110selectedpassed, including six new cases and all104original selected controller/release/storage/compilation cases.",
+    "Finalnative25-case actual GetLatestGitSource action resolved authoritative God33.1b420, showed the exact immutable source and dispatched no installation; manifest/lock/documentation bytes unchanged and no scene saved. This is native scripted UI/realGit evidence, not desktop keyboard or visual acceptance."
+  ],
+  "nativeEditor": {
+    "xmlSha256": "814848ad09219937ef4f6ab64ce11c6bfb119a3217f66432f91717f6316f7782",
+    "exitCode": 0,
+    "logSha256": "064556fcadd1b71ce01fe21667b9cbf915bc9914e7d12127b7ddd6c383954d64",
+    "skipped": 0,
+    "selected": 110,
+    "failed": 0,
+    "passed": 110,
+    "fixtures": [
+      {
+        "selected": 6,
+        "name": "BigBangAppearanceTests",
+        "passed": 6
+      },
+      {
+        "selected": 43,
+        "name": "InstallationControllerTests",
+        "passed": 43
+      },
+      {
+        "selected": 33,
+        "name": "PackageBoundaryTests",
+        "passed": 33
+      },
+      {
+        "selected": 28,
+        "name": "ReleaseResolutionTests",
+        "passed": 28
+      }
+    ]
+  },
+  "preservedOperationSources": [
+    "Editor/InstallationController.cs",
+    "Editor/UnityPackageAdapter.cs",
+    "Editor/OperationStore.cs",
+    "Editor/CompilationEvidence.cs",
+    "Editor/GitReleaseResolver.cs",
+    "Editor/PrerequisiteChecker.cs",
+    "Editor/NativeAcquisition.cs",
+    "Editor/InstallationModel.cs",
+    "Editor/GodInstallation.json",
+    "Editor/Geurts.GameForge.BigBang.Editor.asmdef",
+    ".gitattributes"
+  ],
+  "scope": {
+    "dependencyCompliance": "Exempt; no dependency-compliance checks or dependency-driven corrections. The AssemblyIsEditorOnlyAndIndependent assertion was expressly excluded. Existing prerequisite decisions remain installer behavior and were not rewritten.",
+    "playerAcceptance": "Not applicable to changed Editor-only presentation; no fresh BigBang player or native UPM install is claimed. Original operation/acquisition/compilation/persistence sources and assembly platform are identical to auditedmain."
+  },
+  "baseline": {
+    "commit": "6de49dcd9c08cbf0102fc11d569b56effb61e6ed",
+    "version": "0.44.11"
+  },
+  "validatedCandidate": "a8e5c03bc3ebe262c4b6e7a9526bdc99c49ef1ac",
+  "version": "0.4.0",
+  "theme": {
+    "standard": "1.2.0",
+    "sourceCommit": "b42012288c26e3b7a3ab72834f37026859b6f925",
+    "parityPassed": true,
+    "generatorSha256": "2cd4fc19df194b665cd6063f8bbf1b1d5af4536915a9c965e627290ca0fb6776"
+  },
+  "sourcePolicyPassed": true,
+  "attempts": [
+    {
+      "label": "BigBangAppearanceV1",
+      "passed": 43,
+      "failed": 0,
+      "logSha256": "ddab2e38d260544c3e87a8adfcf0819d79009b7d894267dbb96c56518b358faf",
+      "selected": 43,
+      "xmlSha256": "d6ce42e19bbf0abffc830ca07994bb542a087dceb14cf900e6bc060c7e578060",
+      "skipped": 0
+    },
+    {
+      "label": "BigBangAppearanceV2",
+      "passed": 109,
+      "failed": 0,
+      "logSha256": "5b3c12767de750e264356e3bdf2d3382b19c2f14aadbd8ca861d32b68443f312",
+      "selected": 109,
+      "xmlSha256": "7ac8fa8562b817bb2dc37cdacd8e8bb445ce26102f2835b1aedcc9669e17c547",
+      "skipped": 0
+    },
+    {
+      "label": "BigBangAppearanceV3",
+      "passed": 110,
+      "failed": 0,
+      "logSha256": "064556fcadd1b71ce01fe21667b9cbf915bc9914e7d12127b7ddd6c383954d64",
+      "selected": 110,
+      "xmlSha256": "814848ad09219937ef4f6ab64ce11c6bfb119a3217f66432f91717f6316f7782",
+      "skipped": 0
+    }
+  ],
+  "importIdentities": {
+    "count": 22,
+    "valid": true
+  },
+  "environment": {
+    "unity": "6000.6.3f1",
+    "fixtureManifestSha256": "919a868d6fce7cd825e8081f4c1150a92d1fffdf454e9ffdd808fa376b42f458",
+    "isolatedOnly": true,
+    "fixtureLockSha256": "2143faa55eb735768232325701787af2c0bb2dbc41fa19a9ddb7b44aab60378b",
+    "revision": "45d8eee7de74",
+    "platform": "Windows"
+  },
+  "finalCandidateValidated": true
+}

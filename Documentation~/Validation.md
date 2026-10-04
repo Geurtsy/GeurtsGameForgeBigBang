@@ -1,3 +1,7 @@
+# Current validation — BigBang0.4
+
+Final110/110nativeEditor and25/25actualnative source-action checks passedexit0. The dependency-compliance assertion is excluded. Exact sources/hashes/scope, unchanged installer behavior and remaining rendered/physical acceptance are in the [current Editor acceptance record](AuthoringValidation.md) and [evidence](AuthoringValidationEvidence.json). The following records are historical; users install updates manually.
+
 # BigBang 0.2.3 long-path compilation validation
 
 The live Unity project reproduced the reported failure: the 0.2.2 checker observed 174 assemblies and a completed reload without compiler errors, but returned Unknown because reading an existing URP source at exactly 260 path characters threw DirectoryNotFoundException. The error had been swallowed into an empty input fingerprint. [Live diagnosis](../Evidence~/LiveCompilation/live-diagnosis.json).

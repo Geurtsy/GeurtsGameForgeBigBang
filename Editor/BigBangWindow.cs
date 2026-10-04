@@ -54,7 +54,7 @@ namespace Geurts.GameForge.BigBang.Editor
             header.Add(Text("BigBang", "forge-title"));
             header.Add(Text("Prepare the required libraries and install Geurts Game Forge God."));
             _status = Text("Not checked"); header.Add(_status);
-            _details = Text(""); header.Add(_details);
+            _details = Text(""); _details.name = "bigbang_operation_message"; header.Add(_details);
             var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
             var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); root.Add(actions);
 
@@ -113,7 +113,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             var button = new Button(() =>
             {
-                try { _localError = ""; action(); } catch (Exception exception) { _localError = "Action failed: " + exception.Message; }
+                try { _localError = ""; action(); } catch (Exception exception) { _localError = "Action failed: " + exception.Message; Debug.LogException(exception); }
                 RefreshView();
             }) { text = title };
             parent.Add(button); return button;

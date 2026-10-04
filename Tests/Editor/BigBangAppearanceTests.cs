@@ -4,6 +4,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -96,6 +97,25 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(File.ReadAllText("Packages/manifest.json"), Is.EqualTo(manifest)); Assert.That(File.ReadAllText("Packages/packages-lock.json"), Is.EqualTo(lockfile));
                 Assert.That(File.Exists(operationPath) ? File.ReadAllText(operationPath) : null, Is.EqualTo(operation));
                 LogAssert.NoUnexpectedReceived();
+            }
+            finally { window.Close(); }
+        }
+        [UnityTest] public IEnumerator UnexpectedActionLogsOnceAndKeepsPinnedCorrectionWithoutRepeatLogs()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            try
+            {
+                window.Show(); yield return null; window.CreateGUI(); yield return null;
+                var parent = window.rootVisualElement.Q("bigbang_operation_controls");
+                var button = (Button)typeof(BigBangWindow).GetMethod("ActionButton", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, new object[] { parent, "Private failure fixture", (Action)(() => throw new InvalidOperationException("Explicit action fixture failed")) });
+                LogAssert.Expect(LogType.Exception, new Regex("InvalidOperationException: Explicit action fixture failed"));
+                button.Focus(); using (var evt = NavigationSubmitEvent.GetPooled()) button.SendEvent(evt);
+                yield return null;
+                var error = window.rootVisualElement.Q<Label>("bigbang_action_error");
+                Assert.That(error.text, Does.Contain("Action failed: Explicit action fixture failed"));
+                Assert.That(error.GetFirstAncestorOfType<ScrollView>(), Is.Null); Assert.That(error.GetFirstAncestorOfType<Foldout>(), Is.Null);
+                typeof(BigBangWindow).GetMethod("RefreshView", BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(window, null);
+                yield return null; Assert.That(error.text, Does.Contain("Explicit action fixture failed")); LogAssert.NoUnexpectedReceived();
             }
             finally { window.Close(); }
         }

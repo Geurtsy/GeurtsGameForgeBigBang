@@ -37,7 +37,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-In God 0.29.0 or newer, open the built-in Commandments view and use its separately confirmed content update. Update older God through God first; update any installed old Companion to its passive 0.15.0 adapter. BigBang does not acquire content. Game scenes and project setup remain later God-owned actions. BigBang does not acquire Commandments or configure game scenes. Runtime bootstrap and `SCN_BigBang` remain God-owned.
+God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.5.0. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 

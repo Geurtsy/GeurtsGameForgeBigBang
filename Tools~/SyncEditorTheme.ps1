@@ -5,10 +5,16 @@ param(
 $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
 $sourceCommit = '8205da07e05e4f4002103e929fd78c75bf7a3fd6'
-$resolved = (git -C $GodRoot rev-parse HEAD).Trim()
+$resolved = (git -C $GodRoot rev-parse $sourceCommit).Trim()
 if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.34.0 theme source commit.' }
 $dirty = git -C $GodRoot status --porcelain -- Editor/ForgeEditorTheme.cs Editor/ForgeEditorTheme.uss
 if ($dirty) { throw 'Canonical theme source has uncommitted changes.' }
+foreach ($themePath in @('Editor/ForgeEditorTheme.cs', 'Editor/ForgeEditorTheme.uss')) {
+    $pinnedTheme = (git -C $GodRoot show ($sourceCommit + ':' + $themePath)) -join [string][char]10
+    $rawTheme = [IO.File]::ReadAllText((Join-Path $GodRoot $themePath))
+    $currentTheme = ($rawTheme -replace '\r\n', [string][char]10).TrimEnd([char]10)
+    if ($LASTEXITCODE -ne 0 -or $currentTheme -cne $pinnedTheme) { throw "Canonical theme differs from pinned source: $themePath" }
+}
 $source = [IO.File]::ReadAllText((Join-Path $GodRoot 'Editor/ForgeEditorTheme.cs'))
 $sheet = [IO.File]::ReadAllText((Join-Path $GodRoot 'Editor/ForgeEditorTheme.uss'))
 function Extract-Region([string]$start, [string]$end) {

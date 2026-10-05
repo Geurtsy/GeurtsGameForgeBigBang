@@ -32,6 +32,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             Ready = false; Version = null;
             if (_api == null) return;
+            if (Busy) { Reason = "God is updating Commandments; local readiness will be checked when the operation finishes."; return; }
             try
             {
                 object result = _api.GetMethod("InspectLocalFoundation", Type.EmptyTypes).Invoke(null, null);

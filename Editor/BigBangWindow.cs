@@ -22,7 +22,6 @@ namespace Geurts.GameForge.BigBang.Editor
         private bool _subscribed, _lifetimeEnded;
         private FoundationBridge _foundation;
         private Label _foundationStatus;
-        private Button _foundationCheck, _foundationUpdate, _foundationOpen;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]

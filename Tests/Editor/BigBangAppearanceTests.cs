@@ -100,7 +100,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { window.Close(); }
         }
-        [UnityTest] public IEnumerator UnexpectedActionLogsOnceAndKeepsPinnedCorrectionWithoutRepeatLogs()
+        [UnityTest] public IEnumerator UnexpectedActionKeepsIndependentPinnedCorrection()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
             try
@@ -108,7 +108,6 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 window.Show(); yield return null; window.CreateGUI(); yield return null;
                 var parent = window.rootVisualElement.Q("bigbang_operation_controls");
                 var button = (Button)typeof(BigBangWindow).GetMethod("ActionButton", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, new object[] { parent, "Private failure fixture", (Action)(() => throw new InvalidOperationException("Explicit action fixture failed")) });
-                LogAssert.Expect(LogType.Exception, new Regex("InvalidOperationException: Explicit action fixture failed"));
                 button.Focus(); using (var evt = NavigationSubmitEvent.GetPooled()) button.SendEvent(evt);
                 yield return null;
                 var error = window.rootVisualElement.Q<Label>("bigbang_action_error");

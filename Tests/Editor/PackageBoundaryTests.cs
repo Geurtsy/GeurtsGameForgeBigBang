@@ -308,7 +308,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         [TestCase(INSTALL_STAGE.COMPILATION_FAILED, "Installed - compilation failed")]
         [TestCase(INSTALL_STAGE.INSTALLATION_FAILED, "Installation failed")]
         [TestCase(INSTALL_STAGE.UNKNOWN, "Outcome unknown - check required")]
-        [TestCase(INSTALL_STAGE.READY, "God ready")]
+        [TestCase(INSTALL_STAGE.READY, "God installed and compiled")]
         public void AllMaterialStatesHaveWrittenLabels(INSTALL_STAGE stage, string label) => Assert.That(BigBangWindow.StageLabel(stage), Is.EqualTo(label));
     }
 }

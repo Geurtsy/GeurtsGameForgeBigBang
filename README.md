@@ -1,6 +1,6 @@
 # Geurts Game Forge BigBang
 
-Version **0.5.0**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) points to the service built into God 0.29.0.
+Version **0.5.0**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -16,4 +16,4 @@ The package is at the repository root. In Unity Package Manager's **Install pack
 
 This release is a preview. Automated tests and native installation, recovery, handoff and removal checks are recorded separately from visual acceptance. The user explicitly skipped visual and keyboard checks for this work; their coverage remains incomplete. Commercial assets are acquired separately, and consumer installation remains manual.
 
-Current Editor adoption gives every step a labelled boxed foldout with written status and an icon even when closed. Required source/installation/handoff/cancellation controls and operation failures remain outside the body scrolling. Rebuilding retains expansion state; reload/shutdown releases only this window's callbacks/schedule. Unexpected explicit-action failures are logged once through Unity and retained inline. Small installer navigation stays one coherent workflow; tabs add no benefit. See the [current acceptance record](Documentation~/AuthoringValidation.md) for exact native checks and remaining rendered/physical limits. No acquisition or installation starts merely by opening. Users install updates manually.
+Current Editor adoption gives every step a labelled boxed foldout with written status and an icon even when closed. Required source/installation/handoff/cancellation controls and operation failures remain outside the body scrolling. Rebuilding retains expansion state; reload/shutdown releases only this window's callbacks/schedule. Unexpected explicit-action failures are retained inline independently of Unity logging. Small installer navigation stays one coherent workflow; tabs add no benefit. See the [current acceptance record](Documentation~/AuthoringValidation.md) for exact native checks and remaining rendered/physical limits. No acquisition or installation starts merely by opening. Users install updates manually.

@@ -60,6 +60,9 @@ namespace Geurts.GameForge.BigBang.Editor
             var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
             var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); root.Add(actions);
 
+            var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
+            help.Add(Text("BigBang is an independent installer. In a new project, check prerequisites, acquire your licensed Odin Inspector and Quantum Console through their vendor, then resolve the latest God source and explicitly install it. After God compiles, check local Commandments separately or use its confirmed setup action. For example, install God, acquire Commandments, then open Build Forge to create bootstrap. Compilation or missing API messages explain what to repair. Opening or restoring this window stays offline and applies nothing."));
+            scroll.Add(help);
             var prerequisites = Card(scroll, "bigbang_prerequisites", "1. Check prerequisites", expansion);
             prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
             _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());

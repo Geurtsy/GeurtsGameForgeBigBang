@@ -22,7 +22,6 @@ namespace Geurts.GameForge.BigBang.Editor
             if (!godVerified) { Dispose(); Ready = false; Reason = "Verify the installed and compiled God before checking Commandments."; return; }
             if (_attempted) return;
             Type api = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(item => item.GetName().Name == "Geurts.GameForge.God.Editor")?.GetType("Geurts.GameForge.God.Editor.CommandmentsIntegration");
-            if (api == _api) return;
             Dispose(); _attempted = true;
             if (api == null || !System.Version.TryParse(api.GetField("ApiVersion", BindingFlags.Public | BindingFlags.Static)?.GetRawConstantValue() as string, out var version) || version < new System.Version(1, 1, 0) || version.Major != 1)
             { Reason = "God's public foundation API 1.1 is unavailable. Update God to 0.34.0 or newer through God."; return; }

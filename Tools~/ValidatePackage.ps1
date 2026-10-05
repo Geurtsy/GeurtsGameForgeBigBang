@@ -15,7 +15,7 @@ $identities = [Collections.Generic.HashSet[string]]::new()
 foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Editor') -Recurse -File) + @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Tests') -Recurse -File)) {
     if ($file.Extension -eq '.meta') {
         $metadata = Get-Content -LiteralPath $file.FullName -Raw
-        $guid = [regex]::Match($metadata, '(?m)^guid: ([a-f0-9]{32})$').Groups[1].Value
+        $guid = [regex]::Match($metadata, '(?m)^guid: ([a-f0-9]{32})\r?$').Groups[1].Value
         if (-not $guid -or -not $identities.Add($guid)) { throw "Missing or duplicate Unity identity: $($file.Name)" }
         continue
     }

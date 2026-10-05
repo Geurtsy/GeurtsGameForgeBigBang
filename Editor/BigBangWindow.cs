@@ -12,7 +12,7 @@ namespace Geurts.GameForge.BigBang.Editor
     public sealed class BigBangWindow : EditorWindow
     {
         private Label _status, _details, _odin, _quantum, _compilation, _installed, _installReason, _openReason, _handoff, _actionError;
-        private Button _check, _getSource, _install, _open, _import, _cancel;
+        private Button _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen;
         private IVisualElementScheduledItem _refresh;
         private string _localError;
         private Label _target;
@@ -20,6 +20,9 @@ namespace Geurts.GameForge.BigBang.Editor
         private readonly Dictionary<string, BigBangSection> _sections = new Dictionary<string, BigBangSection>();
         private ScrollView _scroll;
         private bool _subscribed, _lifetimeEnded;
+        private FoundationBridge _foundation;
+        private Label _foundationStatus;
+        private Button _foundationCheck, _foundationUpdate, _foundationOpen;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
@@ -27,7 +30,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         private void OnEnable()
         {
-            _lifetimeEnded = false; if (_subscribed) return; _subscribed = true;
+            _lifetimeEnded = false; _foundation ??= new FoundationBridge(RefreshView); if (_subscribed) return; _subscribed = true;
             BigBangService.Changed += RefreshView;
             AssemblyReloadEvents.beforeAssemblyReload += Release;
             EditorApplication.quitting += Release;
@@ -35,7 +38,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private void OnDisable() => Release();
         private void Release()
         {
-            _lifetimeEnded = true; _refresh?.Pause(); _refresh = null;
+            _lifetimeEnded = true; _foundation?.Dispose(); _foundation = null; _refresh?.Pause(); _refresh = null;
             if (!_subscribed) return; _subscribed = false;
             BigBangService.Changed -= RefreshView;
             AssemblyReloadEvents.beforeAssemblyReload -= Release;
@@ -90,7 +93,11 @@ namespace Geurts.GameForge.BigBang.Editor
             _open = ActionButton(actions, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.name = "bigbang_open"; _open.AddToClassList("forge-primary");
             _openReason = Text(""); actions.Add(_openReason);
             _handoff = Text(""); actions.Add(_handoff);
-            continuation.Add(Text("In God 0.29.0 or newer, open the built-in Commandments view and use its separately confirmed content update. Update older God through God first; update any installed old Companion to its passive 0.15.0 adapter. BigBang does not acquire content. Game scenes and project setup remain later God-owned actions."));
+            continuation.Add(Text("God performs Commandments acquisition through its public API and its own cancel-default four-target confirmation. After local foundation is ready, open God for the separate bootstrap step. Optional project tools belong to Angels and the console belongs to Diagnostics."));
+            _foundationStatus = Text(""); _foundationStatus.name = "bigbang_foundation_status"; continuation.Add(_foundationStatus);
+            _foundationCheck = ActionButton(continuation, "Check local foundation", () => _foundation.Inspect());
+            _foundationUpdate = ActionButton(continuation, "Set up Commandments through God", () => _foundation.Update());
+            _foundationOpen = ActionButton(continuation, "Open Commandments in God", () => _foundation.Open());
             _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error; actions.Add(_actionError);
             scroll.scrollOffset = offset;
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
@@ -113,7 +120,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             var button = new Button(() =>
             {
-                try { _localError = ""; action(); } catch (Exception exception) { _localError = "Action failed: " + exception.Message; Debug.LogException(exception); }
+                try { _localError = ""; action(); } catch (Exception exception) { _localError = "Action failed: " + exception.GetBaseException().Message; }
                 RefreshView();
             }) { text = title };
             parent.Add(button); return button;
@@ -126,9 +133,14 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;
                 foreach (var section in _sections.Values) section.SetStatus("Error", BigBangService.InitializationError);
-                foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel }) button?.SetEnabled(false);
+                foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen }) button?.SetEnabled(false);
                 return;
             }
+            _foundation ??= new FoundationBridge(RefreshView);
+            _foundation.Connect(controller.CanOpen);
+            _foundationStatus.text = "Local foundation: " + (_foundation.Ready ? "Ready (" + _foundation.Version + "). " : "Needs check or setup. ") + _foundation.Reason;
+            bool foundationAction = controller.CanOpen && !controller.Active && _foundation.Available && !_foundation.Busy && string.IsNullOrEmpty(PrerequisiteChecker.BusyReason());
+            _foundationCheck.SetEnabled(foundationAction); _foundationUpdate.SetEnabled(foundationAction); _foundationOpen.SetEnabled(controller.CanOpen && _foundation.Available);
             var record = controller.Record; var readiness = controller.Readiness;
             var latest = controller.SelectedRelease;
             var selected = record.dispatched ? record.target : latest;
@@ -136,7 +148,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 "Latest published compatible God: " + latest.version + ".";
             if (record.dispatched && selected != null) _target.text += " Existing installation/operation target: " + selected.version + ". Its exact commit remains fixed.";
             _pin.value = selected?.Source ?? "";
-            _status.text = controller.ResolvingRelease ? "Getting latest Git source" : StageLabel(record.stage);
+            _status.text = controller.ResolvingRelease ? "Getting latest Git source" : controller.CanOpen && _foundation.Ready ? "Foundation ready" : StageLabel(record.stage);
             _status.style.color = record.stage == INSTALL_STAGE.READY ? BigBangEditorTheme.Green :
                 record.stage == INSTALL_STAGE.COMPILATION_FAILED || record.stage == INSTALL_STAGE.INSTALLATION_FAILED ? BigBangEditorTheme.Error :
                 record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED ? BigBangEditorTheme.Warning : BigBangEditorTheme.Text;
@@ -170,7 +182,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 case INSTALL_STAGE.COMPILATION_FAILED: return "Installed - compilation failed";
                 case INSTALL_STAGE.INSTALLATION_FAILED: return "Installation failed";
                 case INSTALL_STAGE.UNKNOWN: return "Outcome unknown - check required";
-                case INSTALL_STAGE.READY: return "God ready";
+                case INSTALL_STAGE.READY: return "God installed and compiled";
                 case INSTALL_STAGE.CHECKING: return "Checking prerequisites";
                 case INSTALL_STAGE.PREREQUISITES: return "Prepare prerequisites";
                 case INSTALL_STAGE.CANCELLED: return "Verification stopped";

@@ -1,4 +1,4 @@
-# BigBang 0.4.0 maintenance contract
+# BigBang 0.5.0 maintenance contract
 
 The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its built-in module dependencies support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
 

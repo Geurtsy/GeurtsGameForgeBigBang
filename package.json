@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.bigbang",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "displayName": "Geurts Game Forge BigBang",
   "description": "Independent Editor installer for prerequisites and a verified immutable God release. Requires Windows and Unity 6000.6.3f1. Commercial assets are acquired separately.",
   "unity": "6000.6",

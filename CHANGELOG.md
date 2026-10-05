@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Integrate separate foundation readiness and package-owned setup workflows.
+- See the owning package guide for migration, logging and preservation boundaries.
+
+
 ## 0.4.0
 
 - Adopt native boxed collapsible steps with independent existing-controller status, visible closed-header text/icons and retained expansion state.

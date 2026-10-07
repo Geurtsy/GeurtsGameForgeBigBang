@@ -1,12 +1,11 @@
-# Getting started with BigBang 0.5.0
-
+# Getting started with BigBang 0.5.1
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.5.0`, the immutable release tag. The [0.5.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.5.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.5.1`, the immutable release tag. The [0.5.1 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.5.1) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release is a preview with automated/native API evidence. Visual and keyboard acceptance was skipped at the user's explicit request; see the [validation report](SeparateGitSourceValidation.md) for the remaining coverage.
@@ -23,7 +22,7 @@ Complete the vendor's prerequisite setup before importing its source. The tested
 
 After relevant imports, require successful compilation and any reload needed for changed assemblies. Recheck. If compilation evidence is Unknown and both required API sets are available, one explicit check may request one incremental readiness compilation without clearing Unity build caches. Unchanged cached assemblies need no additional reload. Long Windows package paths are supported; unreadable inputs show the affected file and reason. The checker does not keep requesting compilation or retry failures. It requires current Editor-compatible assemblies and actual API surfaces; a define, folder, DLL or stale loaded assembly is insufficient.
 
-The tested compatibility baseline is Odin Inspector **4.0.5.0** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
+The tested compatibility baseline is Odin Inspector **4.0.5.1** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
 
 ## Install and continue
 
@@ -37,7 +36,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.5.0. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
+God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.5.1. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 
@@ -53,3 +52,17 @@ If compilation was interrupted, BigBang returns to **Unknown** and allows **Chec
 ## Remove BigBang
 
 Remove `com.geurts.gameforge.bigbang` through Unity Package Manager. God and imported libraries have independent ownership and remain installed. BigBang has no runtime code, brick registration, player settings or generated project assets. Its disposable Library operation record may remain; deleting it is optional manual housekeeping after native work has finished. Removing BigBang does not remove God, libraries, documentation, scenes or project content.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.5.1",
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

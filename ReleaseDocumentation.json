@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.5.1",
+  "previousVersion": "0.5.0",
+  "currentDocuments": [
+    "Documentation~/AIUsability.md",
+    "Documentation~/Architecture.md",
+    "Documentation~/CommandmentsHandoff.md",
+    "Documentation~/GettingStarted.md",
+    "Documentation~/IntegratedSetup.md",
+    "README.md"
+  ],
+  "historicalDocuments": [
+    "Documentation~/AuthoringValidation.md",
+    "Documentation~/CommandmentsValidation.md",
+    "Documentation~/SeparateGitSourceValidation.md",
+    "Documentation~/Validation.md"
+  ],
+  "examples": [
+    {
+      "source": "Tools~/Examples/AutomationExample.cs",
+      "symbol": "GeurtsGameForgeBigBangAutomationExample"
+    }
+  ]
+}

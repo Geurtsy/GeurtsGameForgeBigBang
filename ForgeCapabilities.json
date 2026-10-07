@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.5.1",
+  "maturity": "pre_release",
+  "prerequisites": [
+    {
+      "id": "com.unity.modules.uielements",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Exact minimum dependency declared by this release."
+    },
+    {
+      "id": "com.unity.modules.jsonserialize",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Exact minimum dependency declared by this release."
+    },
+    {
+      "id": "com.unity.modules.imgui",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Exact minimum dependency declared by this release."
+    }
+  ],
+  "features": [
+    {
+      "id": "independent_installer",
+      "description": "Independent explicit God Git installer and foundation handoff.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "metadata_and_existing_owner_contract"
+      ]
+    }
+  ],
+  "operations": [],
+  "validation": {
+    "unityVersion": "6000.6.3f1",
+    "scope": "Editor APIs, owner source rules, metadata and supported examples. See matching release evidence.",
+    "unverified": [
+      "Interactive desktop and physical input acceptance.",
+      "Declared runtime features have not been exercised by merely capturing a report."
+    ]
+  }
+}

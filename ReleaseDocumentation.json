@@ -8,14 +8,14 @@
     "Documentation~/Architecture.md",
     "Documentation~/CommandmentsHandoff.md",
     "Documentation~/GettingStarted.md",
-    "Documentation~/IntegratedSetup.md",
     "README.md"
   ],
   "historicalDocuments": [
     "Documentation~/AuthoringValidation.md",
     "Documentation~/CommandmentsValidation.md",
     "Documentation~/SeparateGitSourceValidation.md",
-    "Documentation~/Validation.md"
+    "Documentation~/Validation.md",
+    "Documentation~/IntegratedSetup.md"
   ],
   "examples": [
     {

@@ -26,6 +26,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private const string Key = "Geurts.GameForge.BigBang.Compilation";
         private static CompilationRecord _record;
         private static object _context;
+        private static string[] _cyclePaths;
         private static bool _tracking;
         internal static event Action Changed;
         internal static CompilationRecord Record => _record;
@@ -72,7 +73,8 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             _context = context; _tracking = true;
             _record.running = true; _record.failed = false; _record.errors = ""; _record.inputError = "";
-            _record.inputHash = InputHash();
+            _cyclePaths = CompilationInputs().ToArray();
+            _record.inputHash = FingerprintInputs(_cyclePaths);
             _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
@@ -106,7 +108,10 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 _record.awaitingReload = false; _record.inputHash = ""; Invalidate(); return;
             }
-            if (_record.inputHash != InputHash()) _record.inputHash = "";
+            // Finishing compilation can hold native graph/import locks. Rehash the captured paths only here;
+            // reconcile the current graph after Unity reports idle, including across the following reload.
+            if (_cyclePaths == null || _record.inputHash != FingerprintInputs(_cyclePaths)) _record.inputHash = "";
+            _cyclePaths = null; _record.pendingInputs = true;
             _record.completedRevision = _record.revision;
             // Cached-only cycles leave loaded assemblies unchanged, so Unity need not reload the domain.
             // A finished assembly callback still requires reload, even if compilation produced identical bytes.
@@ -138,16 +143,17 @@ namespace Geurts.GameForge.BigBang.Editor
             CompilationPipeline.RequestScriptCompilation();
         }
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
-        private static string InputHash()
+        private static string InputHash() => FingerprintInputs(CompilationInputs());
+        private static IEnumerable<string> CompilationInputs()
         {
             // Compilation callbacks must not query Package Manager while its registration locks may be held.
             // Hash all locally cached wrapper candidates conservatively; current admission selects the exact registered one separately.
             string cache = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Library/PackageCache");
             var steamInputs = (Directory.Exists(cache) ? Directory.GetDirectories(cache, SteamPrerequisite.Id + "@*", SearchOption.TopDirectoryOnly) : Array.Empty<string>())
                 .SelectMany(directory => new[] { "package.json", "Runtime/com.rlabrecque.steamworks.net.asmdef", "Plugins/steam_api64.dll", "Plugins/steam_api64.dll.meta" }.Select(path => Path.Combine(directory, path)));
-            return FingerprintInputs(AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
+            return AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
                 .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
-                .Concat(steamInputs).Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/ProjectSettings.asset" }));
+                .Concat(steamInputs).Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/ProjectSettings.asset" });
         }
 
         // Keep a failed cycle's diagnostic until a fresh cycle starts, including across reload and later reads.

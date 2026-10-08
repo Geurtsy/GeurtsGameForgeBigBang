@@ -53,7 +53,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 return "Check Steamworks.NET before retrying an unknown or failed outcome.";
             var state = _inspect();
             return state.Present ? "An installation already exists. Check it; reconcile differing sources manually through Package Manager." :
-                state.Conflicts ? state.Detail : "";
+                state.Conflicts ? state.Detail ?? "A conflicting Steam integration is present. Reconcile it manually before adding another SDK." : "";
         }
         internal void Add(string externalBusy)
         {

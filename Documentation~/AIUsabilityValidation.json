@@ -1,31 +1,114 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.5.1",
+  "packageVersion": "0.6.0",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "60f9fdd2bd6cc2de670fae34243efb5ff662d38c1bfb79bdc7a0bc5c739e62b2",
-  "testedCandidateCommit": "db360e5e805fa008944c35f2d0f8010ab472197a",
-  "recordedUtc": "2026-10-07T07:33:27.593591+00:00",
-  "passed": 113,
+  "sourceFingerprint": "ea0694309bec8e26161adfb1719ce6a9f911dece7324c0318206f7af55b71cd5",
+  "testedCandidateCommit": "53dedd9601f9619f33b9a3e1ce3e87c8f42775a0",
+  "recordedUtc": "2026-10-08T16:25:44.9742505Z",
+  "publicationReady": false,
+  "passed": 118,
   "failed": 0,
-  "skipped": 0,
+  "skipped": 2,
   "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "scope": "Installed candidate Git packages; Editor source, owner operations, metadata and existing regression suites. Graphics-enabled hidden Unity batch fixture with separately installed licensed vendors.",
-  "resultFileSha256": "841d9e31fe50cea58500d8ce41e643207016d644288eb65551019e6ca75ce3fa",
-  "conditionalChecks": [],
-  "unverified": [
-    "Physical input and visual acceptance on the user desktop",
-    "Vendor devices, native backend playback and real player behavior",
-    "Unopened scenes and game-design content",
-    "Conditions explicitly skipped by the recorded fixture"
+  "scope": "Independent God/Odin/Quantum Console/wrapper-absent fixture with stale vendor symbols. 118 headless Editor checks pass; two native-window checks require appearance acceptance. The same 118 checks pass with the official wrapper installed. One real owner UPM Add and one explicit reconciliation Check reach local readiness after compilation/reload without God or native Steam loading.",
+  "resultFileSha256": "b697e5a1ed6fb7353ae59025e50a96a973ec1efd33f2e4c325c07eb1010c00c3",
+  "conditionalChecks": [
+    {
+      "reason": "Unverified: requires graphics-backed native Editor appearance acceptance. This headless run does not waive that gate.",
+      "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites"
+    },
+    {
+      "reason": "Unverified: requires native Editor view/focus acceptance. Interactive testing has not been authorized.",
+      "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.UnexpectedActionKeepsIndependentPinnedCorrection"
+    }
   ],
-  "independentFixture": {
-    "godInstalled": false,
-    "licensedVendorsInstalled": false,
-    "passed": 113,
+  "selectedRun": {
+    "sourceCandidate": "53dedd9601f9619f33b9a3e1ce3e87c8f42775a0",
+    "resultFile": "C:\\gf\\s2e\\bigbang-headless-2.xml",
+    "resultFileSha256": "b697e5a1ed6fb7353ae59025e50a96a973ec1efd33f2e4c325c07eb1010c00c3",
+    "passed": 118,
     "failed": 0,
-    "skipped": 0,
-    "resultFileSha256": "8fc1eb5750925cbdee47491af93f7ac730c70ec869800f9abd151a36a1d7a4ca"
+    "skipped": 2,
+    "conditionalChecks": [
+      {
+        "reason": "Unverified: requires graphics-backed native Editor appearance acceptance. This headless run does not waive that gate.",
+        "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites"
+      },
+      {
+        "reason": "Unverified: requires native Editor view/focus acceptance. Interactive testing has not been authorized.",
+        "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.UnexpectedActionKeepsIndependentPinnedCorrection"
+      }
+    ]
+  },
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26340.0",
+    "scriptingBackend": "Mono",
+    "documentationVersion": "0.51.0",
+    "quantumConsole": "2.6.7",
+    "odin": "4.0.2.4",
+    "documentationCommit": "56650af7233e736b68243768b0e9b3066a66cbe0",
+    "licensedVendorsInstalledInIndependentFixture": false,
+    "target": "Windows x64"
+  },
+  "requiredAcceptancePending": [
+    "Graphics-backed affected Steam/BigBang appearance: normal/narrow, standalone/embedded, states, navigation and reachable Help. Explicit isolated interactive authorization is pending.",
+    "Full graphics-backed God regression remains unverified in this candidate.",
+    "Owner main delivery/releases and verified catalogue follow-up are pending the required acceptance gates."
+  ],
+  "unverified": [
+    "Required rendered acceptance is not passed or waived.",
+    "Real Steam client/App ID/account, native initialization, identity, callbacks, owned shutdown and overlay rendering.",
+    "Physical input, alternate host skins and DPI environments.",
+    "IL2CPP, Steam Deck and customer game distribution; these are outside the selected preparation scope."
+  ],
+  "delivery": {
+    "mainMerged": false,
+    "ownerReleasePublished": false,
+    "catalogueUpdated": false,
+    "status": "candidate_only",
+    "liveConsumerUpdated": false
+  },
+  "wrapperPresentRun": {
+    "sourceCandidate": "53dedd9601f9619f33b9a3e1ce3e87c8f42775a0",
+    "resultFile": "C:\\gf\\s2e\\bigbang-wrapper-present.xml",
+    "resultFileSha256": "7a351ef499a43afaffb9b60de70505a3eb9398042da9c0173d9ab3cd04e87abc",
+    "passed": 118,
+    "failed": 0,
+    "skipped": 2,
+    "conditionalChecks": [
+      {
+        "reason": "Unverified: requires graphics-backed native Editor appearance acceptance. This headless run does not waive that gate.",
+        "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites"
+      },
+      {
+        "reason": "Unverified: requires native Editor view/focus acceptance. Interactive testing has not been authorized.",
+        "test": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.UnexpectedActionKeepsIndependentPinnedCorrection"
+      }
+    ]
+  },
+  "realAcquisition": {
+    "success": true,
+    "recoveryObserved": true,
+    "godInstalled": false,
+    "nativeModuleLoaded": false,
+    "adds": 1,
+    "checks": 1,
+    "unity": "6000.6.3f1",
+    "message": "Prerequisite ready locally. Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game.",
+    "version": "2025.164.1",
+    "commit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+    "history": [
+      "UNKNOWNUPM reported success, but no registered wrapper was found. Check Steamworks.NET before any retry.",
+      "READYPrerequisite ready locally. Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game."
+    ]
+  },
+  "independence": {
+    "unity": "6000.6.3f1",
+    "reason": "Missing Steamworks.NET. Use Add Steamworks.NET, or add the displayed immutable source through Package Manager. No Steam client or App ID is required.",
+    "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
+    "forbiddenAssembly": false,
+    "steamReady": false
   }
 }

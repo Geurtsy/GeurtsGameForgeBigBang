@@ -26,11 +26,11 @@
       "detail": "Exact minimum dependency declared by this release."
     },
     {
-      "required": true,
-      "kind": "external_integration",
-      "detail": "Initial Install God only; exact official Git pin, current managed API/compilation and x64 plugin evidence. Existing verified God handoff is preserved.",
       "id": "steamworks_net",
-      "minimumVersion": "2025.164.1"
+      "detail": "Initial Install God only; exact official Git pin, current managed API/compilation and x64 plugin evidence. Existing verified God handoff is preserved.",
+      "kind": "external_integration",
+      "minimumVersion": "2025.164.1",
+      "required": true
     }
   ],
   "features": [
@@ -46,15 +46,15 @@
       ]
     },
     {
+      "operations": [],
+      "description": "Explicit wrapper acquisition and passive local initial-install gate; no native API call or God compile reference.",
+      "implemented": true,
+      "provider": "editor",
       "validation": [
         "focused_contract_and_lifecycle_tests"
       ],
-      "implemented": true,
-      "maturity": "pre_release",
-      "operations": [],
-      "description": "Explicit wrapper acquisition and passive local initial-install gate; no native API call or God compile reference.",
-      "provider": "editor",
-      "id": "steam_prerequisite"
+      "id": "steam_prerequisite",
+      "maturity": "pre_release"
     }
   ],
   "operations": [],

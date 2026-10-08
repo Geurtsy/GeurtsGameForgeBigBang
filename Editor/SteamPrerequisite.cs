@@ -22,6 +22,8 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal static bool Inspect(string[] paths, UnityEditor.Compilation.Assembly[] graph, out string detail)
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            { detail = "Steam prerequisite evidence is pending while Unity imports or compiles. Check again when Unity is idle."; return false; }
             try
             {
                 var package = PackageInfo.GetAllRegisteredPackages().SingleOrDefault(item => item.name == Id);

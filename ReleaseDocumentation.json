@@ -1,14 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.5.1",
-  "previousVersion": "0.5.0",
+  "packageVersion": "0.6.0",
+  "previousVersion": "0.5.1",
   "currentDocuments": [
     "Documentation~/AIUsability.md",
     "Documentation~/Architecture.md",
     "Documentation~/CommandmentsHandoff.md",
     "Documentation~/GettingStarted.md",
-    "README.md"
+    "README.md",
+    "Documentation~/SteamPreparation.md"
   ],
   "historicalDocuments": [
     "Documentation~/AuthoringValidation.md",

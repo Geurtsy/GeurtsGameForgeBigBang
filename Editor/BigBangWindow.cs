@@ -22,6 +22,8 @@ namespace Geurts.GameForge.BigBang.Editor
         private bool _subscribed, _lifetimeEnded;
         private FoundationBridge _foundation;
         private Label _foundationStatus;
+        private Label _steam, _steamOperation, _steamReason;
+        private Button _steamAdd, _steamCheck, _steamCancel;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
@@ -61,13 +63,14 @@ namespace Geurts.GameForge.BigBang.Editor
             var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); root.Add(actions);
 
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
-            help.Add(Text("BigBang is an independent installer. In a new project, check prerequisites, acquire your licensed Odin Inspector and Quantum Console through their vendor, then resolve the latest God source and explicitly install it. After God compiles, check local Commandments separately or use its confirmed setup action. For example, install God, acquire Commandments, then open Build Forge to create bootstrap. Compilation or missing API messages explain what to repair. Opening or restoring this window stays offline and applies nothing."));
+            help.Add(Text("BigBang is an independent installer. Check prerequisites, acquire licensed Odin Inspector and Quantum Console, then explicitly add the displayed Steamworks.NET pin. Check Steamworks.NET and prerequisites after import and successful compilation. Resolve the latest God source and install it explicitly. Existing God remains usable without applying the new initial-install prerequisite. After God compiles, acquire Commandments through its separately confirmed action and open Build Forge for bootstrap. Local Steam preparation requires no client, account or game App ID. Opening Help stays offline and changes nothing."));
             scroll.Add(help);
             var prerequisites = Card(scroll, "bigbang_prerequisites", "1. Check prerequisites", expansion);
             prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
             _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
             _odin = Text("Odin Inspector: Not checked"); prerequisites.Add(_odin);
             _quantum = Text("Quantum Console: Not checked"); prerequisites.Add(_quantum);
+            _steam = Text("Steamworks.NET: Not checked"); prerequisites.Add(_steam);
             _compilation = Text("Compilation: Unknown"); prerequisites.Add(_compilation);
 
             var libraries = Card(scroll, "bigbang_libraries", "2. Prepare libraries", expansion);
@@ -79,6 +82,14 @@ namespace Geurts.GameForge.BigBang.Editor
             libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI); its bundled Extras also use Unity's Screen Capture module. Use Unity Package Manager to enable missing vendor prerequisites, then import the library. See the package's Getting Started guide for tested versions. God declares its own dependencies and UPM resolves them."));
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
+            libraries.Add(Text("Steamworks.NET 2025.164.1 is a separate local prerequisite for initial Install God. Add this tested immutable Git source through the action below or Package Manager > Add package from Git URL. The vendor import hook may create sample steam_appid.txt (480) and add STEAMWORKS_NET. These side effects do not enable native Steam or identify your game. Existing differing imports are preserved."));
+            var steamSource = new TextField("Steamworks.NET Git source") { value = SteamPrerequisite.Source, isReadOnly = true, multiline = true, name = "bigbang_steam_source" }; libraries.Add(steamSource);
+            _steamAdd = ActionButton(libraries, "Add Steamworks.NET", SteamAcquisition.Add);
+            _steamAdd.name = "bigbang_add_steamworks";
+            _steamReason = Text(""); libraries.Add(_steamReason);
+            _steamCheck = ActionButton(libraries, "Check Steamworks.NET", SteamAcquisition.Check);
+            _steamCancel = ActionButton(libraries, "Stop undispatched Steam validation", SteamAcquisition.Cancel);
+            _steamOperation = Text(""); libraries.Add(_steamOperation);
 
             var foundation = Card(scroll, "bigbang_source", "3. Get latest source and install", expansion);
             _getSource = ActionButton(foundation, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
@@ -135,7 +146,7 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;
                 foreach (var section in _sections.Values) section.SetStatus("Error", BigBangService.InitializationError);
-                foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen }) button?.SetEnabled(false);
+                foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen, _steamAdd, _steamCheck, _steamCancel }) button?.SetEnabled(false);
                 return;
             }
             _foundation ??= new FoundationBridge(RefreshView);
@@ -157,6 +168,12 @@ namespace Geurts.GameForge.BigBang.Editor
             _details.text = record.message ?? "Select Check prerequisites to inspect local readiness.";
             _odin.text = readiness?.OdinDetails ?? "Odin Inspector: Not checked";
             _quantum.text = readiness?.QuantumDetails ?? "Quantum Console: Not checked";
+            _steam.text = readiness?.SteamDetails ?? "Steamworks.NET: Not checked";
+            _steamOperation.text = SteamAcquisition.Message;
+            _steamReason.text = SteamAcquisition.AddReason;
+            _steamAdd.SetEnabled(string.IsNullOrEmpty(_steamReason.text));
+            _steamCheck.SetEnabled(!controller.Active && !SteamAcquisition.Busy && string.IsNullOrEmpty(PrerequisiteChecker.BusyReason()));
+            _steamCancel.SetEnabled(SteamAcquisition.Busy);
             _compilation.text = "Compilation: " + (readiness?.Compilation.ToString() ?? "UNKNOWN") + ". " + readiness?.CompileDetails;
             _installed.text = controller.Installed == null ? "Existing God: " + (record.inventoryKnown ? "Not installed" : "Not checked") : "Existing God: " + controller.Installed.Description;
             string busy = PrerequisiteChecker.BusyReason(); bool idle = string.IsNullOrEmpty(busy);
@@ -171,7 +188,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
             _sections["bigbang_prerequisites"].SetStatus(readiness == null ? "Not checked" : readiness.Compilation == COMPILE_STATE.FAILED ? "Error" : !string.IsNullOrEmpty(readiness.BlockReason) ? "Warning" : "Information", readiness == null ? "Select Check prerequisites." : string.IsNullOrEmpty(readiness.BlockReason) ? "The last local prerequisite check is available." : readiness.BlockReason);
-            _sections["bigbang_libraries"].SetStatus(readiness == null ? "Not checked" : !readiness.Odin || !readiness.Quantum ? "Warning" : "Information", readiness == null ? "Technical availability has not been checked; acquisition stays explicit." : !readiness.Odin || !readiness.Quantum ? "Read the individual local availability reasons inside this section." : "Local technical availability is recorded; licence ownership is not inferred.");
+            _sections["bigbang_libraries"].SetStatus(readiness == null ? "Not checked" : !readiness.Odin || !readiness.Quantum || !readiness.Steam ? "Warning" : "Information", readiness == null ? "Technical availability has not been checked; acquisition stays explicit." : !readiness.Odin || !readiness.Quantum || !readiness.Steam ? "Read the individual local availability reasons inside this section." : "Local technical availability is recorded; licence ownership is not inferred.");
             _sections["bigbang_source"].SetStatus(record.stage == INSTALL_STAGE.INSTALLATION_FAILED || !string.IsNullOrEmpty(controller.StorageError) ? "Error" : selected == null ? "Not checked" : record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED ? "Warning" : "Information", !string.IsNullOrEmpty(controller.StorageError) ? controller.StorageError : selected == null ? "Get Latest Git Source is explicit; no source lookup occurs on opening." : record.message ?? "The immutable selected source is displayed beside the operation controls.");
             _sections["bigbang_continuation"].SetStatus(!string.IsNullOrEmpty(record.handoffError) ? "Error" : controller.CanOpen ? "Information" : record.stage == INSTALL_STAGE.COMPILATION_FAILED ? "Error" : "Not checked", !string.IsNullOrEmpty(record.handoffError) ? record.handoffError : controller.CanOpen ? "Verified God handoff is available explicitly." : controller.OpenReason);
         }

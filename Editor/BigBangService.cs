@@ -46,6 +46,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             if (EditorApplication.timeSinceStartup < _nextPoll) return;
             _nextPoll = EditorApplication.timeSinceStartup + 0.25;
+            SteamAcquisition.Tick();
             // Finish callbacks can occur while Unity still reports busy. Observe the later idle transition locally.
             COMPILE_STATE compilation = CompilationEvidence.State;
             string busy = PrerequisiteChecker.BusyReason();

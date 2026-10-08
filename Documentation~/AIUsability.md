@@ -36,12 +36,12 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.5.1",
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
-  }
+  },
+  "packageVersion": "0.6.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

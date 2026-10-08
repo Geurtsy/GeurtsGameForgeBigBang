@@ -32,6 +32,7 @@ namespace Geurts.GameForge.BigBang.Editor
             UnityEditor.Compilation.Assembly[] graph = CompilationPipeline.GetAssemblies(AssembliesType.Editor);
             result.Odin = CheckLibrary(target, "Odin Inspector", paths, graph, out result.OdinDetails);
             result.Quantum = CheckLibrary(target, "Quantum Console", paths, graph, out result.QuantumDetails);
+            result.Steam = SteamPrerequisite.Inspect(paths, graph, out result.SteamDetails);
             result.Entry = VerifyEntry(target, graph, out result.EntryDetails);
             return result;
         }
@@ -40,6 +41,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal static string BusyReason()
         {
+            if (SteamAcquisition.Busy) return "Wait for the Steamworks.NET package request and compilation to finish.";
             if (NativeAcquisition.ImportPending) return "Finish or cancel Unity's native asset-package import selection.";
             if (EditorApplication.isPlayingOrWillChangePlaymode) return "Exit Play Mode before setup.";
             if (BuildPipeline.isBuildingPlayer) return "Wait for the current build to finish.";

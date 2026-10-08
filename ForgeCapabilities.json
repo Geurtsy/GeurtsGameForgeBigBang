@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.5.1",
+  "packageVersion": "0.6.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -24,6 +24,13 @@
       "minimumVersion": "1.0.0",
       "required": true,
       "detail": "Exact minimum dependency declared by this release."
+    },
+    {
+      "required": true,
+      "kind": "external_integration",
+      "detail": "Initial Install God only; exact official Git pin, current managed API/compilation and x64 plugin evidence. Existing verified God handoff is preserved.",
+      "id": "steamworks_net",
+      "minimumVersion": "2025.164.1"
     }
   ],
   "features": [
@@ -37,6 +44,17 @@
       "validation": [
         "metadata_and_existing_owner_contract"
       ]
+    },
+    {
+      "validation": [
+        "focused_contract_and_lifecycle_tests"
+      ],
+      "implemented": true,
+      "maturity": "pre_release",
+      "operations": [],
+      "description": "Explicit wrapper acquisition and passive local initial-install gate; no native API call or God compile reference.",
+      "provider": "editor",
+      "id": "steam_prerequisite"
     }
   ],
   "operations": [],

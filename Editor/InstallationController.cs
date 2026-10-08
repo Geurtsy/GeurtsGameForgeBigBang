@@ -30,7 +30,7 @@ namespace Geurts.GameForge.BigBang.Editor
             Readiness?.BlockReason ?? "Select Check prerequisites.";
         internal bool CanInstall => string.IsNullOrEmpty(InstallReason);
         internal string OpenReason => Record.stage != INSTALL_STAGE.READY ? "God must pass installation and compilation verification first." :
-            Readiness?.BlockReason ?? "Select Check prerequisites.";
+            Readiness?.GodBlockReason ?? "Select Check prerequisites.";
         internal bool CanOpen => string.IsNullOrEmpty(OpenReason);
 
         internal InstallationController(InstallationTarget release, IPackageAdapter packages, IReadinessProbe probe,
@@ -204,7 +204,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 return;
             }
             bool fresh = !Record.dispatched || Readiness.CompilationSerial > Record.compilationAtStart;
-            if (string.IsNullOrEmpty(Readiness.BlockReason) && fresh && Readiness.Entry)
+            if (string.IsNullOrEmpty(Readiness.GodBlockReason) && fresh && Readiness.Entry)
             {
                 _resumeVerification = false; Record.inventoryKnown = true;
                 Set(INSTALL_STAGE.READY, "God ready: verified " + Installed.Description + ". Open Game Forge God to continue.");
@@ -212,14 +212,14 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             _resumeVerification = true;
             Set(INSTALL_STAGE.VALIDATING, "Installed - validating. " +
-                (!string.IsNullOrEmpty(Readiness.BlockReason) ? Readiness.BlockReason : !fresh ? "Waiting for compilation after installation." : Readiness.EntryDetails));
+                (!string.IsNullOrEmpty(Readiness.GodBlockReason) ? Readiness.GodBlockReason : !fresh ? "Waiting for compilation after installation." : Readiness.EntryDetails));
             RequestReadinessCompilation(fresh && Readiness.Compilation == COMPILE_STATE.SUCCEEDED && Readiness.Entry);
         }
 
         private void RequestReadinessCompilation(bool alreadyReady = false)
         {
             if (alreadyReady || Record.compilationRequested || !Readiness.SupportedHost || !Readiness.SupportedUnity ||
-                !Readiness.Odin || !Readiness.Quantum || !string.IsNullOrEmpty(Readiness.BusyReason) ||
+                !Readiness.Odin || !Readiness.Quantum || Installed == null && !Readiness.Steam || !string.IsNullOrEmpty(Readiness.BusyReason) ||
                 Readiness.Compilation == COMPILE_STATE.RUNNING || Readiness.Compilation == COMPILE_STATE.FAILED ||
                 (Installed == null && Readiness.Compilation == COMPILE_STATE.SUCCEEDED)) return;
             Record.compilationRequested = true;
@@ -234,7 +234,7 @@ namespace Geurts.GameForge.BigBang.Editor
             InstalledGod current = _packages.ReadLocal();
             Installed = current;
             if (Record.stage == INSTALL_STAGE.READY && (current == null || !current.Matches(Target) ||
-                !string.IsNullOrEmpty(Readiness.BlockReason) || !Readiness.Entry))
+                !string.IsNullOrEmpty(Readiness.GodBlockReason) || !Readiness.Entry))
                 Set(INSTALL_STAGE.UNKNOWN, "God readiness changed. Select Check prerequisites to verify the current state.");
         }
 

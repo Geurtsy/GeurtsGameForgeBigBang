@@ -64,11 +64,12 @@ namespace Geurts.GameForge.BigBang.Editor
 
     internal sealed class Readiness
     {
-        internal bool SupportedHost, SupportedUnity, Odin, Quantum, Entry;
-        internal string Host, Unity, BusyReason, OdinDetails, QuantumDetails, CompileDetails, EntryDetails;
+        internal bool SupportedHost, SupportedUnity, Odin, Quantum, Steam, Entry;
+        internal string Host, Unity, BusyReason, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
         internal COMPILE_STATE Compilation;
         internal int CompilationSerial;
-        internal string BlockReason
+        internal string BlockReason => !string.IsNullOrEmpty(GodBlockReason) ? GodBlockReason : Steam ? "" : SteamDetails ?? "Check the Steamworks.NET prerequisite.";
+        internal string GodBlockReason
         {
             get
             {

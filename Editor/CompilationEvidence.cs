@@ -140,9 +140,12 @@ namespace Geurts.GameForge.BigBang.Editor
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
         private static string InputHash()
         {
+            var steam = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == SteamPrerequisite.Id);
+            string[] steamInputs = steam == null ? Array.Empty<string>() : new[] { "package.json", "Runtime/com.rlabrecque.steamworks.net.asmdef", "Plugins/steam_api64.dll", "Plugins/steam_api64.dll.meta" }
+                .Select(path => Path.Combine(steam.resolvedPath, path)).ToArray();
             return FingerprintInputs(AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
                 .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
-                .Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json" }));
+                .Concat(steamInputs).Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/ProjectSettings.asset" }));
         }
 
         // Keep a failed cycle's diagnostic until a fresh cycle starts, including across reload and later reads.

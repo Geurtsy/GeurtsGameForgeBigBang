@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using UnityEditor;
 using UnityEditor.Compilation;
+using UnityEngine;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Geurts.GameForge.BigBang.Editor
@@ -41,11 +42,11 @@ namespace Geurts.GameForge.BigBang.Editor
                 { detail = "Steam native-plugin settings are incompatible or preloaded. Restore the pinned wrapper's Windows x64 importer settings and recompile; do not load it during preparation."; return false; }
                 string binary = Path.Combine(package.resolvedPath, "Plugins/steam_api64.dll");
                 if (!NativeMatches(binary)) { detail = "Steam x64 binary is unreadable, wrong architecture or differs from the tested wrapper. Restore the selected official Git package."; return false; }
-                var assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(item => item.GetName().Name == Id).ToArray();
+                var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == Id).ToArray();
                 var participant = graph.SingleOrDefault(item => item.name == Id);
                 if (assemblies.Length != 1 || participant == null || participant.sourceFiles.Length == 0 || !participant.sourceFiles.All(File.Exists) ||
                     !participant.sourceFiles.All(path => Path.GetFullPath(path).StartsWith(Path.GetFullPath(package.resolvedPath) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) ||
-                    !string.Equals(Path.GetFullPath(participant.outputPath), Path.GetFullPath(assemblies[0].Location), StringComparison.OrdinalIgnoreCase))
+                    !string.Equals(Path.GetFullPath(participant.outputPath), Path.GetFullPath(assemblies[0].GetLoadedAssemblyPath()), StringComparison.OrdinalIgnoreCase))
                 { detail = "Unknown Steam managed participation. Finish imports and successful current compilation, then check prerequisites again."; return false; }
                 var assembly = assemblies[0];
                 if (!HasApi(assembly)) { detail = "Incompatible Steamworks.NET managed API. Restore the tested source and compile successfully."; return false; }

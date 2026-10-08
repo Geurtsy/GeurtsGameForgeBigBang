@@ -140,9 +140,11 @@ namespace Geurts.GameForge.BigBang.Editor
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
         private static string InputHash()
         {
-            var steam = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == SteamPrerequisite.Id);
-            string[] steamInputs = steam == null ? Array.Empty<string>() : new[] { "package.json", "Runtime/com.rlabrecque.steamworks.net.asmdef", "Plugins/steam_api64.dll", "Plugins/steam_api64.dll.meta" }
-                .Select(path => Path.Combine(steam.resolvedPath, path)).ToArray();
+            // Compilation callbacks must not query Package Manager while its registration locks may be held.
+            // Hash all locally cached wrapper candidates conservatively; current admission selects the exact registered one separately.
+            string cache = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Library/PackageCache");
+            var steamInputs = (Directory.Exists(cache) ? Directory.GetDirectories(cache, SteamPrerequisite.Id + "@*", SearchOption.TopDirectoryOnly) : Array.Empty<string>())
+                .SelectMany(directory => new[] { "package.json", "Runtime/com.rlabrecque.steamworks.net.asmdef", "Plugins/steam_api64.dll", "Plugins/steam_api64.dll.meta" }.Select(path => Path.Combine(directory, path)));
             return FingerprintInputs(AssetDatabase.GetAllAssetPaths().Where(CompilationInputWatcher.Relevant)
                 .Concat(CompilationPipeline.GetAssemblies(AssembliesType.Editor).SelectMany(item => item.sourceFiles))
                 .Concat(steamInputs).Concat(new[] { "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/ProjectSettings.asset" }));

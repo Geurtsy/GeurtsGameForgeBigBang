@@ -116,6 +116,22 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { Directory.Delete(root, true); }
         }
+        /// <summary>Verifies native errors never authorize settings deletion or automatic redispatch.</summary>
+        [Test] public void PackageRequestFailureRetainsSettingsAndRequiresAnotherPreview()
+        {
+            var packages = new Packages(); int cleanup = 0;
+            var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => cleanup++);
+            Review(packages, controller); controller.Remove(true);
+            packages.Next = new CrunchResult { Success = false, Error = "UPM failed" }; controller.Tick(); controller.Remove(true);
+            Assert.That(cleanup, Is.Zero); Assert.That(packages.Removes, Is.EqualTo(1)); Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.FAILED)); Assert.That(packages.Releases, Is.EqualTo(1));
+        }
+        /// <summary>Verifies an owned-settings cleanup failure reports failure and releases reload.</summary>
+        [Test] public void SettingsFailureDoesNotClaimSuccessOrHoldReload()
+        {
+            var packages = new Packages(); var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => throw new IOException("settings locked"));
+            Review(packages, controller); controller.Remove(true); Complete(packages, controller, Removed); Complete(packages, controller, Removed);
+            Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.FAILED)); Assert.That(controller.Record.message, Does.Contain("settings locked")); Assert.That(packages.Releases, Is.EqualTo(1));
+        }
         /// <summary>Verifies the OpeningWindowIsLocalAndRemovalControlsRemainOutsideFoldout removal contract with isolated owned resources.</summary>
         [Test] public void OpeningWindowIsLocalAndRemovalControlsRemainOutsideFoldout()
         {

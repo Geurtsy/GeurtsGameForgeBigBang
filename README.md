@@ -14,7 +14,7 @@ The minimum compatibility profile is God **0.27.0**; the Commandments migration 
 
 Open **Tools > Geurts Game Forge > BigBang** and follow the six steps: **1. Install required libraries → 2. Install required Steam API → 3. Verify all prerequisites → 4. Get latest God source → 5. Install and verify God → 6. Continue with God**. Opening displays local state only. Red borders mean action required, Orange means waiting/checking, and Green means verified complete. Each border has a written status; collapsed steps retain their result and explanation.
 
-BigBang owns initial installation only. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
+BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
 The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.0`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.0) includes the exact immutable commit URL. Git and access to this private repository are required.
 

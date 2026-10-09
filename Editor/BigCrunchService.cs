@@ -24,7 +24,10 @@ namespace Geurts.GameForge.BigBang.Editor
             if (!path.StartsWith(_root.TrimEnd('/', '\\') + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IOException("BigCrunch path is outside the project.");
             for (string current = path; current != null; current = Path.GetDirectoryName(current))
             {
-                if ((File.Exists(current) || Directory.Exists(current)) && (File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0) throw new IOException("BigCrunch refuses a linked project path: " + current);
+                // Check attributes even for dangling links, which Exists can report as missing.
+                try { if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0) throw new IOException("BigCrunch refuses a linked project path: " + current); }
+                catch (FileNotFoundException) { }
+                catch (DirectoryNotFoundException) { }
                 if (string.Equals(current, _root, StringComparison.OrdinalIgnoreCase)) return;
             }
             throw new IOException("BigCrunch project containment could not be verified.");
@@ -47,7 +50,9 @@ namespace Geurts.GameForge.BigBang.Editor
         internal string SettingsPath(string id)
         {
             if (!CrunchPackage.IsForge(id)) throw new IOException("Invalid Forge package identity.");
-            string path = Path.Combine(_root, "ProjectSettings/GeurtsGameForge", id + ".json"); Validate(path); return path;
+            string path = Path.Combine(_root, "ProjectSettings/GeurtsGameForge", id + ".json"); Validate(path);
+            if (Directory.Exists(path)) throw new IOException("A directory conflicts with the owned settings file: " + path);
+            return path;
         }
         internal void Cleanup(string[] ids)
         {
@@ -144,7 +149,9 @@ namespace Geurts.GameForge.BigBang.Editor
             if (EditorApplication.timeSinceStartup - _started > 600)
             {
                 Controller.Record.stage = CRUNCH_STAGE.UNKNOWN; Controller.Record.message = "Unity request timed out; its outcome is unknown. Inspect Package Manager and the saved BigCrunch record. Do not assume removal was cancelled.";
-                try { new CrunchStore(Path.GetDirectoryName(Application.dataPath)).Save(Controller.Record); } finally { _packages.Release(); }
+                try { new CrunchStore(Path.GetDirectoryName(Application.dataPath)).Save(Controller.Record); }
+                catch (Exception error) { Controller.Record.message += " Result could not be saved: " + error.Message; }
+                finally { _packages.Release(); }
             }
             else Controller.Tick();
             Changed?.Invoke();

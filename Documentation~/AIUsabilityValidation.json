@@ -1,59 +1,45 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.7.0",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "86600abcaa3136b7fb7e6ef8edeaa28427f11fede87684c4843a1c859f7a7ca9",
-  "testedCandidateCommit": "0abfed983bb58f5925f36318109c8bcbed9f6af9",
-  "recordedUtc": "2026-10-09T06:20:57.3801311Z",
+  "sourceFingerprint": "4b88cc7601384ac901b5344f6beec0760bca72cc3d4202f7ddb9ced8fc8f2f08",
+  "testedCandidateCommit": "eb68380c40759bacc44992807a5ecc5b0f499f2a",
+  "recordedUtc": "2026-10-09T08:06:45.7185261Z",
   "publicationReady": true,
-  "passed": 120,
+  "passed": 123,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1",
-  "scope": "Public assembly API and older-Editor native import compile guard correction. Graphics-backed independent Editor tests with wrapper absent and installed; God, Odin and Quantum Console absent.",
+  "resultFileSha256": "36661a9a11ff56844184b62d219fb47f5eee58dcf267e5cfbbb1403c17f5262f",
+  "scope": "Six numbered step states/borders and mandatory Steam API installation/existing-God handoff. Two independent graphics-backed Unity Editor test fixtures; no God, Odin or Quantum Console. Steamworks.NET absent/installed separately.",
   "selectedRun": {
-    "skipped": 0,
+    "resultFile": "Evidence~/StepStatus/Steam-tests.xml",
+    "passed": 123,
     "failed": 0,
-    "resultFile": "Evidence~/AssemblyApiFix/Steam-final-tests.xml",
-    "passed": 120,
-    "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1"
+    "resultFileSha256": "36661a9a11ff56844184b62d219fb47f5eee58dcf267e5cfbbb1403c17f5262f",
+    "skipped": 0
   },
   "additionalRun": {
-    "skipped": 0,
-    "resultFile": "Evidence~/AssemblyApiFix/Absent-final-tests.xml",
-    "passed": 120,
+    "resultFile": "Evidence~/StepStatus/Absent-tests.xml",
+    "passed": 123,
+    "failed": 0,
     "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
-    "failed": 0
+    "skipped": 0
   },
-  "olderEditor": {
-    "resultFile": "Evidence~/AssemblyApiFix/OlderEditor-probe.json",
-    "importGuardPassed": true,
-    "supportedInstallation": false,
-    "baselineErrors": [
-      "CS0122 CurrentAssemblies inaccessible",
-      "CS0234 UnityEditor.AssetPackage unavailable"
-    ],
-    "unityVersion": "6000.3.24f1",
-    "fixedCompilationPassed": true
-  },
-  "passiveProbes": {
-    "testedCandidateCommit": "51c76fe34fabf43aa9bd478ea312cb1d9d5efc55",
-    "nativeModuleLoaded": false,
-    "absentResult": "Evidence~/AssemblyApiFix/Absent-probe.json",
-    "installedResult": "Evidence~/AssemblyApiFix/Steam-probe.json",
-    "note": "SteamPrerequisite source is identical in final candidate; subsequent change adds only the native-import preprocessor guard."
+  "userDirectedException": {
+    "instruction": "Skip the visual checks and continue.",
+    "scope": "Interactive rendered/keyboard checks remain skipped under the continuing BigBang request; source publication does not certify those surfaces."
   },
   "requiredAcceptancePending": [],
   "unverified": [
-    "No new rendered or keyboard acceptance; window source is unchanged. Historical 0.6.0 appearance evidence is retained separately.",
-    "Real Steam client, account, AppID, callbacks, overlay, player and distribution acceptance.",
-    "Live consumer installation remains manual."
+    "Interactive normal/narrow/docked appearance, host skins, high DPI and physical keyboard/device acceptance. Automated UI tree/state tests are not rendered acceptance.",
+    "Real Steam client, account, AppID, native callbacks, overlay, player and distribution acceptance.",
+    "Live consumer packages remain unchanged; manual update required."
   ],
   "delivery": {
     "liveConsumerUpdated": false,
-    "status": "validated_for_owner_release"
+    "status": "validated_for_owner_release_with_user_directed_visual_exception"
   }
 }

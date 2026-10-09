@@ -8,8 +8,15 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
 {
     internal sealed class SteamPrerequisiteTests
     {
+        [TestCase(null)] [TestCase("")]
+        public void MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(string detail)
+        {
+            var probe = new InstallationControllerTests.FakeProbe(); probe.Value.Steam = false; probe.Value.SteamDetails = detail;
+            Assert.That(probe.Value.BlockReason, Does.Contain("Steam API is required"));
+            Assert.That(probe.Value.GodBlockReason, Is.EqualTo(probe.Value.BlockReason));
+        }
         /// <summary>Verifies the named lifecycle contract using isolated owned resources.</summary>
-        [Test] public void MissingWrapperBlocksInitialInstallButPreservesVerifiedExistingGodHandoff()
+        [Test] public void MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified()
         {
             var readiness = new InstallationControllerTests.FakeProbe(); readiness.Value.Steam = false;
             var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
@@ -18,6 +25,11 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             controller.Check(); packages.Complete(new PackageResult { Success = true }); controller.Tick();
             Assert.That(controller.CanInstall, Is.False); Assert.That(controller.InstallReason, Does.Contain("Steam missing"));
             packages.Local = new InstalledGod { Id = target.packageId, Version = target.version, Source = "Git", Repository = target.repository, Commit = target.commit };
+            controller.Check(); packages.Complete(new PackageResult { Success = true, God = packages.Local }); controller.Tick();
+            Assert.That(controller.CanOpen, Is.False); Assert.That(packages.Adds, Is.Zero);
+            Assert.That(controller.Active, Is.False, "Missing Steam must leave acquisition controls available.");
+            Assert.That(packages.Local.Version, Is.EqualTo(target.version), "Existing God remains installed.");
+            readiness.Value.Steam = true;
             controller.Check(); packages.Complete(new PackageResult { Success = true, God = packages.Local }); controller.Tick();
             Assert.That(controller.CanOpen, Is.True); Assert.That(packages.Adds, Is.Zero);
         }

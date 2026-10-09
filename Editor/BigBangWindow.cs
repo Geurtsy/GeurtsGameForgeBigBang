@@ -15,7 +15,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private Button _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen;
         private IVisualElementScheduledItem _refresh;
         private string _localError;
-        private Label _target;
+        private Label _target, _progress;
         private TextField _pin;
         private readonly Dictionary<string, BigBangSection> _sections = new Dictionary<string, BigBangSection>();
         private ScrollView _scroll;
@@ -56,7 +56,9 @@ namespace Geurts.GameForge.BigBang.Editor
             var header = new VisualElement(); header.AddToClassList("forge-header"); header.style.flexShrink = 0; root.Add(header);
             header.Add(Text("Geurts Game Forge", "forge-eyebrow"));
             header.Add(Text("BigBang", "forge-title"));
-            header.Add(Text("Prepare the required libraries and install Geurts Game Forge God."));
+            header.Add(Text("Complete the steps in order to prepare and install Geurts Game Forge God."));
+            header.Add(Text("Red: action required. Orange: waiting or checking. Green: verified complete.", "forge-muted"));
+            _progress = Text(""); _progress.name = "bigbang_step_progress"; header.Add(_progress);
             _status = Text("Not checked"); header.Add(_status);
             _details = Text(""); _details.name = "bigbang_operation_message"; header.Add(_details);
             var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.minHeight = 0; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
@@ -64,46 +66,50 @@ namespace Geurts.GameForge.BigBang.Editor
             var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); actions.style.flexShrink = 0; operationScroll.Add(actions);
 
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
-            help.Add(Text("BigBang is an independent installer. Check prerequisites, acquire licensed Odin Inspector and Quantum Console, then explicitly add the displayed Steamworks.NET pin. Check Steamworks.NET and prerequisites after import and successful compilation. Resolve the latest God source and install it explicitly. Existing God remains usable without applying the new initial-install prerequisite. After God compiles, acquire Commandments through its separately confirmed action and open Build Forge for bootstrap. Local Steam preparation requires no client, account or game App ID. Opening Help stays offline and changes nothing."));
+            help.Add(Text("BigBang is an independent installer. Odin Inspector, Quantum Console and the Steam API through Steamworks.NET are mandatory. Follow steps 1–3 to install and verify them, step 4 to get the latest released God source, step 5 to install God and step 6 to continue. An existing God installation is preserved, but Steam API verification is also required for BigBang's handoff. Local verification requires no Steam client, account or game App ID. Opening Help stays offline and changes nothing."));
             scroll.Add(help);
-            var prerequisites = Card(scroll, "bigbang_prerequisites", "1. Check prerequisites", expansion);
-            prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
-            _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
-            _odin = Text("Odin Inspector: Not checked"); prerequisites.Add(_odin);
-            _quantum = Text("Quantum Console: Not checked"); prerequisites.Add(_quantum);
-            _steam = Text("Steamworks.NET: Not checked"); prerequisites.Add(_steam);
-            _compilation = Text("Compilation: Unknown"); prerequisites.Add(_compilation);
-
-            var libraries = Card(scroll, "bigbang_libraries", "2. Prepare libraries", expansion);
-            libraries.Add(Text("Acquire licensed Odin Inspector and Quantum Console through their vendor. Unity and the vendor manage your account, licence, download and import selection."));
+            var libraries = Card(scroll, "bigbang_libraries", "1. Install required libraries", expansion);
+            libraries.Add(Text("Required: Odin Inspector and Quantum Console. If both are already installed, continue to step 2. Unity and the vendor manage your account, licence, download and import selection."));
             ActionButton(libraries, "Get Odin Inspector", () => NativeAcquisition.Vendor("Odin Inspector"));
             ActionButton(libraries, "Get Quantum Console", () => NativeAcquisition.Vendor("Quantum Console"));
             ActionButton(libraries, "Open Package Manager", NativeAcquisition.MyAssets);
-            libraries.Add(Text("In Package Manager choose My Assets, sign in, then select each library's Download and Import actions. Keep its vendor-supported folder paths. After import and compilation, select Check prerequisites."));
+            libraries.Add(Text("In Package Manager choose My Assets, sign in, then select each library's Download and Import actions. Keep its vendor-supported folder paths. Step 3 verifies the imported libraries and compilation."));
             libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI); its bundled Extras also use Unity's Screen Capture module. Use Unity Package Manager to enable missing vendor prerequisites, then import the library. See the package's Getting Started guide for tested versions. God declares its own dependencies and UPM resolves them."));
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
-            libraries.Add(Text("Steamworks.NET 2025.164.1 is a separate local prerequisite for initial Install God. Add this tested immutable Git source through the action below or Package Manager > Add package from Git URL. The vendor import hook may create sample steam_appid.txt (480) and add STEAMWORKS_NET. These side effects do not enable native Steam or identify your game. Existing differing imports are preserved."));
-            var steamSource = new TextField("Steamworks.NET Git source") { value = SteamPrerequisite.Source, isReadOnly = true, multiline = true, name = "bigbang_steam_source" }; libraries.Add(steamSource);
-            _steamAdd = ActionButton(libraries, "Add Steamworks.NET", SteamAcquisition.Add);
+            var steam = Card(scroll, "bigbang_steam", "2. Install required Steam API", expansion);
+            steam.Add(Text("Required: Steamworks.NET 2025.164.1 supplies the managed Steam API and Windows x64 native-plugin files. It must be verified before Install God or BigBang's existing-God handoff. If it is already installed, use Check Steamworks.NET."));
+            steam.Add(Text("Add the tested Git source below. No Steam client, login or App ID is required for this local check. The vendor import may create sample steam_appid.txt (480) and add STEAMWORKS_NET; these do not enable Steam or identify your game. Existing differing imports are preserved."));
+            var steamSource = new TextField("Required Steam API Git source") { value = SteamPrerequisite.Source, isReadOnly = true, multiline = true, name = "bigbang_steam_source" }; steam.Add(steamSource);
+            _steamAdd = ActionButton(steam, "Add Steamworks.NET", SteamAcquisition.Add);
             _steamAdd.name = "bigbang_add_steamworks";
-            _steamReason = Text(""); libraries.Add(_steamReason);
-            _steamCheck = ActionButton(libraries, "Check Steamworks.NET", SteamAcquisition.Check);
-            _steamCancel = ActionButton(libraries, "Stop undispatched Steam validation", SteamAcquisition.Cancel);
-            _steamOperation = Text(""); libraries.Add(_steamOperation);
+            _steamReason = Text(""); steam.Add(_steamReason);
+            _steamCheck = ActionButton(steam, "Check Steamworks.NET", SteamAcquisition.Check);
+            _steamCancel = ActionButton(steam, "Stop undispatched Steam validation", SteamAcquisition.Cancel);
+            _steamOperation = Text(""); steam.Add(_steamOperation);
 
-            var foundation = Card(scroll, "bigbang_source", "3. Get latest source and install", expansion);
-            _getSource = ActionButton(foundation, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
+            var prerequisites = Card(scroll, "bigbang_prerequisites", "3. Verify all prerequisites", expansion);
+            prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
+            prerequisites.Add(Text("After steps 1 and 2, check the required APIs and successful project compilation. Resolve any red result before continuing."));
+            _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
+            _odin = Text("Odin Inspector: Not checked"); prerequisites.Add(_odin);
+            _quantum = Text("Quantum Console: Not checked"); prerequisites.Add(_quantum);
+            _steam = Text("Required Steam API: Not checked"); prerequisites.Add(_steam);
+            _compilation = Text("Compilation: Unknown"); prerequisites.Add(_compilation);
+
+            var source = Card(scroll, "bigbang_source", "4. Get latest God source", expansion);
+            _getSource = ActionButton(source, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
             _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); actions.Add(_target);
             _pin = new TextField("God Git source") { name = "bigbang_source_pin", isReadOnly = true, multiline = true }; actions.Add(_pin);
-            foundation.Add(Text("After compilation or a script reload, use Get Latest Git Source to retrieve the latest release. Install God checks for a newer release again before downloading."));
+            source.Add(Text("Get the latest compatible published God release from its official Git repository. The selected source stays visible below. After a script reload, get it again. Install God checks for a newer release immediately before downloading."));
+            var foundation = Card(scroll, "bigbang_installation", "5. Install and verify God", expansion);
             _installed = Text("Existing God: Not checked"); foundation.Add(_installed);
             _install = ActionButton(actions, "Install God", () => BigBangService.Controller.Install()); _install.name = "bigbang_install"; _install.AddToClassList("forge-primary");
             _installReason = Text(""); actions.Add(_installReason);
             _cancel = ActionButton(actions, "Stop undispatched verification", () => BigBangService.Controller.Cancel()); _cancel.name = "bigbang_cancel";
             foundation.Add(Text("An active Unity Package Manager request continues when this window closes. BigBang preserves existing installations and never removes or downgrades God."));
 
-            var continuation = Card(scroll, "bigbang_continuation", "4. Continue", expansion);
+            var continuation = Card(scroll, "bigbang_continuation", "6. Continue with God", expansion);
             _open = ActionButton(actions, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.name = "bigbang_open"; _open.AddToClassList("forge-primary");
             _openReason = Text(""); actions.Add(_openReason);
             _handoff = Text(""); actions.Add(_handoff);
@@ -146,6 +152,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (controller == null)
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;
+                _progress.text = "Setup unavailable. Resolve the initialization error below.";
                 foreach (var section in _sections.Values) section.SetStatus("Error", BigBangService.InitializationError);
                 foreach (var button in new[] { _check, _getSource, _install, _open, _import, _cancel, _foundationCheck, _foundationUpdate, _foundationOpen, _steamAdd, _steamCheck, _steamCancel }) button?.SetEnabled(false);
                 return;
@@ -188,10 +195,32 @@ namespace Geurts.GameForge.BigBang.Editor
             _cancel.SetEnabled(controller.Active && (record.requestCompleted || record.stage == INSTALL_STAGE.CHECKING));
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
-            _sections["bigbang_prerequisites"].SetStatus(readiness == null ? "Not checked" : readiness.Compilation == COMPILE_STATE.FAILED ? "Error" : !string.IsNullOrEmpty(readiness.BlockReason) ? "Warning" : "Information", readiness == null ? "Select Check prerequisites." : string.IsNullOrEmpty(readiness.BlockReason) ? "The last local prerequisite check is available." : readiness.BlockReason);
-            _sections["bigbang_libraries"].SetStatus(readiness == null ? "Not checked" : !readiness.Odin || !readiness.Quantum || !readiness.Steam ? "Warning" : "Information", readiness == null ? "Technical availability has not been checked; acquisition stays explicit." : !readiness.Odin || !readiness.Quantum || !readiness.Steam ? "Read the individual local availability reasons inside this section." : "Local technical availability is recorded; licence ownership is not inferred.");
-            _sections["bigbang_source"].SetStatus(record.stage == INSTALL_STAGE.INSTALLATION_FAILED || !string.IsNullOrEmpty(controller.StorageError) ? "Error" : selected == null ? "Not checked" : record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED ? "Warning" : "Information", !string.IsNullOrEmpty(controller.StorageError) ? controller.StorageError : selected == null ? "Get Latest Git Source is explicit; no source lookup occurs on opening." : record.message ?? "The immutable selected source is displayed beside the operation controls.");
-            _sections["bigbang_continuation"].SetStatus(!string.IsNullOrEmpty(record.handoffError) ? "Error" : controller.CanOpen ? "Information" : record.stage == INSTALL_STAGE.COMPILATION_FAILED ? "Error" : "Not checked", !string.IsNullOrEmpty(record.handoffError) ? record.handoffError : controller.CanOpen ? "Verified God handoff is available explicitly." : controller.OpenReason);
+            RefreshSteps(controller);
+        }
+        private void RefreshSteps(InstallationController controller)
+        {
+            var readiness = controller.Readiness; var record = controller.Record;
+            bool librariesReady = readiness != null && readiness.Odin && readiness.Quantum;
+            _sections["bigbang_libraries"].SetStepStatus(readiness == null ? STEP_STATE.PENDING : librariesReady ? STEP_STATE.COMPLETE : STEP_STATE.ACTION_REQUIRED,
+                readiness == null ? "Not checked. Install the required libraries, then verify in step 3." : librariesReady ? "Required Odin Inspector and Quantum Console APIs are available. Licence ownership is not inferred." : "Install or repair the required libraries. Step 3 shows each library's reason.");
+            _sections["bigbang_steam"].SetStepStatus(SteamAcquisition.Busy || readiness == null ? STEP_STATE.PENDING : readiness.Steam ? STEP_STATE.COMPLETE : STEP_STATE.ACTION_REQUIRED,
+                SteamAcquisition.Busy ? SteamAcquisition.Message : readiness == null ? "Not checked. Add or check the required Steam API, then verify in step 3." : readiness.Steam ? "Required Steam API and Windows x64 plugin files are verified locally. No native session is implied." : readiness.SteamDetails ?? "Steam API is required. Add Steamworks.NET and check prerequisites.");
+            bool prerequisiteFailure = readiness != null && (!readiness.SupportedHost || !readiness.SupportedUnity || !librariesReady || !readiness.Steam || readiness.Compilation == COMPILE_STATE.FAILED);
+            bool prerequisitesReady = readiness != null && readiness.SupportedHost && readiness.SupportedUnity && librariesReady && readiness.Steam && readiness.Compilation == COMPILE_STATE.SUCCEEDED && string.IsNullOrEmpty(readiness.BusyReason);
+            _sections["bigbang_prerequisites"].SetStepStatus(prerequisiteFailure ? STEP_STATE.ACTION_REQUIRED : prerequisitesReady ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
+                readiness == null ? "Not checked. Select Check prerequisites after steps 1 and 2." : prerequisitesReady ? "All required local APIs and successful project compilation are verified." : readiness.BlockReason);
+            bool sourceFailure = controller.SelectedRelease == null && (record.stage == INSTALL_STAGE.UNKNOWN || record.stage == INSTALL_STAGE.INSTALLATION_FAILED);
+            _sections["bigbang_source"].SetStepStatus(controller.ResolvingRelease ? STEP_STATE.PENDING : sourceFailure ? STEP_STATE.ACTION_REQUIRED : controller.SelectedRelease != null ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
+                controller.ResolvingRelease ? "Getting the latest compatible published release." : sourceFailure ? record.message : controller.SelectedRelease != null ? "Latest compatible published God " + controller.SelectedRelease.version + " is verified. The Git source is shown below." : "Not checked. Select Get Latest Git Source; opening this window stays offline.");
+            bool installationFailure = record.stage == INSTALL_STAGE.INSTALLATION_FAILED || record.stage == INSTALL_STAGE.COMPILATION_FAILED || record.stage == INSTALL_STAGE.EXISTING_UNSUPPORTED || !string.IsNullOrEmpty(controller.StorageError);
+            _sections["bigbang_installation"].SetStepStatus(installationFailure ? STEP_STATE.ACTION_REQUIRED : controller.CanOpen ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
+                !string.IsNullOrEmpty(controller.StorageError) ? controller.StorageError : installationFailure ? record.message : controller.CanOpen ? "God installation, source and compilation are verified." : controller.Active ? record.message : controller.CanInstall ? "Ready to install. Select Install God below." : controller.InstallReason);
+            bool handoffFailure = !string.IsNullOrEmpty(record.handoffError);
+            _sections["bigbang_continuation"].SetStepStatus(handoffFailure ? STEP_STATE.ACTION_REQUIRED : controller.CanOpen && _foundation.Ready ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
+                handoffFailure ? "Error: " + record.handoffError : controller.CanOpen && _foundation.Ready ? "God and local Commandments are ready. Open Game Forge God to continue." : controller.CanOpen ? "Check the local foundation or set up Commandments through God's separate confirmation." : controller.OpenReason);
+            int complete = _sections.Values.Count(item => item.State == STEP_STATE.COMPLETE);
+            var next = _sections.Values.FirstOrDefault(item => item.State != STEP_STATE.COMPLETE);
+            _progress.text = complete + " of " + _sections.Count + " steps verified complete." + (next == null ? " Setup is ready." : " Next: " + next.Foldout.text + ".");
         }
         internal static string StageLabel(INSTALL_STAGE stage)
         {

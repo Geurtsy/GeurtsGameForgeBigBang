@@ -2,7 +2,7 @@
 
 ## Help
 
-BigBang 0.6.1 requires locally verified Steamworks.NET before initial Install God. BigBang itself has no God, Steamworks.NET or licensed-library assembly dependency. Opening its window or Help does not install packages or start Steam.
+The Steam API through Steamworks.NET is mandatory for BigBang installation readiness and its existing-God handoff. BigBang itself has no God, Steamworks.NET or licensed-library assembly dependency. Opening its window or Help does not install packages or start Steam. Step 2 contains the required Steam API action; step 3 verifies all required APIs and successful project compilation.
 
 1. Open Tools > Geurts Game Forge > BigBang and check prerequisites.
 2. Acquire licensed Odin Inspector and Quantum Console through their supported distributions.
@@ -19,7 +19,7 @@ The vendor may write `steam_appid.txt` containing sample 480 and add `STEAMWORKS
 
 Checks inspect the official Git resolution, exact version/commit, current Editor assembly participation and actual managed signatures, native binary PE architecture/hash, importer settings, duplicates and current compilation inputs. A name, stale loaded assembly or symbol alone cannot pass. Unknown evidence is actionable. The tested profile is intentionally exact; a different installation requires deliberate manual reconciliation and a newer compatibility profile after testing.
 
-An active UPM request continues when the window closes. After interrupted reload, use Check Steamworks.NET to inspect the actual local result before another Add. Stop undispatched Steam validation stops polling readiness; it cannot undo Unity's dispatched request. Existing or differing imports are preserved. An existing verified God handoff remains available without retroactive wrapper admission.
+An active UPM request continues when the window closes. After interrupted reload, use Check Steamworks.NET to inspect the actual local result before another Add. Stop undispatched Steam validation stops polling readiness; it cannot undo Unity's dispatched request. Existing or differing imports and installed God are preserved. BigBang's Open Game Forge God action waits for the same mandatory Steam API verification; it never reinstalls God to enforce this requirement.
 
 For a project unable to compile, use Package Manager directly, repair imports and Console errors, then recheck. Importing the wrapper prepares local dependencies; it does not verify a native session, identity, overlay, game App ID or customer release. Steam distribution and the game's release pipeline remain deferred.
 
@@ -34,7 +34,7 @@ Supported BigBang code remains its independent owner API; initial installation a
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.6.1"
+  "packageVersion": "0.7.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

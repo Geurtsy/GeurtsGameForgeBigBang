@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.7.0",
+  "packageVersion": "0.8.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -34,6 +34,15 @@
     }
   ],
   "features": [
+    {
+      "id": "bigcrunch",
+      "description": "Explicit dry-run review and confirmed removal of all installed Forge packages including BigBang, with verified owned-settings cleanup and a persisted self-removal result.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "editor",
+      "operations": [],
+      "validation": ["editor_decision_lifecycle_and_isolated_native_self_removal"]
+    },
     {
       "id": "independent_installer",
       "description": "Independent explicit God Git installer and foundation handoff.",

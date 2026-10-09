@@ -1,11 +1,11 @@
-# Getting started with BigBang 0.7.0
+# Getting started with BigBang 0.8.0
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.7.0`, the immutable release tag. The [0.7.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.7.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.0`, the immutable release tag. The [0.8.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release presents six numbered setup steps and makes Steam API verification mandatory for installation and BigBang handoff. Its tested scope is recorded in the matching release evidence. Interactive visual checks are skipped at the user's direction and are not recorded as passed.
@@ -42,7 +42,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.7.0. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
+God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.0. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 
@@ -68,7 +68,17 @@ Remove `com.geurts.gameforge.bigbang` through Unity Package Manager. God and imp
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.7.0"
+  "packageVersion": "0.8.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## BigCrunch: uninstall Forge
+
+Open **Tools > Geurts Game Forge > BigCrunch**, or use **Open BigCrunch** in BigBang's Help. Select **Preview removal**, review the complete package/settings list, then select **Uninstall all Forge packages and settings**. The confirmation defaults to keeping Forge; Escape cancels. Opening the window and cancelling never uninstall anything.
+
+BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang itself. Unity computes a dry run first. A non-Forge package that still depends on Forge, a change to a retained third-party package, or an embedded/local Forge source blocks removal with an actionable explanation. Re-preview if package inputs change. BigCrunch serializes its native request and blocks BigBang/Steam acquisition while active; other package operations must finish first.
+
+After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
+
+Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.

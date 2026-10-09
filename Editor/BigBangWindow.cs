@@ -68,6 +68,7 @@ namespace Geurts.GameForge.BigBang.Editor
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
             help.Add(Text("BigBang is an independent installer. Odin Inspector, Quantum Console and the Steam API through Steamworks.NET are mandatory. Follow steps 1–3 to install and verify them, step 4 to get the latest released God source, step 5 to install God and step 6 to continue. An existing God installation is preserved, but Steam API verification is also required for BigBang's handoff. Local verification requires no Steam client, account or game App ID. Opening Help stays offline and changes nothing."));
             scroll.Add(help);
+            var crunch = ActionButton(help, "Open BigCrunch — uninstall Forge", BigCrunchWindow.Open); crunch.style.color = BigBangEditorTheme.Error;
             var libraries = Card(scroll, "bigbang_libraries", "1. Install required libraries", expansion);
             libraries.Add(Text("Required: Odin Inspector and Quantum Console. If both are already installed, continue to step 2. Unity and the vendor manage your account, licence, download and import selection."));
             ActionButton(libraries, "Get Odin Inspector", () => NativeAcquisition.Vendor("Odin Inspector"));

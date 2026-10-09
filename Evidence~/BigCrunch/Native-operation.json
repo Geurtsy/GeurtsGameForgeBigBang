@@ -1,0 +1,8 @@
+{
+    "schemaVersion": 1,
+    "stage": 6,
+    "message": "All reviewed Forge packages and their owned saved settings were removed. Game assets, project documentation and third-party libraries were preserved. This does not certify project compilation after removal.",
+    "targets": [
+        "com.geurts.gameforge.bigbang"
+    ]
+}

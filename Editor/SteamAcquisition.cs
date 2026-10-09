@@ -165,6 +165,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         private static string ExternalBusy()
         {
+            if (BigCrunchService.Active) return "Wait for BigCrunch's package request to finish.";
             if (BigBangService.Controller?.Active == true) return "Wait for the God installation/check to finish.";
             if (NativeAcquisition.ImportPending || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating || BuildPipeline.isBuildingPlayer)
                 return "Wait for Unity to finish imports, compilation, builds and Play Mode.";

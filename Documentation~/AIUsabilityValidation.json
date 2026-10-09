@@ -1,29 +1,29 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.7.0",
+  "packageVersion": "0.8.0",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "4b88cc7601384ac901b5344f6beec0760bca72cc3d4202f7ddb9ced8fc8f2f08",
-  "testedCandidateCommit": "eb68380c40759bacc44992807a5ecc5b0f499f2a",
-  "recordedUtc": "2026-10-09T08:06:45.7185261Z",
+  "sourceFingerprint": "86a4e4cd43032f93c9ec26a73d315656e6993141a7b3964dedf8a2d98dd4486a",
+  "testedCandidateCommit": "f088e9cec857e400518556a78ef5eaab254d1df6",
+  "recordedUtc": "2026-10-09T09:09:47.2739494Z",
   "publicationReady": true,
-  "passed": 123,
+  "passed": 140,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "resultFileSha256": "36661a9a11ff56844184b62d219fb47f5eee58dcf267e5cfbbb1403c17f5262f",
-  "scope": "Six numbered step states/borders and mandatory Steam API installation/existing-God handoff. Two independent graphics-backed Unity Editor test fixtures; no God, Odin or Quantum Console. Steamworks.NET absent/installed separately.",
+  "resultFileSha256": "a1730a9982c9df8c37ab70beca4b13972095acf55af8daffcfd41c5ff4730d25",
+  "scope": "BigCrunch decision, cancellation, failure, UI-tree, path and settings boundaries in two independent graphics-backed Unity Editor fixtures. Native self-removal validation is recorded separately. God/Odin/Quantum are absent from these fixtures; full-God native teardown is not certified.",
   "selectedRun": {
-    "resultFile": "Evidence~/StepStatus/Steam-tests.xml",
-    "passed": 123,
+    "resultFile": "Evidence~/BigCrunch/Steam-tests.xml",
+    "passed": 140,
     "failed": 0,
-    "resultFileSha256": "36661a9a11ff56844184b62d219fb47f5eee58dcf267e5cfbbb1403c17f5262f",
+    "resultFileSha256": "a1730a9982c9df8c37ab70beca4b13972095acf55af8daffcfd41c5ff4730d25",
     "skipped": 0
   },
   "additionalRun": {
-    "resultFile": "Evidence~/StepStatus/Absent-tests.xml",
-    "passed": 123,
+    "resultFile": "Evidence~/BigCrunch/Absent-tests.xml",
+    "passed": 140,
     "failed": 0,
     "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
     "skipped": 0
@@ -36,10 +36,27 @@
   "unverified": [
     "Interactive normal/narrow/docked appearance, host skins, high DPI and physical keyboard/device acceptance. Automated UI tree/state tests are not rendered acceptance.",
     "Real Steam client, account, AppID, native callbacks, overlay, player and distribution acceptance.",
-    "Live consumer packages remain unchanged; manual update required."
+    "Live consumer packages remain unchanged; manual update required.",
+    "Full-God native group teardown with real licensed libraries, third-party embedded/local sources and project-authored Forge references is not certified by the BigBang-only native removal fixture. Decision tests cover Forge groups and external dependents."
   ],
   "delivery": {
     "liveConsumerUpdated": false,
     "status": "validated_for_owner_release_with_user_directed_visual_exception"
+  },
+  "nativeSelfRemoval": {
+    "status": "passed",
+    "candidateCommit": "f088e9cec857e400518556a78ef5eaab254d1df6",
+    "scope": "Disposable project with BigBang and official Steamworks.NET; no God or licensed libraries.",
+    "evidence": [
+      "Evidence~/BigCrunch/Native-result.json",
+      "Evidence~/BigCrunch/Native-operation.json",
+      "Evidence~/BigCrunch/Native-retained-manifest.json"
+    ],
+    "preserved": [
+      "Steamworks.NET 2025.164.1 at its official tested Git pin",
+      "Game asset sentinel",
+      "Project Commandments sentinel",
+      "Unrelated ProjectSettings sentinel"
+    ]
   }
 }

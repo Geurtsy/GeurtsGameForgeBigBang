@@ -127,8 +127,8 @@ namespace Geurts.GameForge.BigBang.Editor
             if (BigBangService.Controller?.Active == true || SteamAcquisition.Busy) return "Wait for BigBang or Steam package work to finish.";
             try
             {
-                var assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "Geurts.GameForge.God.Editor");
-                var type = assembly?.GetType("Geurts.GameForge.God.Editor.PackageOperations");
+                var type = TypeCache.GetTypesDerivedFrom<ScriptableObject>().FirstOrDefault(t => t.FullName == "Geurts.GameForge.God.Editor.PackageOperations");
+                var assembly = type?.Assembly;
                 var owner = type?.GetProperty("instance", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy)?.GetValue(null);
                 if (owner != null && (bool)type.GetProperty("Busy").GetValue(owner)) return "Wait for God's package operation to finish.";
                 var foundation = assembly?.GetType("Geurts.GameForge.God.Editor.CommandmentsIntegration");

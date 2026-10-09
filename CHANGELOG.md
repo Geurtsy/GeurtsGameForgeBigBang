@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 - 2026-10-09
+
+- Fix Unity compilation errors in Steam prerequisite inspection by using public AppDomain and assembly Location APIs.
+- Retain passive Steam API and current compilation participation checks without native initialization or a wrapper assembly dependency.
+
 ## 0.6.0
 
 Add locally verified Steamworks.NET 2025.164.1 admission for initial Install God and explicit pinned UPM acquisition. Preserve independent compilation and existing verified God handoff; no native Steam calls or release pipeline.

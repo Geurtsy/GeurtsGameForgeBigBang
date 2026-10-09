@@ -8,7 +8,9 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.7.0`, the immutable release tag. The [0.7.0 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.7.0) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
-This release adds Steam preparation to the independent installer. Its current acceptance scope is recorded in the matching release evidence. Earlier visual/keyboard exceptions described in historical validation reports do not waive acceptance of these new controls.
+This release presents six numbered setup steps and makes Steam API verification mandatory for installation and BigBang handoff. Its tested scope is recorded in the matching release evidence. Interactive visual checks are skipped at the user's direction and are not recorded as passed.
+
+Follow the window's steps: **1. Install required libraries; 2. Install required Steam API; 3. Verify all prerequisites; 4. Get latest God source; 5. Install and verify God; 6. Continue with God.** If Odin Inspector and Quantum Console are already installed, verify them in step 3. Steamworks.NET is required even when God is already installed. Red borders mean action required, Orange means not checked/waiting/checking, and Green means that step is verified complete. The written status remains visible when a step is collapsed; unknown compilation never counts as complete.
 
 The prerequisite form and bottom operation controls scroll independently. In a short or narrow window, scroll the form to reach Steam preparation and Help; scroll the bottom area when an expanded operation message needs more room. Disabled actions keep their current recovery reason beside them.
 

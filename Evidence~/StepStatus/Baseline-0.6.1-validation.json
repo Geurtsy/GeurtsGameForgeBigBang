@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.6.1",
+  "unityVersion": "6000.6.3f1",
+  "sourceFingerprint": "86600abcaa3136b7fb7e6ef8edeaa28427f11fede87684c4843a1c859f7a7ca9",
+  "testedCandidateCommit": "0abfed983bb58f5925f36318109c8bcbed9f6af9",
+  "recordedUtc": "2026-10-09T06:20:57.3801311Z",
+  "publicationReady": true,
+  "passed": 120,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSource": "Tools~/Examples/AutomationExample.cs",
+  "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1",
+  "scope": "Public assembly API and older-Editor native import compile guard correction. Graphics-backed independent Editor tests with wrapper absent and installed; God, Odin and Quantum Console absent.",
+  "selectedRun": {
+    "skipped": 0,
+    "failed": 0,
+    "resultFile": "Evidence~/AssemblyApiFix/Steam-final-tests.xml",
+    "passed": 120,
+    "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1"
+  },
+  "additionalRun": {
+    "skipped": 0,
+    "resultFile": "Evidence~/AssemblyApiFix/Absent-final-tests.xml",
+    "passed": 120,
+    "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
+    "failed": 0
+  },
+  "olderEditor": {
+    "resultFile": "Evidence~/AssemblyApiFix/OlderEditor-probe.json",
+    "importGuardPassed": true,
+    "supportedInstallation": false,
+    "baselineErrors": [
+      "CS0122 CurrentAssemblies inaccessible",
+      "CS0234 UnityEditor.AssetPackage unavailable"
+    ],
+    "unityVersion": "6000.3.24f1",
+    "fixedCompilationPassed": true
+  },
+  "passiveProbes": {
+    "testedCandidateCommit": "51c76fe34fabf43aa9bd478ea312cb1d9d5efc55",
+    "nativeModuleLoaded": false,
+    "absentResult": "Evidence~/AssemblyApiFix/Absent-probe.json",
+    "installedResult": "Evidence~/AssemblyApiFix/Steam-probe.json",
+    "note": "SteamPrerequisite source is identical in final candidate; subsequent change adds only the native-import preprocessor guard."
+  },
+  "requiredAcceptancePending": [],
+  "unverified": [
+    "No new rendered or keyboard acceptance; window source is unchanged. Historical 0.6.0 appearance evidence is retained separately.",
+    "Real Steam client, account, AppID, callbacks, overlay, player and distribution acceptance.",
+    "Live consumer installation remains manual."
+  ],
+  "delivery": {
+    "liveConsumerUpdated": false,
+    "status": "validated_for_owner_release"
+  }
+}

@@ -10,6 +10,8 @@ Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installe
 
 This release adds Steam preparation to the independent installer. Its current acceptance scope is recorded in the matching release evidence. Earlier visual/keyboard exceptions described in historical validation reports do not waive acceptance of these new controls.
 
+The prerequisite form and bottom operation controls scroll independently. In a short or narrow window, scroll the form to reach Steam preparation and Help; scroll the bottom area when an expanded operation message needs more room. Disabled actions keep their current recovery reason beside them.
+
 ## Prepare prerequisites
 
 Select **Check prerequisites** to inspect the local environment, compilation and installed packages. This check requires no remote Git lookup. Opening the window remains offline. This release supports exactly Unity 6000.6.3f1 on Windows. Exit Play Mode and wait for imports, compilation or builds before setup.

@@ -4,6 +4,8 @@
 
 Add locally verified Steamworks.NET 2025.164.1 admission for initial Install God and explicit pinned UPM acquisition. Preserve independent compilation and existing verified God handoff; no native Steam calls or release pipeline.
 
+Keep the header readable and operation controls reachable through separate scrolling at normal and narrow window sizes. Record graphics-backed regression and isolated interactive acceptance in the release evidence.
+
 ## 0.5.1 - 2026-10-07
 
 - Add versioned AI capability declarations and a documentation/source-evidence release gate.

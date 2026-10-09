@@ -53,14 +53,15 @@ namespace Geurts.GameForge.BigBang.Editor
             var expansion = _sections.ToDictionary(item => item.Key, item => item.Value.Foldout.value);
             Vector2 offset = _scroll?.scrollOffset ?? Vector2.zero; _sections.Clear();
             var root = rootVisualElement; root.Clear(); BigBangEditorTheme.ApplyToolkit(root);
-            var header = new VisualElement(); header.AddToClassList("forge-header"); root.Add(header);
+            var header = new VisualElement(); header.AddToClassList("forge-header"); header.style.flexShrink = 0; root.Add(header);
             header.Add(Text("Geurts Game Forge", "forge-eyebrow"));
             header.Add(Text("BigBang", "forge-title"));
             header.Add(Text("Prepare the required libraries and install Geurts Game Forge God."));
             _status = Text("Not checked"); header.Add(_status);
             _details = Text(""); _details.name = "bigbang_operation_message"; header.Add(_details);
-            var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
-            var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); root.Add(actions);
+            var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.minHeight = 0; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
+            var operationScroll = new ScrollView { name = "bigbang_operation_scroll" }; operationScroll.style.maxHeight = Length.Percent(45); operationScroll.style.flexShrink = 0; root.Add(operationScroll);
+            var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); actions.style.flexShrink = 0; operationScroll.Add(actions);
 
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
             help.Add(Text("BigBang is an independent installer. Check prerequisites, acquire licensed Odin Inspector and Quantum Console, then explicitly add the displayed Steamworks.NET pin. Check Steamworks.NET and prerequisites after import and successful compilation. Resolve the latest God source and install it explicitly. Existing God remains usable without applying the new initial-install prerequisite. After God compiles, acquire Commandments through its separately confirmed action and open Build Forge for bootstrap. Local Steam preparation requires no client, account or game App ID. Opening Help stays offline and changes nothing."));
@@ -118,7 +119,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         private static Label Text(string text, string style = null)
         {
-            var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal;
+            var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0;
             label.selection.isSelectable = true;
             label.tabIndex = -1;
             if (style != null) label.AddToClassList(style);

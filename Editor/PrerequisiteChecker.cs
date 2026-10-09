@@ -41,6 +41,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal static string BusyReason()
         {
+            if (BigCrunchService.Active) return "Wait for BigCrunch's package request to finish.";
             if (SteamAcquisition.Busy) return "Wait for the Steamworks.NET package request and compilation to finish.";
             if (NativeAcquisition.ImportPending) return "Finish or cancel Unity's native asset-package import selection.";
             if (EditorApplication.isPlayingOrWillChangePlaymode) return "Exit Play Mode before setup.";

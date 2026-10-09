@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- Add BigCrunch with an explicit offline inventory and Unity removal dry run, then a cancel-default confirmation for all Forge packages including BigBang.
+- Verify the resolved removal before deleting only owned Forge settings, preserve project content and third-party libraries, block external dependents/local source folders, and save the self-removal result before assembly unload.
+- Preserve unknown outcomes without automatic retries and expose the standalone BigCrunch menu plus BigBang Help navigation.
 ## 0.7.0 - 2026-10-09
 
 - Split setup into six numbered steps with Red action-required, Orange waiting/checking and Green verified-complete borders, written statuses and next-step progress.

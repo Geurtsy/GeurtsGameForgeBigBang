@@ -2,7 +2,7 @@
 
 ## Help
 
-BigBang 0.6.0 requires locally verified Steamworks.NET before initial Install God. BigBang itself has no God, Steamworks.NET or licensed-library assembly dependency. Opening its window or Help does not install packages or start Steam.
+BigBang 0.6.1 requires locally verified Steamworks.NET before initial Install God. BigBang itself has no God, Steamworks.NET or licensed-library assembly dependency. Opening its window or Help does not install packages or start Steam.
 
 1. Open Tools > Geurts Game Forge > BigBang and check prerequisites.
 2. Acquire licensed Odin Inspector and Quantum Console through their supported distributions.
@@ -34,7 +34,7 @@ Supported BigBang code remains its independent owner API; initial installation a
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.6.0"
+  "packageVersion": "0.6.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

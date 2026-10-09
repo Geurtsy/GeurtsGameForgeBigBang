@@ -68,7 +68,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal string Host, Unity, BusyReason, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
         internal COMPILE_STATE Compilation;
         internal int CompilationSerial;
-        internal string BlockReason => !string.IsNullOrEmpty(GodBlockReason) ? GodBlockReason : Steam ? "" : SteamDetails ?? "Check the Steamworks.NET prerequisite.";
+        internal string BlockReason => GodBlockReason;
         internal string GodBlockReason
         {
             get
@@ -78,6 +78,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 if (!string.IsNullOrEmpty(BusyReason)) return BusyReason;
                 if (!Odin) return OdinDetails;
                 if (!Quantum) return QuantumDetails;
+                if (!Steam) return string.IsNullOrEmpty(SteamDetails) ? "Steam API is required. Add Steamworks.NET, then check prerequisites." : SteamDetails;
                 if (Compilation != COMPILE_STATE.SUCCEEDED) return CompileDetails;
                 return "";
             }

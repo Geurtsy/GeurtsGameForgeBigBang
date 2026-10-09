@@ -15,10 +15,34 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
 {
     internal sealed class BigBangAppearanceTests
     {
+        [Test] public void StepColorsSeparateLibraryAvailabilitySteamAndCompilationWithoutRequests()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            var probe = new InstallationControllerTests.FakeProbe(); var packages = new InstallationControllerTests.FakePackages();
+            var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
+            var controller = new InstallationController(target, packages, probe, new InstallationControllerTests.FakeStore(), new InstallationControllerTests.FakeHandoff(), "step_fixture");
+            try
+            {
+                window.CreateGUI(); probe.Value.Steam = false; controller.RefreshLocal(); window.RefreshView(controller);
+                var root = window.rootVisualElement;
+                Assert.That(root.Q<BigBangSection>("bigbang_libraries").State, Is.EqualTo(STEP_STATE.COMPLETE));
+                Assert.That(root.Q<BigBangSection>("bigbang_steam").State, Is.EqualTo(STEP_STATE.ACTION_REQUIRED));
+                Assert.That(root.Q<BigBangSection>("bigbang_prerequisites").State, Is.EqualTo(STEP_STATE.ACTION_REQUIRED));
+                probe.Value.Steam = true; probe.Value.Compilation = COMPILE_STATE.UNKNOWN; controller.RefreshLocal(); window.RefreshView(controller);
+                Assert.That(root.Q<BigBangSection>("bigbang_steam").State, Is.EqualTo(STEP_STATE.COMPLETE));
+                Assert.That(root.Q<BigBangSection>("bigbang_prerequisites").State, Is.EqualTo(STEP_STATE.PENDING), "Installed APIs do not prove compilation.");
+                probe.Value.Compilation = COMPILE_STATE.SUCCEEDED; controller.RefreshLocal(); window.RefreshView(controller);
+                Assert.That(root.Q<BigBangSection>("bigbang_prerequisites").State, Is.EqualTo(STEP_STATE.COMPLETE));
+                Assert.That(root.Q<BigBangSection>("bigbang_installation").State, Is.EqualTo(STEP_STATE.PENDING), "Prerequisites do not prove God installation.");
+                Assert.That(root.Q<Label>("bigbang_step_progress").text, Does.Contain("of 6 steps"));
+                Assert.That(packages.Adds, Is.Zero);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(window); }
+        }
         [Test] public void ClosedHeaderRetainsUncheckedWarningErrorAndCorrection()
         {
             var section = new BigBangSection("native_section", "Local status", false);
-            Assert.That(section.Status.text, Does.StartWith("Not checked"));
+            Assert.That(section.Status.text, Does.Contain("Not checked"));
             Assert.That(section.Status.GetFirstAncestorOfType<Foldout>(), Is.Null);
             Assert.That(section.Icon.image, Is.Not.Null);
             var original = section.Icon.image;
@@ -26,6 +50,14 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             section.SetStatus("Error", "Recorded operation failed."); Assert.That(section.Status.text, Does.Contain("Error"));
             Assert.That(section.Foldout.value, Is.False);
             section.SetStatus("Information", "Corrected local evidence."); Assert.That(section.Status.text, Does.Not.Contain("failed")); Assert.That(section.Foldout.value, Is.False);
+            section.SetStepStatus(STEP_STATE.COMPLETE, "Verified local evidence.");
+            Assert.That(section.style.borderTopColor.value, Is.EqualTo(BigBangEditorTheme.Green));
+            Assert.That(section.Status.text, Does.StartWith("Complete"));
+            section.SetStepStatus(STEP_STATE.PENDING, "Waiting for compilation.");
+            Assert.That(section.style.borderLeftColor.value, Is.EqualTo(BigBangSection.PendingColor));
+            section.SetStepStatus(STEP_STATE.ACTION_REQUIRED, "Required API missing.");
+            Assert.That(section.style.borderRightColor.value, Is.EqualTo(BigBangEditorTheme.Error));
+            Assert.That(section.Foldout.value, Is.False); Assert.That(section.Status.text, Does.Contain("Required API missing"));
         }
         [Test] public void ReconstructionRetainsFoldingAndPinnedOperationControls()
         {
@@ -33,7 +65,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             try
             {
                 window.CreateGUI(); var root = window.rootVisualElement;
-                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(4));
+                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(6));
                 var section = root.Q<BigBangSection>("bigbang_source"); section.Foldout.value = false;
                 foreach (string name in new[] { "bigbang_install", "bigbang_cancel", "bigbang_open", "bigbang_source_pin", "bigbang_action_error" })
                 {
@@ -43,7 +75,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                     Assert.That(element.GetFirstAncestorOfType<Foldout>(), Is.Null, name);
                 }
                 window.CreateGUI(); Assert.That(root.Q<BigBangSection>("bigbang_source").Foldout.value, Is.False);
-                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(4));
+                Assert.That(root.Query<BigBangSection>().ToList().Count, Is.EqualTo(6));
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
@@ -58,11 +90,11 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 controller.Record.stage = INSTALL_STAGE.INSTALLATION_FAILED; controller.Record.message = "Recorded native request failed; inspect before retry.";
                 controller.Record.handoffError = "The selected God route was not available.";
                 window.RefreshView(controller);
-                var source = window.rootVisualElement.Q<BigBangSection>("bigbang_source"); var continuation = window.rootVisualElement.Q<BigBangSection>("bigbang_continuation");
-                Assert.That(source.Status.text, Does.Contain("Error").And.Contain("native request failed")); Assert.That(source.Icon.image, Is.Not.Null);
+                var source = window.rootVisualElement.Q<BigBangSection>("bigbang_installation"); var continuation = window.rootVisualElement.Q<BigBangSection>("bigbang_continuation");
+                Assert.That(source.Status.text, Does.Contain("Action required").And.Contain("native request failed")); Assert.That(source.Icon.image, Is.Not.Null);
                 Assert.That(continuation.Status.text, Does.Contain("Error").And.Contain("route was not available"));
                 controller.Record.stage = INSTALL_STAGE.NOT_CHECKED; controller.Record.message = "Explicit check required."; controller.Record.handoffError = null;
-                window.RefreshView(controller); Assert.That(source.Status.text, Does.Not.Contain("native request failed")); Assert.That(continuation.Status.text, Does.StartWith("Not checked"));
+                window.RefreshView(controller); Assert.That(source.Status.text, Does.Not.Contain("native request failed")); Assert.That(continuation.Status.text, Does.StartWith("Waiting / checking"));
                 Assert.That(source.Foldout.value, Is.False); Assert.That(continuation.Foldout.value, Is.False);
                 Assert.That(packages.Requests + probe.Requests + store.Saves + handoff.Opens, Is.Zero, "Presentation must not inspect, acquire, save or install to clear a badge.");
             }

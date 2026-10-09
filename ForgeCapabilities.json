@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.7.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "id": "steamworks_net",
-      "detail": "Initial Install God only; exact official Git pin, current managed API/compilation and x64 plugin evidence. Existing verified God handoff is preserved.",
+      "detail": "Mandatory for installation and existing-God handoff; exact official Git pin, current managed API/compilation and Windows x64 plugin evidence. Existing packages are preserved.",
       "kind": "external_integration",
       "minimumVersion": "2025.164.1",
       "required": true
@@ -47,7 +47,7 @@
     },
     {
       "operations": [],
-      "description": "Explicit wrapper acquisition and passive local initial-install gate; no native API call or God compile reference.",
+      "description": "Required Steam API step, explicit wrapper acquisition and passive installation/handoff gate; no native API call or God compile reference.",
       "implemented": true,
       "provider": "editor",
       "validation": [

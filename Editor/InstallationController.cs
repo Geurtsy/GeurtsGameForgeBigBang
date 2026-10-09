@@ -197,6 +197,13 @@ namespace Geurts.GameForge.BigBang.Editor
                 RequestReadinessCompilation();
                 return;
             }
+            if (!Readiness.Steam)
+            {
+                // Admission must stay idle so the user can acquire the missing prerequisite explicitly.
+                _resumeVerification = false;
+                Set(INSTALL_STAGE.PREREQUISITES, "Existing God preserved. " + Readiness.GodBlockReason);
+                return;
+            }
             if (Readiness.Compilation == COMPILE_STATE.FAILED)
             {
                 _resumeVerification = false;
@@ -219,7 +226,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private void RequestReadinessCompilation(bool alreadyReady = false)
         {
             if (alreadyReady || Record.compilationRequested || !Readiness.SupportedHost || !Readiness.SupportedUnity ||
-                !Readiness.Odin || !Readiness.Quantum || Installed == null && !Readiness.Steam || !string.IsNullOrEmpty(Readiness.BusyReason) ||
+                !Readiness.Odin || !Readiness.Quantum || !Readiness.Steam || !string.IsNullOrEmpty(Readiness.BusyReason) ||
                 Readiness.Compilation == COMPILE_STATE.RUNNING || Readiness.Compilation == COMPILE_STATE.FAILED ||
                 (Installed == null && Readiness.Compilation == COMPILE_STATE.SUCCEEDED)) return;
             Record.compilationRequested = true;

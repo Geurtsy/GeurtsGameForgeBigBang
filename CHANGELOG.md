@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 - 2026-10-09
+
+- Split setup into six numbered steps with Red action-required, Orange waiting/checking and Green verified-complete borders, written statuses and next-step progress.
+- Give the mandatory Steam API its own step. Require verified Steamworks.NET before installation and BigBang's existing-God handoff; preserve installed packages and explicit acquisition.
+- Keep latest published God resolution separate from prerequisite checks and keep final operation controls reachable when steps are collapsed.
+
 ## 0.6.1 - 2026-10-09
 
 - Fix Unity compilation errors in Steam prerequisite inspection by using public AppDomain and assembly Location APIs.

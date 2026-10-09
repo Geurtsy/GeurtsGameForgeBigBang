@@ -1,0 +1,6 @@
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\NativeAcquisition.cs(36,19): error CS0234: The type or namespace name 'AssetPackage' does not exist in the namespace 'UnityEditor' (are you missing an assembly reference?)
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\SteamPrerequisite.cs(47,57): error CS0122: 'CurrentAssemblies' is inaccessible due to its protection level
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\NativeAcquisition.cs(36,19): error CS0234: The type or namespace name 'AssetPackage' does not exist in the namespace 'UnityEditor' (are you missing an assembly reference?)
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\SteamPrerequisite.cs(47,57): error CS0122: 'CurrentAssemblies' is inaccessible due to its protection level
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\NativeAcquisition.cs(36,19): error CS0234: The type or namespace name 'AssetPackage' does not exist in the namespace 'UnityEditor' (are you missing an assembly reference?)
+Library\PackageCache\com.geurts.gameforge.bigbang@aff7d3dcb21b\Editor\SteamPrerequisite.cs(47,57): error CS0122: 'CurrentAssemblies' is inaccessible due to its protection level

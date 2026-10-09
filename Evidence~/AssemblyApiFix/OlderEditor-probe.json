@@ -1,0 +1,8 @@
+{
+    "passed": true,
+    "wrapperPresent": false,
+    "prerequisiteReady": false,
+    "nativeModuleLoaded": false,
+    "unity": "6000.3.24f1",
+    "details": "Missing Steamworks.NET. Use Add Steamworks.NET, or add the displayed immutable source through Package Manager. No Steam client or App ID is required."
+}

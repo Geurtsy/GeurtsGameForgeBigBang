@@ -1,0 +1,8 @@
+{
+    "passed": true,
+    "wrapperPresent": true,
+    "prerequisiteReady": true,
+    "nativeModuleLoaded": false,
+    "unity": "6000.6.3f1",
+    "details": "Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game."
+}

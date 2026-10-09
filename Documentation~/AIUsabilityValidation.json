@@ -1,129 +1,59 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "90facb96873d96f36ddfb16ccc0f87e877f52dab8c5eb3b60823142e51773021",
-  "testedCandidateCommit": "ab5c23051e88b2a5b034964b07b815d48eaa36de",
-  "recordedUtc": "2026-10-09T01:05:37.7080937Z",
+  "sourceFingerprint": "86600abcaa3136b7fb7e6ef8edeaa28427f11fede87684c4843a1c859f7a7ca9",
+  "testedCandidateCommit": "0abfed983bb58f5925f36318109c8bcbed9f6af9",
+  "recordedUtc": "2026-10-09T06:20:57.3801311Z",
   "publicationReady": true,
   "passed": 120,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "scope": "Graphics-backed independent BigBang Editor regression with no God, Odin or Quantum Console. Current wrapper installed; earlier real acquisition and absent-wrapper independence probes retain their exact historical scope. Actual standalone normal/narrow header, independent form/footer scrolling, Help, disabled reasons and focus reviewed.",
-  "resultFileSha256": "204ffdfbc9b5f412210f4a0f544acfc1c67045d38fb39701edcf90ebc90a61e5",
-  "conditionalChecks": [],
+  "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1",
+  "scope": "Public assembly API and older-Editor native import compile guard correction. Graphics-backed independent Editor tests with wrapper absent and installed; God, Odin and Quantum Console absent.",
   "selectedRun": {
-    "sourceCandidate": "ab5c23051e88b2a5b034964b07b815d48eaa36de",
-    "resultFile": "C:\\gf\\s2e\\bigbang-graphics-final.xml",
-    "resultFileSha256": "204ffdfbc9b5f412210f4a0f544acfc1c67045d38fb39701edcf90ebc90a61e5",
-    "passed": 120,
-    "failed": 0,
     "skipped": 0,
-    "conditionalChecks": []
+    "failed": 0,
+    "resultFile": "Evidence~/AssemblyApiFix/Steam-final-tests.xml",
+    "passed": 120,
+    "resultFileSha256": "2b327e7afe0e4dcf70c36b77fdc2c8f39f521a40c9866f0d05a138e9fb1945f1"
   },
-  "environment": {
-    "scriptingBackend": "Mono",
-    "quantumConsole": "absent",
-    "documentationCommit": "56650af7233e736b68243768b0e9b3066a66cbe0",
-    "documentationVersion": "0.51.0",
-    "odin": "absent",
-    "target": "Windows x64",
-    "os": "Microsoft Windows NT 10.0.26340.0",
-    "god": "absent",
-    "graphicsBackedEditor": true
+  "additionalRun": {
+    "skipped": 0,
+    "resultFile": "Evidence~/AssemblyApiFix/Absent-final-tests.xml",
+    "passed": 120,
+    "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
+    "failed": 0
   },
-  "appearanceAcceptance": {
-    "checks": [
-      {
-        "passed": true,
-        "surface": "BigBang standalone",
-        "observations": "Header reflows without overlap; body and operation footer scroll independently; required actions, disabled reasons and Help remain reachable. Read-only source focus and Tab navigation exercised. Local wrapper check honestly leaves independent compilation Unknown when licensed prerequisites are absent.",
-        "sizes": [
-          "1000x760",
-          "360x600"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam standalone",
-        "observations": "Overview, Configuration, Validation and Help tabs reviewed. Local checks and default-off/native-unconfigured status remain distinct. Long Help and findings remain reachable by scrolling.",
-        "sizes": [
-          "960x780",
-          "420x680"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam embedded in God",
-        "observations": "Actual Open panel and Back to God navigation exercised. Configuration and Help remain usable at narrow width; standalone view retains separate ownership.",
-        "sizes": [
-          "approximately 610 points wide",
-          "approximately 420 points wide"
-        ]
-      },
-      {
-        "passed": true,
-        "surface": "Steam actual draft",
-        "observations": "Editing Windows backend to unsupported IL2CPP shows an Error; Save is blocked. Collapsing Configuration retains its Error badge; switching to Overview retains the inactive Configuration finding. Actual Undo clears the inactive finding."
-      },
-      {
-        "passed": true,
-        "surface": "Steam Overlay Input Inspector",
-        "observations": "Invalid gameplay-map reference shows field/owner/remedy. Help starts closed, expands, wraps and scrolls to its end. Final shared heading/icon spacing no longer overlaps the Help content.",
-        "sizes": [
-          "700x780",
-          "420x680"
-        ]
-      }
+  "olderEditor": {
+    "resultFile": "Evidence~/AssemblyApiFix/OlderEditor-probe.json",
+    "importGuardPassed": true,
+    "supportedInstallation": false,
+    "baselineErrors": [
+      "CS0122 CurrentAssemblies inaccessible",
+      "CS0234 UnityEditor.AssetPackage unavailable"
     ],
-    "reportFile": "C:\\gf\\s2e\\appearance-acceptance.json",
-    "result": "passed_for_recorded_preparation_scope",
-    "scope": "BigBang layout source is unchanged between the 18828 UI candidate and ab5c test correction. Steam window/draft checks use 4c76096 with God 3ad33d; the final normal/narrow component Help recheck uses the corrected shared header from God 94c9022. Screenshots are observations, not geometry inferred from the UI harness.",
-    "unverified": [
-      "Light host skin, other monitors and high DPI. No global Unity skin or display preference was changed.",
-      "Physical-device/gameplay input acceptance, real Steam client/AppID/account initialization, callback delivery and Steam-launched overlay rendering.",
-      "IL2CPP/AOT, customer Steam distribution and Steam Deck are outside the selected preparation scope."
-    ],
-    "reportSha256": "4abaa826a1ca4ddec48e96ddec13f6714eb3758b89e6bc2d8db714aafcbfa2f9"
+    "unityVersion": "6000.3.24f1",
+    "fixedCompilationPassed": true
+  },
+  "passiveProbes": {
+    "testedCandidateCommit": "51c76fe34fabf43aa9bd478ea312cb1d9d5efc55",
+    "nativeModuleLoaded": false,
+    "absentResult": "Evidence~/AssemblyApiFix/Absent-probe.json",
+    "installedResult": "Evidence~/AssemblyApiFix/Steam-probe.json",
+    "note": "SteamPrerequisite source is identical in final candidate; subsequent change adds only the native-import preprocessor guard."
   },
   "requiredAcceptancePending": [],
   "unverified": [
-    "Real Steam client/AppID/account initialization, identity, callback delivery, cleanup and Steam-launched overlay rendering.",
-    "Light host skin, high DPI, alternate monitors and physical-device gameplay/input acceptance.",
-    "IL2CPP/AOT, Steam Deck and customer Steam distribution are outside the selected preparation scope."
+    "No new rendered or keyboard acceptance; window source is unchanged. Historical 0.6.0 appearance evidence is retained separately.",
+    "Real Steam client, account, AppID, callbacks, overlay, player and distribution acceptance.",
+    "Live consumer installation remains manual."
   ],
-  "nativeMilestoneComplete": false,
-  "distributionMilestoneComplete": false,
   "delivery": {
-    "publicationEvidence": "This source record establishes acceptance before delivery. Final main/release/catalogue verification is recorded in the external Stage 2 completion packet.",
-    "status": "validated_for_owner_release",
-    "liveConsumerUpdated": false
-  },
-  "realAcquisition": {
-    "success": true,
-    "recoveryObserved": true,
-    "godInstalled": false,
-    "nativeModuleLoaded": false,
-    "adds": 1,
-    "checks": 1,
-    "unity": "6000.6.3f1",
-    "message": "Prerequisite ready locally. Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game.",
-    "version": "2025.164.1",
-    "commit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
-    "history": [
-      "UNKNOWNUPM reported success, but no registered wrapper was found. Check Steamworks.NET before any retry.",
-      "READYPrerequisite ready locally. Available locally: Steamworks.NET 2025.164.1, SDK 1.64, official Git pin, current managed APIs and Windows x64 native-plugin metadata. Compilation is checked separately; native session, account and overlay are not checked. A development steam_appid.txt exists; it does not enable Steam or identify your game."
-    ]
-  },
-  "independence": {
-    "unity": "6000.6.3f1",
-    "reason": "Missing Steamworks.NET. Use Add Steamworks.NET, or add the displayed immutable source through Package Manager. No Steam client or App ID is required.",
-    "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
-    "forbiddenAssembly": false,
-    "steamReady": false
-  },
-  "historicalProbeScope": "Acquisition/absent-wrapper probes use the earlier 53dedd9 candidate; installer/controller/prerequisite behavior is unchanged by the later window layout and test assertions. These probes establish one real UPM Add, explicit reconciliation Check, no God/native loading and stale-symbol independence, not fresh rendered acceptance or a new God installation."
+    "liveConsumerUpdated": false,
+    "status": "validated_for_owner_release"
+  }
 }

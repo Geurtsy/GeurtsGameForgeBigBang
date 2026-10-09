@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "com.unity.test-framework": "1.8.0",
+    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#0abfed983bb58f5925f36318109c8bcbed9f6af9"
+  },
+  "testables": [
+    "com.geurts.gameforge.bigbang"
+  ]
+}

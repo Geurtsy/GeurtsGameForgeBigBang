@@ -46,8 +46,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Assert.That(section.Status.GetFirstAncestorOfType<Foldout>(), Is.Null);
             Assert.That(section.Icon.image, Is.Not.Null);
             var original = section.Icon.image;
-            section.SetStatus("Warning", "Read the local reason."); Assert.That(section.Status.text, Does.Contain("Warning")); Assert.That(section.Icon.image, Is.Not.SameAs(original));
-            section.SetStatus("Error", "Recorded operation failed."); Assert.That(section.Status.text, Does.Contain("Error"));
+            section.SetStatus("Warning", "Read the local reason."); Assert.That(section.Status.text, Does.Contain("Warning")); Assert.That(section.Icon.image, Is.SameAs(original));
+            section.SetStatus("Error", "Recorded operation failed."); Assert.That(section.Status.text, Does.Contain("Error")); Assert.That(section.Icon.image, Is.Not.SameAs(original));
             Assert.That(section.Foldout.value, Is.False);
             section.SetStatus("Information", "Corrected local evidence."); Assert.That(section.Status.text, Does.Not.Contain("failed")); Assert.That(section.Foldout.value, Is.False);
             section.SetStepStatus(STEP_STATE.COMPLETE, "Verified local evidence.");

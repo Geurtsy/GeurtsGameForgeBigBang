@@ -38,7 +38,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 foreach (string name in new[] { "bigbang_install", "bigbang_cancel", "bigbang_open", "bigbang_source_pin", "bigbang_action_error" })
                 {
                     var element = root.Q(name); Assert.That(element, Is.Not.Null, name);
-                    Assert.That(element.GetFirstAncestorOfType<ScrollView>(), Is.Null, name);
+                    Assert.That(element.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(root.Q<ScrollView>("bigbang_operation_scroll")), name);
+                    Assert.That(root.Q<ScrollView>("bigbang_form").Contains(element), Is.False, name);
                     Assert.That(element.GetFirstAncestorOfType<Foldout>(), Is.Null, name);
                 }
                 window.CreateGUI(); Assert.That(root.Q<BigBangSection>("bigbang_source").Foldout.value, Is.False);
@@ -112,7 +113,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 yield return null;
                 var error = window.rootVisualElement.Q<Label>("bigbang_action_error");
                 Assert.That(error.text, Does.Contain("Action failed: Explicit action fixture failed"));
-                Assert.That(error.GetFirstAncestorOfType<ScrollView>(), Is.Null); Assert.That(error.GetFirstAncestorOfType<Foldout>(), Is.Null);
+                Assert.That(error.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(window.rootVisualElement.Q<ScrollView>("bigbang_operation_scroll")));
+                Assert.That(window.rootVisualElement.Q<ScrollView>("bigbang_form").Contains(error), Is.False); Assert.That(error.GetFirstAncestorOfType<Foldout>(), Is.Null);
                 typeof(BigBangWindow).GetMethod("RefreshView", BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(window, null);
                 yield return null; Assert.That(error.text, Does.Contain("Explicit action fixture failed")); LogAssert.NoUnexpectedReceived();
             }

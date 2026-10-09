@@ -26,6 +26,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         internal static void Import()
         {
+#if UNITY_6000_6_OR_NEWER
             string busy = PrerequisiteChecker.BusyReason();
             if (!string.IsNullOrEmpty(busy)) throw new InvalidOperationException(busy);
             string path = EditorUtility.OpenFilePanel("Select a licensed library package", "", "unitypackage");
@@ -35,6 +36,9 @@ namespace Geurts.GameForge.BigBang.Editor
             SessionState.SetBool(ImportKey, true); CompilationEvidence.Invalidate();
             try { UnityEditor.AssetPackage.Package.Import(path, true); }
             catch { SessionState.SetBool(ImportKey, false); throw; }
+#else
+            throw new NotSupportedException("Use Unity 6000.6.3f1 before importing libraries through BigBang. Current Editor: " + Application.unityVersion + ".");
+#endif
         }
         internal static void Vendor(string library) => Application.OpenURL(library == "Odin Inspector" ?
             "https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041" :

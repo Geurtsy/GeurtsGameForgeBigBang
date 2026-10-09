@@ -3,6 +3,7 @@
 ## 0.6.1 - 2026-10-09
 
 - Fix Unity compilation errors in Steam prerequisite inspection by using public AppDomain and assembly Location APIs.
+- Let older Editors compile and show the required Unity upgrade; guard the Unity 6.6 package-import API without adding older-Editor installation support.
 - Retain passive Steam API and current compilation participation checks without native initialization or a wrapper assembly dependency.
 
 ## 0.6.0

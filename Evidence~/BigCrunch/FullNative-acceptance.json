@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageVersion": "0.8.1",
+  "candidateCommit": "cee6cd2b5ae34ab2a1974f38c30362680588f1e4",
+  "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-10T11:06:41.5321706Z",
+  "passed": true,
+  "installedForge": [
+    {
+      "id": "com.geurts.gameforge.angels",
+      "version": "0.9.1",
+      "packageId": "com.geurts.gameforge.angels@https://github.com/Geurtsy/com.geurts.gameforge.angels.git#f53964aa261c38a3cfc0a4bd47f9e6d5f45d81e0",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.audio",
+      "version": "0.9.1",
+      "packageId": "com.geurts.gameforge.audio@https://github.com/Geurtsy/com.geurts.gameforge.audio.git#b12f858bfe0f646525d2a134cc80c989f206c82e",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.bigbang",
+      "version": "0.8.1",
+      "packageId": "com.geurts.gameforge.bigbang@https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#cee6cd2b5ae34ab2a1974f38c30362680588f1e4",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.diagnostics",
+      "version": "0.11.0",
+      "packageId": "com.geurts.gameforge.diagnostics@https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#bcf0aaa1f18be9539380f44322fd54432904f608",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.documentation",
+      "version": "0.15.2",
+      "packageId": "com.geurts.gameforge.documentation@https://github.com/Geurtsy/com.geurts.gameforge.commandments.git#36c0bd1362e2618c366d07999c3fcb03082c7ddb",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.god",
+      "version": "0.38.0",
+      "packageId": "com.geurts.gameforge.god@https://github.com/Geurtsy/com.geurts.gameforge.god.git#379be5bc61b4c84f906964b80bcb2245b317413f",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.objectpooling",
+      "version": "0.8.0",
+      "packageId": "com.geurts.gameforge.objectpooling@https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#73fdbfd7c37d58c9ae7ca7f5ff7619e998f77079",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.saveload",
+      "version": "0.3.1",
+      "packageId": "com.geurts.gameforge.saveload@https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#c5b070453c8a397470ca6a8923b4afc528b54f0a",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.sceneloading",
+      "version": "0.7.0",
+      "packageId": "com.geurts.gameforge.sceneloading@https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#f725b506badbc6b5cbe627a707171444466870b6",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.settings",
+      "version": "0.7.1",
+      "packageId": "com.geurts.gameforge.settings@https://github.com/Geurtsy/com.geurts.gameforge.settings.git#d4500dd2aeecc1ec480187934344f9300cba8e80",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.steam",
+      "version": "0.1.0",
+      "packageId": "com.geurts.gameforge.steam@https://github.com/Geurtsy/com.geurts.gameforge.steam.git#851dfa3b8983e764aac1170ab60a7dc1fde471c4",
+      "source": "Git"
+    },
+    {
+      "id": "com.geurts.gameforge.userinterface",
+      "version": "0.13.0",
+      "packageId": "com.geurts.gameforge.userinterface@https://github.com/Geurtsy/com.geurts.gameforge.userinterface.git#2cd07180c2b383f509c66891d563d0e761a6746a",
+      "source": "Git"
+    }
+  ],
+  "retainedPackages": [
+    {
+      "id": "com.rlabrecque.steamworks.net",
+      "version": "2025.164.1",
+      "packageId": "com.rlabrecque.steamworks.net@https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+      "source": "Git"
+    },
+    {
+      "id": "com.unity.2d.animation",
+      "version": "16.0.0",
+      "packageId": "com.unity.2d.animation@16.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.aseprite",
+      "version": "6.0.0",
+      "packageId": "com.unity.2d.aseprite@6.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.common",
+      "version": "15.0.0",
+      "packageId": "com.unity.2d.common@15.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.psdimporter",
+      "version": "15.0.0",
+      "packageId": "com.unity.2d.psdimporter@15.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.sprite",
+      "version": "1.0.0",
+      "packageId": "com.unity.2d.sprite@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.2d.spriteshape",
+      "version": "16.0.0",
+      "packageId": "com.unity.2d.spriteshape@16.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.tilemap",
+      "version": "1.0.0",
+      "packageId": "com.unity.2d.tilemap@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.2d.tilemap.extras",
+      "version": "9.0.0",
+      "packageId": "com.unity.2d.tilemap.extras@9.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.2d.tooling",
+      "version": "4.0.0",
+      "packageId": "com.unity.2d.tooling@4.0.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.ai.inference",
+      "version": "2.6.1",
+      "packageId": "com.unity.ai.inference@2.6.1",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.burst",
+      "version": "2.0.0",
+      "packageId": "com.unity.burst@2.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.collab-proxy",
+      "version": "2.12.4",
+      "packageId": "com.unity.collab-proxy@2.12.4",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.collections",
+      "version": "6.6.0",
+      "packageId": "com.unity.collections@6.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.dt.app-ui",
+      "version": "2.1.11",
+      "packageId": "com.unity.dt.app-ui@2.1.11",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.ext.nunit",
+      "version": "2.1.0",
+      "packageId": "com.unity.ext.nunit@2.1.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.graph-authoring",
+      "version": "1.0.0",
+      "packageId": "com.unity.graph-authoring@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.ide.rider",
+      "version": "3.0.38",
+      "packageId": "com.unity.ide.rider@3.0.38",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.ide.visualstudio",
+      "version": "2.0.26",
+      "packageId": "com.unity.ide.visualstudio@2.0.26",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.inputsystem",
+      "version": "1.20.0",
+      "packageId": "com.unity.inputsystem@1.20.0",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.mathematics",
+      "version": "1.4.0",
+      "packageId": "com.unity.mathematics@1.4.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.androidjni",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.androidjni@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.animation",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.animation@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.audio",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.audio@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.director",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.director@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.hierarchycore",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.hierarchycore@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.imageconversion",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.imageconversion@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.imgui",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.imgui@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.jsonserialize",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.jsonserialize@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.particlesystem",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.particlesystem@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.physics",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.physics@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.physics2d",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.physics2d@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.physicscore2d",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.physicscore2d@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.screencapture",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.screencapture@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.terrain",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.terrain@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.tilemap",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.tilemap@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.ui",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.ui@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.uielements",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.uielements@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.unitywebrequest",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.unitywebrequest@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.modules.unitywebrequestaudio",
+      "version": "1.0.0",
+      "packageId": "com.unity.modules.unitywebrequestaudio@1.0.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.nuget.mono-cecil",
+      "version": "1.11.6",
+      "packageId": "com.unity.nuget.mono-cecil@1.11.6",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.nuget.newtonsoft-json",
+      "version": "3.2.2",
+      "packageId": "com.unity.nuget.newtonsoft-json@3.2.2",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.profiling.core",
+      "version": "1.0.3",
+      "packageId": "com.unity.profiling.core@1.0.3",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.render-pipelines.core",
+      "version": "17.6.0",
+      "packageId": "com.unity.render-pipelines.core@17.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.render-pipelines.universal",
+      "version": "17.6.0",
+      "packageId": "com.unity.render-pipelines.universal@17.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.render-pipelines.universal-config",
+      "version": "17.6.0",
+      "packageId": "com.unity.render-pipelines.universal-config@17.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.searcher",
+      "version": "4.9.5",
+      "packageId": "com.unity.searcher@4.9.5",
+      "source": "Registry"
+    },
+    {
+      "id": "com.unity.shadergraph",
+      "version": "17.6.0",
+      "packageId": "com.unity.shadergraph@17.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.test-framework",
+      "version": "1.8.0",
+      "packageId": "com.unity.test-framework@1.8.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.test-framework.performance",
+      "version": "6.6.0",
+      "packageId": "com.unity.test-framework.performance@6.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.timeline",
+      "version": "6.6.0",
+      "packageId": "com.unity.timeline@6.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.ugui",
+      "version": "2.6.0",
+      "packageId": "com.unity.ugui@2.6.0",
+      "source": "BuiltIn"
+    },
+    {
+      "id": "com.unity.visualscripting",
+      "version": "1.9.11",
+      "packageId": "com.unity.visualscripting@1.9.11",
+      "source": "Registry"
+    }
+  ],
+  "removedForgeCount": 12,
+  "removedOwnedSettingsCount": 12,
+  "retainedPackageCount": 53,
+  "retainedExactPins": [
+    "com.unity.2d.animation@16.0.0",
+    "com.unity.2d.aseprite@6.0.0",
+    "com.unity.2d.common@15.0.0",
+    "com.unity.2d.psdimporter@15.0.0",
+    "com.unity.2d.sprite@1.0.0",
+    "com.unity.2d.spriteshape@16.0.0",
+    "com.unity.2d.tilemap.extras@9.0.0",
+    "com.unity.2d.tilemap@1.0.0",
+    "com.unity.2d.tooling@4.0.0",
+    "com.unity.ai.inference@2.6.1",
+    "com.unity.collab-proxy@2.12.4",
+    "com.unity.collections@6.6.0",
+    "com.unity.dt.app-ui@2.1.11",
+    "com.unity.ext.nunit@2.1.0",
+    "com.unity.graph-authoring@1.0.0",
+    "com.unity.ide.rider@3.0.38",
+    "com.unity.ide.visualstudio@2.0.26",
+    "com.unity.inputsystem@1.20.0",
+    "com.unity.mathematics@1.4.0",
+    "com.unity.modules.androidjni@1.0.0",
+    "com.unity.modules.animation@1.0.0",
+    "com.unity.modules.audio@1.0.0",
+    "com.unity.modules.director@1.0.0",
+    "com.unity.modules.hierarchycore@1.0.0",
+    "com.unity.modules.imageconversion@1.0.0",
+    "com.unity.modules.imgui@1.0.0",
+    "com.unity.modules.jsonserialize@1.0.0",
+    "com.unity.modules.particlesystem@1.0.0",
+    "com.unity.modules.physics2d@1.0.0",
+    "com.unity.modules.physics@1.0.0",
+    "com.unity.modules.physicscore2d@1.0.0",
+    "com.unity.modules.screencapture@1.0.0",
+    "com.unity.modules.terrain@1.0.0",
+    "com.unity.modules.tilemap@1.0.0",
+    "com.unity.modules.ui@1.0.0",
+    "com.unity.modules.uielements@1.0.0",
+    "com.unity.modules.unitywebrequest@1.0.0",
+    "com.unity.modules.unitywebrequestaudio@1.0.0",
+    "com.unity.nuget.mono-cecil@1.11.6",
+    "com.unity.nuget.newtonsoft-json@3.2.2",
+    "com.unity.profiling.core@1.0.3",
+    "com.unity.render-pipelines.core@17.6.0",
+    "com.unity.render-pipelines.universal-config@17.6.0",
+    "com.unity.render-pipelines.universal@17.6.0",
+    "com.unity.searcher@4.9.5",
+    "com.unity.shadergraph@17.6.0",
+    "com.unity.test-framework.performance@6.6.0",
+    "com.unity.test-framework@1.8.0",
+    "com.unity.timeline@6.6.0",
+    "com.unity.ugui@2.6.0",
+    "com.unity.visualscripting@1.9.11"
+  ],
+  "protectedFileCount": 1102,
+  "preservation": [
+    {
+      "category": "Odin",
+      "fileCount": 133,
+      "hashesIdentical": true
+    },
+    {
+      "category": "Quantum",
+      "fileCount": 588,
+      "hashesIdentical": true
+    },
+    {
+      "category": "Steamworks",
+      "fileCount": 284,
+      "hashesIdentical": true
+    },
+    {
+      "category": "Game assets",
+      "fileCount": 62,
+      "hashesIdentical": true
+    },
+    {
+      "category": "Other protected files",
+      "fileCount": 35,
+      "hashesIdentical": true
+    }
+  ],
+  "vendorTypesAvailable": true,
+  "noForgePackagesRemain": true,
+  "godAndBigBangUnloadedAfterRealAssemblyReload": true,
+  "preview": {
+    "retainedFilesUnchanged": true,
+    "settingsUnchanged": true,
+    "packageInputsUnchanged": true
+  },
+  "vendorVersions": {
+    "odin": "4.0.2.4",
+    "quantumConsole": "2.6.7",
+    "steamworksNet": "2025.164.1"
+  },
+  "scope": "All twelve packages in published catalogue 0.58.3, with only BigBang replaced by the tested Git candidate. Licensed vendor imports and the entire saved consumer Assets/_Project tree copied into a disposable project; preservation baseline captured after initial import. Private asset names/content and licensed vendor files are not published.",
+  "fixtureDifferences": [
+    "No Library/UserSettings copied from live project",
+    "Unrelated experimental Unity pipeline, AI Assistant and tutorial framework excluded from this disposable fixture to avoid their prebuild/reload hooks",
+    "No game-authored C# scripts existed in the copied Assets/_Project tree"
+  ],
+  "previousAttempt": {
+    "outcome": "Safely blocked before dispatch because removing God would downgrade Input System 1.20.0 to the root manifest request 1.19.0",
+    "packageAndSettingsMutation": false,
+    "version": "0.8.0"
+  },
+  "unverified": [
+    "Optional unlisted FMOD integration and native SDK",
+    "Interactive visual/physical keyboard acceptance skipped at user request",
+    "Game compilation with project-authored Forge references, Play/player and native Steam client/overlay behavior",
+    "Live consumer installation remains manual"
+  ],
+  "retainedAttempts": [
+    "Original full-project old-source suite: 130/140 passed, including all 17 BigCrunch tests; ten compilation journal tests observed the actual busy Editor state",
+    "Two subsequent broad full-project suite attempts stalled in unrelated Unity performance-test prebuild setup and were stopped in the disposable project",
+    "Final fixed-source unit suites: 145/145 in each independent wrapper-absent and wrapper-present fixture; direct full-group native check passed without the unrelated test-runner prebuild hook"
+  ]
+}

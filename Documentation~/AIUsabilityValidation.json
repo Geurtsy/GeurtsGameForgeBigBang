@@ -3,27 +3,27 @@
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.8.1",
   "unityVersion": "6000.6.3f1",
-  "sourceFingerprint": "86a4e4cd43032f93c9ec26a73d315656e6993141a7b3964dedf8a2d98dd4486a",
-  "testedCandidateCommit": "f088e9cec857e400518556a78ef5eaab254d1df6",
-  "recordedUtc": "2026-10-09T09:09:47.2739494Z",
-  "publicationReady": false,
-  "passed": 140,
+  "sourceFingerprint": "ed413b52f71d9ed9dcff169a19c0a43af3e637937af431254bd0d583342a90cf",
+  "testedCandidateCommit": "cee6cd2b5ae34ab2a1974f38c30362680588f1e4",
+  "recordedUtc": "2026-10-10T11:06:41.5321706Z",
+  "publicationReady": true,
+  "passed": 145,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "resultFileSha256": "a1730a9982c9df8c37ab70beca4b13972095acf55af8daffcfd41c5ff4730d25",
-  "scope": "BigCrunch decision, cancellation, failure, UI-tree, path and settings boundaries in two independent graphics-backed Unity Editor fixtures. Native self-removal validation is recorded separately. God/Odin/Quantum are absent from these fixtures; full-God native teardown is not certified.",
+  "resultFileSha256": "c376e7e6bb5070b8623e37902a26d9ceedd7a96389e8f9d9a2f6ba15c2c4ccf3",
+  "scope": "145 complete BigBang Editor tests in each of two independent prerequisite fixtures, plus actual removal of all twelve published Forge packages including God and BigBang in a separate disposable Unity project with real Odin, Quantum Console, Steamworks.NET and copied game assets. Preservation baseline is after initial import.",
   "selectedRun": {
     "resultFile": "Evidence~/BigCrunch/Steam-tests.xml",
-    "passed": 140,
+    "passed": 145,
     "failed": 0,
-    "resultFileSha256": "a1730a9982c9df8c37ab70beca4b13972095acf55af8daffcfd41c5ff4730d25",
+    "resultFileSha256": "c376e7e6bb5070b8623e37902a26d9ceedd7a96389e8f9d9a2f6ba15c2c4ccf3",
     "skipped": 0
   },
   "additionalRun": {
     "resultFile": "Evidence~/BigCrunch/Absent-tests.xml",
-    "passed": 140,
+    "passed": 145,
     "failed": 0,
     "symbols": "ODIN_INSPECTOR;STEAMWORKS_NET",
     "skipped": 0
@@ -32,20 +32,27 @@
     "instruction": "Skip the visual checks and continue.",
     "scope": "Interactive rendered/keyboard checks remain skipped under the continuing BigBang request; source publication does not certify those surfaces."
   },
-  "requiredAcceptancePending": [
-    "Two updated unit fixtures and complete installed-Forge native preservation check"
-  ],
+  "requiredAcceptancePending": [],
   "unverified": [
     "Interactive normal/narrow/docked appearance, host skins, high DPI and physical keyboard/device acceptance. Automated UI tree/state tests are not rendered acceptance.",
     "Real Steam client, account, AppID, native callbacks, overlay, player and distribution acceptance.",
     "Live consumer packages remain unchanged; manual update required.",
-    "Full-God native group teardown with real licensed libraries, third-party embedded/local sources and project-authored Forge references is not certified by the BigBang-only native removal fixture. Decision tests cover Forge groups and external dependents."
+    "Optional unlisted FMOD integration and native SDK",
+    "Game compilation with project-authored Forge references, Play/player and native Steam client/overlay behavior"
   ],
   "delivery": {
     "liveConsumerUpdated": false,
     "status": "validated_for_owner_release_with_user_directed_visual_exception"
   },
-  "nativeSelfRemoval": {
+  "nativeFullForgeRemoval": {
+    "removedPackages": 12,
+    "candidateCommit": "cee6cd2b5ae34ab2a1974f38c30362680588f1e4",
+    "retainedPackages": 53,
+    "status": "passed",
+    "protectedFiles": 1102,
+    "evidence": "Evidence~/BigCrunch/FullNative-acceptance.json"
+  },
+  "historicalNativeSelfRemoval": {
     "status": "passed",
     "candidateCommit": "f088e9cec857e400518556a78ef5eaab254d1df6",
     "scope": "Disposable project with BigBang and official Steamworks.NET; no God or licensed libraries.",
@@ -60,5 +67,13 @@
       "Project Commandments sentinel",
       "Unrelated ProjectSettings sentinel"
     ]
+  },
+  "evidenceFileHashes": {
+    "FullNative-preview.json": "8b71cb45cce17f0a8fc34db8611dc88c1194b8a3feadee234989362f5772867b",
+    "FullNative-result.json": "4cbf936bcae3f4e8316e5be8f2fe5a4c4003d90a9051d23c9cc77626b05c9008",
+    "FullNative-probe.cs.txt": "cb5d3f8e1a6f4e1a03b2bbf43f070a24ced977e557b306e841efe6fb61b704de",
+    "FullNative-retained-manifest.json": "ad97f0473e69335ce1c7302a67006396207c7ed1d489d8fae125765a193d3b41",
+    "FullNative-operation.json": "1f8cd710ccaf2e76aaa22c8ed855ed9e5ea679541403468cbe4ae44b830c5f78",
+    "FullNative-acceptance.json": "54249382d0d985c39fdbf4324e9de96445345e43d08071bcc5aa1700e76ffcb9"
   }
 }

@@ -1,0 +1,198 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using PackageInfo = UnityEditor.PackageManager.PackageInfo;
+
+/// <summary>Private disposable-project check of the published BigCrunch group removal and retained files.</summary>
+[InitializeOnLoad]
+public static class BigCrunchFullProbe
+{
+    private const string Project = "C:/gf/CrunchFull";
+    private const string BaselinePath = "C:/gf/CrunchFull/full-before.json";
+    private const string ResultPath = "C:/gf/CrunchFull/full-result.json";
+    private static double _started, _idleSince;
+    private static bool _subscribed;
+    static BigCrunchFullProbe()
+    {
+        if (!SessionState.GetBool("full_crunch_running", false)) return;
+        if (SessionState.GetString("full_crunch_phase", "") == "removing")
+            SessionState.SetInt("full_crunch_reloads", SessionState.GetInt("full_crunch_reloads", 0) + 1);
+        Subscribe();
+    }
+
+    /// <summary>Starts only inside the isolated fixture; it cannot dispatch removal in a consumer project.</summary>
+    public static void Run()
+    {
+        Guard();
+        if (File.Exists(BaselinePath) || File.Exists(ResultPath) || File.Exists("Library/GeurtsGameForgeBigBang/bigcrunch.json"))
+            throw new InvalidOperationException("A completed or interrupted fixture must not be silently replayed.");
+        SessionState.SetBool("full_crunch_running", true);
+        SessionState.SetString("full_crunch_phase", "prepare");
+        SessionState.SetInt("full_crunch_reloads", 0);
+        Subscribe();
+    }
+    private static void Guard()
+    {
+        if (!string.Equals(Path.GetDirectoryName(Application.dataPath).Replace('\\', '/'), Project, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Refused native uninstall outside the exact disposable fixture.");
+    }
+    private static void Subscribe()
+    {
+        if (_subscribed) return;
+        _subscribed = true; _started = EditorApplication.timeSinceStartup;
+        EditorApplication.update += Tick;
+    }
+    private static void Tick()
+    {
+        if (EditorApplication.timeSinceStartup - _started > 600) { Finish(false, "Full fixture timeout."); return; }
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating) { _idleSince = 0; return; }
+        if (_idleSince == 0) _idleSince = EditorApplication.timeSinceStartup;
+        if (EditorApplication.timeSinceStartup - _idleSince < 5) return;
+        try
+        {
+            Guard();
+            string phase = SessionState.GetString("full_crunch_phase", "");
+            if (phase == "removing")
+            {
+                string path = "Library/GeurtsGameForgeBigBang/bigcrunch.json";
+                if (!File.Exists(path)) return;
+                var operation = JsonUtility.FromJson<Operation>(File.ReadAllText(path));
+                if (operation.stage == 7 || operation.stage == 8) { Finish(false, operation.message); return; }
+                if (operation.stage != 6 || SessionState.GetInt("full_crunch_reloads", 0) == 0 || PackageInfo.GetAllRegisteredPackages().Any(IsForge)) return;
+                VerifyAfter(operation); return;
+            }
+            var window = TypeCache.GetTypesDerivedFrom<EditorWindow>().FirstOrDefault(t => t.FullName == "Geurts.GameForge.BigBang.Editor.BigCrunchWindow");
+            var service = window?.Assembly.GetType("Geurts.GameForge.BigBang.Editor.BigCrunchService");
+            object controller = service?.GetField("Controller", BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null);
+            if (controller == null) throw new InvalidOperationException("Published BigCrunch service is unavailable.");
+            Type owner = controller.GetType();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            string reason = owner.GetProperty("Reason", flags).GetValue(controller).ToString();
+            if (phase == "prepare")
+            {
+                if (reason.Length != 0) { Write("full-wait.json", new Wait { reason = reason }); return; }
+                var packages = PackageInfo.GetAllRegisteredPackages();
+                var expected = JsonUtility.FromJson<Expected>("{\"packages\":" + File.ReadAllText("expected-forge.json") + "}");
+                string[] actualIds = packages.Where(IsForge).Select(p => p.name).OrderBy(s => s, StringComparer.Ordinal).ToArray();
+                string[] expectedIds = expected.packages.Select(p => p.id).OrderBy(s => s, StringComparer.Ordinal).ToArray();
+                if (!actualIds.SequenceEqual(expectedIds) || actualIds.Length != 12 || !actualIds.Contains("com.geurts.gameforge.god"))
+                    throw new InvalidOperationException("The complete twelve-package Forge inventory, including God, was not installed.");
+                foreach (var item in expected.packages)
+                {
+                    var installed = packages.Single(p => p.name == item.id);
+                    string commit = item.source.Substring(item.source.LastIndexOf('#') + 1);
+                    if (installed.version != item.version || installed.source.ToString() != "Git" || installed.packageId.IndexOf(commit, StringComparison.OrdinalIgnoreCase) < 0)
+                        throw new InvalidOperationException("Resolved release identity differs: " + item.id + " " + installed.packageId);
+                }
+                VerifyVendorTypes();
+                Directory.CreateDirectory("ProjectSettings/GeurtsGameForge");
+                foreach (string id in actualIds)
+                    if (!File.Exists("ProjectSettings/GeurtsGameForge/" + id + ".json")) File.WriteAllText("ProjectSettings/GeurtsGameForge/" + id + ".json", "{}");
+                var steam = packages.Single(p => p.name == "com.rlabrecque.steamworks.net");
+                if (steam.version != "2025.164.1" || steam.source.ToString() != "Git") throw new InvalidOperationException("Expected official Steamworks.NET is absent.");
+                var baseline = new Baseline
+                {
+                    unity = Application.unityVersion,
+                    forge = packages.Where(IsForge).Select(Identity).OrderBy(p => p.id, StringComparer.Ordinal).ToArray(),
+                    retainedPackages = packages.Where(p => !IsForge(p)).Select(Identity).OrderBy(p => p.id, StringComparer.Ordinal).ToArray(),
+                    retainedFiles = Snapshot(steam.resolvedPath, actualIds),
+                    steamPath = steam.resolvedPath,
+                    manifestSha = Hash("Packages/manifest.json"), lockSha = Hash("Packages/packages-lock.json"),
+                    settings = actualIds.Select(id => new Digest { path = "ProjectSettings/GeurtsGameForge/" + id + ".json", sha256 = Hash("ProjectSettings/GeurtsGameForge/" + id + ".json") }).ToArray()
+                };
+                Write(BaselinePath, baseline);
+                owner.GetMethod("Preview", flags).Invoke(controller, null);
+                SessionState.SetString("full_crunch_phase", "review");
+            }
+            else if (phase == "review")
+            {
+                var record = owner.GetProperty("Record", flags).GetValue(controller);
+                string stage = record.GetType().GetField("stage").GetValue(record).ToString();
+                if (stage == "FAILED" || stage == "UNKNOWN") throw new InvalidOperationException(record.GetType().GetField("message").GetValue(record).ToString());
+                if (stage != "REVIEW") return;
+                var baseline = JsonUtility.FromJson<Baseline>(File.ReadAllText(BaselinePath));
+                var targets = (string[])record.GetType().GetField("targets").GetValue(record);
+                if (!targets.SequenceEqual(baseline.forge.Select(p => p.id))) throw new InvalidOperationException("Reviewed target set differs from all installed Forge packages.");
+                if (Hash("Packages/manifest.json") != baseline.manifestSha || Hash("Packages/packages-lock.json") != baseline.lockSha || baseline.settings.Any(s => Hash(s.path) != s.sha256))
+                    throw new InvalidOperationException("Dry run modified package inputs or owned settings.");
+                Compare(baseline.retainedFiles, Snapshot(baseline.steamPath, targets));
+                Write("full-preview.json", new Preview { passed = true, targets = targets, packageInputsUnchanged = true, settingsUnchanged = true, retainedFilesUnchanged = true });
+                SessionState.SetString("full_crunch_phase", "removing");
+                owner.GetMethod("Remove", flags).Invoke(controller, new object[] { true });
+            }
+        }
+        catch (Exception error) { Finish(false, error.ToString()); }
+    }
+    private static void VerifyAfter(Operation operation)
+    {
+        var baseline = JsonUtility.FromJson<Baseline>(File.ReadAllText(BaselinePath));
+        var packages = PackageInfo.GetAllRegisteredPackages();
+        if (TypeCache.GetTypesDerivedFrom<EditorWindow>().Any(t => t.FullName == "Geurts.GameForge.BigBang.Editor.BigCrunchWindow") ||
+            TypeCache.GetTypesDerivedFrom<ScriptableObject>().Any(t => t.FullName == "Geurts.GameForge.God.Editor.PackageOperations"))
+            throw new InvalidOperationException("Forge owner assemblies are still loaded after removal.");
+        if (!operation.targets.SequenceEqual(baseline.forge.Select(p => p.id))) throw new InvalidOperationException("Durable success record lost reviewed targets.");
+        if (baseline.settings.Any(s => File.Exists(s.path))) throw new InvalidOperationException("Removed Forge settings remain.");
+        var retained = packages.Where(p => !IsForge(p)).Select(Identity).OrderBy(p => p.id, StringComparer.Ordinal).ToArray();
+        if (!baseline.retainedPackages.Select(Key).SequenceEqual(retained.Select(Key))) throw new InvalidOperationException("Retained package identity, version or source changed.");
+        VerifyVendorTypes();
+        var files = Snapshot(packages.Single(p => p.name == "com.rlabrecque.steamworks.net").resolvedPath, operation.targets);
+        Compare(baseline.retainedFiles, files);
+        Write("full-after.json", new After { packages = retained, retainedFiles = files, ownedSettingsDeleted = true, noForgePackagesRemain = true, vendorTypesAvailable = true });
+        Finish(true, "All twelve installed Forge packages, including God and BigBang, removed; exact owned settings deleted. Odin, Quantum Console, Steamworks.NET, copied game assets, metadata and retained project files are byte-identical.");
+    }
+    private static void VerifyVendorTypes()
+    {
+        bool odin = TypeCache.GetTypesDerivedFrom<Attribute>().Any(t => t.FullName == "Sirenix.OdinInspector.ButtonAttribute");
+        bool console = TypeCache.GetTypesDerivedFrom<MonoBehaviour>().Any(t => t.FullName == "QFSW.QC.QuantumConsole");
+        if (!odin || !console) throw new InvalidOperationException("Real Odin/Quantum vendor types are unavailable.");
+    }
+    private static bool IsForge(PackageInfo p) => p.name.StartsWith("com.geurts.gameforge.", StringComparison.Ordinal);
+    private static IdentityRecord Identity(PackageInfo p) => new IdentityRecord { id = p.name, version = p.version, packageId = p.packageId, source = p.source.ToString() };
+    private static string Key(IdentityRecord p) => p.id + "|" + p.version + "|" + p.packageId + "|" + p.source;
+    private static Digest[] Snapshot(string steamPath, string[] targets)
+    {
+        var paths = new List<string>();
+        foreach (string root in new[] { "Assets/Plugins/Sirenix", "Assets/Plugins/QFSW", "Assets/_Project", "GeurtsGameForgeCommandments", ".github", "SourceAssets", "ProjectSettings", steamPath })
+        {
+            if (!Directory.Exists(root)) throw new IOException("Missing retained root: " + root);
+            paths.AddRange(Directory.GetFiles(root, "*", SearchOption.AllDirectories).Where(p => !targets.Any(id => p.Replace('\\', '/').EndsWith("ProjectSettings/GeurtsGameForge/" + id + ".json", StringComparison.Ordinal))));
+        }
+        foreach (string meta in new[] { "Assets/Plugins/Sirenix.meta", "Assets/Plugins/QFSW.meta", "Assets/_Project.meta", "AGENTS.md" }) paths.Add(meta);
+        return paths.Select(p => new Digest { path = Path.GetFullPath(p).Replace('\\', '/'), sha256 = Hash(p) }).OrderBy(p => p.path, StringComparer.Ordinal).ToArray();
+    }
+    private static void Compare(Digest[] before, Digest[] after)
+    {
+        var expected = before.ToDictionary(d => d.path, d => d.sha256, StringComparer.Ordinal);
+        var actual = after.ToDictionary(d => d.path, d => d.sha256, StringComparer.Ordinal);
+        string[] changed = expected.Keys.Union(actual.Keys).Where(p => !expected.ContainsKey(p) || !actual.ContainsKey(p) || expected[p] != actual[p]).ToArray();
+        if (changed.Length != 0) throw new InvalidOperationException("Retained files changed: " + string.Join(", ", changed));
+    }
+    private static string Hash(string path)
+    {
+        using (var hash = SHA256.Create()) using (var stream = File.OpenRead(path))
+            return string.Concat(hash.ComputeHash(stream).Select(b => b.ToString("x2")));
+    }
+    private static void Write(string path, object value) => File.WriteAllText(path, JsonUtility.ToJson(value, true), new UTF8Encoding(false));
+    private static void Finish(bool passed, string message)
+    {
+        SessionState.SetBool("full_crunch_running", false); EditorApplication.update -= Tick;
+        Write(ResultPath, new Result { passed = passed, message = message }); EditorApplication.Exit(passed ? 0 : 1);
+    }
+    [Serializable] private sealed class Expected { public ExpectedPackage[] packages; }
+    [Serializable] private sealed class ExpectedPackage { public string id, version, source; }
+    [Serializable] private sealed class IdentityRecord { public string id, version, packageId, source; }
+    [Serializable] private sealed class Digest { public string path, sha256; }
+    [Serializable] private sealed class Baseline { public string unity, steamPath, manifestSha, lockSha; public IdentityRecord[] forge, retainedPackages; public Digest[] retainedFiles, settings; }
+    [Serializable] private sealed class Operation { public int stage; public string message; public string[] targets; }
+    [Serializable] private sealed class Preview { public bool passed, packageInputsUnchanged, settingsUnchanged, retainedFilesUnchanged; public string[] targets; }
+    [Serializable] private sealed class After { public IdentityRecord[] packages; public Digest[] retainedFiles; public bool ownedSettingsDeleted, noForgePackagesRemain, vendorTypesAvailable; }
+    [Serializable] private sealed class Wait { public string reason; }
+    [Serializable] private sealed class Result { public bool passed; public string message; }
+}

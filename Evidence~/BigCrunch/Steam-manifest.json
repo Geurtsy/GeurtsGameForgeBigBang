@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#f088e9cec857e400518556a78ef5eaab254d1df6",
+    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#cee6cd2b5ae34ab2a1974f38c30362680588f1e4",
     "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
     "com.unity.test-framework": "1.8.0"
   },

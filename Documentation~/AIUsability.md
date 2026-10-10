@@ -1,6 +1,6 @@
 # AI usability in Geurts Game Forge BigBang
 
-Release 0.5.1. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
+Release 0.8.2. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
 
 This independent package declares metadata without acquiring a God dependency. Its existing owner APIs remain authoritative; God automation operations are not advertised.
 
@@ -24,6 +24,7 @@ using UnityEditor.PackageManager;
 public static class GeurtsGameForgeBigBangAutomationExample
 {
     /// <summary>Reads actual installed package metadata without installation or remote access.</summary>
+    /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
     public static string InstalledVersion() => PackageInfo.GetAllRegisteredPackages().SingleOrDefault(value => value.name == "com.geurts.gameforge.bigbang")?.version ?? "unknown";
 }
 ```
@@ -41,7 +42,7 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.1"
+  "packageVersion": "0.8.2"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -57,3 +58,6 @@ Confirming removal writes exact installed Registry/BuiltIn dependency pins to Pa
 After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
 
 Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.
+## Compliance boundary
+
+BigBang remains exempt from dependency-compliance checks and dependency-driven rework in this delivery. Its independent installer/uninstaller behavior and existing prerequisites are preserved. This package does not write a God module settings payload.

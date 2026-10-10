@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 — 2026-10-11
+
+- Retain current supported behavior and dependency boundaries while completing public API documentation.
+- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
+
+
 ## 0.8.1 - 2026-10-10
 
 - Keep installed registry and Unity module versions during BigCrunch preview and removal, so removing God cannot downgrade or discard retained dependencies.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.1",
+  "packageVersion": "0.8.2",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -41,7 +41,9 @@
       "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
-      "validation": ["editor_decision_lifecycle_and_isolated_native_self_removal"]
+      "validation": [
+        "editor_decision_lifecycle_and_isolated_native_self_removal"
+      ]
     },
     {
       "id": "independent_installer",

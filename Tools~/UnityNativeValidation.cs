@@ -15,6 +15,7 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Geurts.GameForge.BigBang.Validation
 {
+    /// <summary>Supplies the isolated unity native validation validation workflow; it is not imported as ordinary package functionality.</summary>
     [InitializeOnLoad]
     public static class UnityNativeValidation
     {

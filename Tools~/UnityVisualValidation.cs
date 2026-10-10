@@ -9,6 +9,7 @@ using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.BigBang.Validation
 {
+    /// <summary>Supplies the isolated unity visual validation validation workflow; it is not imported as ordinary package functionality.</summary>
     public static class UnityVisualValidation
     {
         private static EditorWindow _window;

@@ -4,8 +4,10 @@ using NUnit.Framework;
 using Geurts.GameForge.BigBang.Editor;
 namespace Geurts.GameForge.BigBang.Tests
 {
+    /// <summary>Exercises Foundation Bridge behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class FoundationBridgeTests
     {
+        /// <summary>Asserts unverified God Blocks Foundation And Dispose Clears Readiness using isolated fixture state.</summary>
         [Test] public void UnverifiedGodBlocksFoundationAndDisposeClearsReadiness()
         {
             using (var bridge = new FoundationBridge(null))
@@ -17,6 +19,7 @@ namespace Geurts.GameForge.BigBang.Tests
                 Assert.That(bridge.Available, Is.False); Assert.That(bridge.Ready, Is.False); Assert.That(bridge.Version, Is.Null);
             }
         }
+        /// <summary>Asserts missing Or Older Api Explains Explicit Upgrade Without Acquisition using isolated fixture state.</summary>
         [Test] public void MissingOrOlderApiExplainsExplicitUpgradeWithoutAcquisition()
         {
             using (var bridge = new FoundationBridge(null))

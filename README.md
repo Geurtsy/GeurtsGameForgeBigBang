@@ -4,7 +4,7 @@ The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Insp
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.0**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.8.1**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -16,11 +16,13 @@ Open **Tools > Geurts Game Forge > BigBang** and follow the six steps: **1. Inst
 
 BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
-The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.0`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.0) includes the exact immutable commit URL. Git and access to this private repository are required.
+The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.1`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.1) includes the exact immutable commit URL. Git and access to this private repository are required.
 
 This release is a preparation preview. The matching validation record states the tested scope. Interactive visual checks are skipped at the user's direction; previous appearance evidence remains historical. Alternate host skins, high DPI, physical-device and native Steam acceptance remain unverified. Commercial assets are acquired separately, and consumer installation remains manual.
 
 Current Editor adoption gives every step a labelled boxed foldout with written status and an icon even when closed. Required source/installation/handoff/cancellation controls and operation failures remain outside the body scrolling. Rebuilding retains expansion state; reload/shutdown releases only this window's callbacks/schedule. Unexpected explicit-action failures are retained inline independently of Unity logging. Small installer navigation stays one coherent workflow; tabs add no benefit. See the [current acceptance record](Documentation~/AIUsabilityValidation.json) for this release and the [historical authoring record](Documentation~/AuthoringValidation.md) for earlier evidence. No acquisition or installation starts merely by opening. Users install updates manually.
+
+Installed registry and Unity module versions are reviewed as exact retained entries. The confirmed batch writes those entries to Packages/manifest.json; indirect dependencies can become direct entries. This prevents a lower manifest minimum from downgrading a library after God is removed. Existing Git/local source entries remain unchanged, and the dry run and final graph must retain every non-Forge package identity and version.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
@@ -31,7 +33,7 @@ Current Editor adoption gives every step a labelled boxed foldout with written s
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.0"
+  "packageVersion": "0.8.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

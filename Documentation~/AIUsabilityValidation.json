@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.0",
+  "packageVersion": "0.8.1",
   "unityVersion": "6000.6.3f1",
   "sourceFingerprint": "86a4e4cd43032f93c9ec26a73d315656e6993141a7b3964dedf8a2d98dd4486a",
   "testedCandidateCommit": "f088e9cec857e400518556a78ef5eaab254d1df6",
   "recordedUtc": "2026-10-09T09:09:47.2739494Z",
-  "publicationReady": true,
+  "publicationReady": false,
   "passed": 140,
   "failed": 0,
   "skipped": 0,
@@ -32,7 +32,9 @@
     "instruction": "Skip the visual checks and continue.",
     "scope": "Interactive rendered/keyboard checks remain skipped under the continuing BigBang request; source publication does not certify those surfaces."
   },
-  "requiredAcceptancePending": [],
+  "requiredAcceptancePending": [
+    "Two updated unit fixtures and complete installed-Forge native preservation check"
+  ],
   "unverified": [
     "Interactive normal/narrow/docked appearance, host skins, high DPI and physical keyboard/device acceptance. Automated UI tree/state tests are not rendered acceptance.",
     "Real Steam client, account, AppID, native callbacks, overlay, player and distribution acceptance.",

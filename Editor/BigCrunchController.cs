@@ -11,6 +11,7 @@ namespace Geurts.GameForge.BigBang.Editor
         public CRUNCH_STAGE stage;
         public string message = "Select Preview removal. Opening BigCrunch changes nothing.";
         public string[] targets = Array.Empty<string>();
+        public string[] retainedPins = Array.Empty<string>();
     }
     internal sealed class CrunchPackage
     {
@@ -29,7 +30,7 @@ namespace Geurts.GameForge.BigBang.Editor
     internal interface ICrunchPackages
     {
         void List();
-        void Change(string[] ids, bool dryRun);
+        void Change(string[] ids, string[] retainedPins, bool dryRun);
         bool Poll(out CrunchResult result);
         void Release();
     }
@@ -50,6 +51,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             _packages = packages; _busy = busy; _stamp = stamp; _save = save; _cleanup = cleanup;
             Record = record ?? new CrunchRecord();
+            Record.retainedPins = Record.retainedPins ?? Array.Empty<string>();
             if (Record.schemaVersion != 1 || !Enum.IsDefined(typeof(CRUNCH_STAGE), Record.stage) || Record.targets == null || Record.targets.Any(id => !CrunchPackage.IsForge(id)))
                 throw new InvalidOperationException("Invalid BigCrunch operation record. Inspect Library/GeurtsGameForgeBigBang/bigcrunch.json.");
             if (Record.stage != CRUNCH_STAGE.IDLE && Record.stage != CRUNCH_STAGE.SUCCEEDED && Record.stage != CRUNCH_STAGE.FAILED)
@@ -58,7 +60,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal void Preview()
         {
             if (Reason.Length != 0) return;
-            try { _reviewStamp = _stamp(); _before = null; Record.targets = Array.Empty<string>(); Set(CRUNCH_STAGE.INSPECTING, "Reading installed packages locally."); _packages.List(); }
+            try { _reviewStamp = _stamp(); _before = null; Record.targets = Array.Empty<string>(); Record.retainedPins = Array.Empty<string>(); Set(CRUNCH_STAGE.INSPECTING, "Reading installed packages locally."); _packages.List(); }
             catch (Exception error) { Fail(error.Message); }
         }
         internal void Remove(bool confirmed)
@@ -70,7 +72,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 if (_stamp() != _reviewStamp) throw new InvalidOperationException("Project package inputs changed. Preview again before uninstalling.");
                 Set(CRUNCH_STAGE.REMOVING, "Removing all reviewed Forge packages, including BigBang. Unity supplies no numeric progress.");
                 _save(Record); // Intent must be durable before self-removal can unload this assembly.
-                _packages.Change(Record.targets.ToArray(), false);
+                _packages.Change(Record.targets.ToArray(), Record.retainedPins.ToArray(), false);
             }
             catch (Exception error) { Fail("Removal was not verified: " + error.Message); }
         }
@@ -91,14 +93,18 @@ namespace Geurts.GameForge.BigBang.Editor
                         throw new InvalidOperationException("An embedded or local Forge source is installed. Remove or reconcile it manually; BigCrunch never deletes source folders.");
                     var dependent = _before.FirstOrDefault(p => !p.Forge && p.Dependencies.Intersect(Record.targets, StringComparer.Ordinal).Any());
                     if (dependent != null) throw new InvalidOperationException(dependent.Id + " still depends on Forge. Remove that dependency manually before BigCrunch.");
-                    Set(CRUNCH_STAGE.PREVIEWING, "Unity is calculating the removal without changing installed packages.");
-                    _packages.Change(Record.targets.ToArray(), true);
+                    // Removing God can lower registry constraints. Keep the actually installed versions,
+                    // including indirect dependencies and Unity modules, in the same reviewed transaction.
+                    Record.retainedPins = _before.Where(p => !p.Forge && (p.Source == "Registry" || p.Source == "BuiltIn"))
+                        .Select(p => p.Id + "@" + p.Version).OrderBy(id => id, StringComparer.Ordinal).ToArray();
+                    Set(CRUNCH_STAGE.PREVIEWING, "Unity is calculating removal with retained installed dependency versions, without changing the project.");
+                    _packages.Change(Record.targets.ToArray(), Record.retainedPins.ToArray(), true);
                 }
                 else if (Record.stage == CRUNCH_STAGE.PREVIEWING)
                 {
                     Verify(result.Packages);
                     if (_stamp() != _reviewStamp) throw new InvalidOperationException("Package inputs changed during preview. Preview again.");
-                    Set(CRUNCH_STAGE.REVIEW, "Ready for review. " + Record.targets.Length + " Forge packages and their own saved settings will be removed. BigBang closes after removal.");
+                    Set(CRUNCH_STAGE.REVIEW, "Ready for review. " + Record.targets.Length + " Forge packages and their own saved settings will be removed. Installed registry/module versions will be pinned in the package manifest; indirect dependencies may become direct entries. BigBang closes after removal.");
                 }
                 else if (Record.stage == CRUNCH_STAGE.REMOVING)
                 {
@@ -118,7 +124,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             if (after == null) throw new InvalidOperationException("Resolved package graph is unavailable.");
             if (after.Any(p => p.Forge)) throw new InvalidOperationException("Forge packages remain in the resolved graph. No saved settings were deleted; preview again.");
-            foreach (var kept in _before.Where(p => !p.Forge && p.Source != "BuiltIn"))
+            foreach (var kept in _before.Where(p => !p.Forge))
                 if (!after.Any(p => p.Key == kept.Key)) throw new InvalidOperationException("Removal would also change " + kept.Id + ". Reconcile its dependency manually. No saved settings were deleted.");
         }
         private void Set(CRUNCH_STAGE stage, string message) { Record.stage = stage; Record.message = message; }

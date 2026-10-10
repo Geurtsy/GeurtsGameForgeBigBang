@@ -13,8 +13,9 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         {
             internal int Lists, DryRuns, Removes, Releases;
             internal CrunchResult Next;
+            internal string[] PreviewPins, RemovalPins;
             public void List() { Lists++; }
-            public void Change(string[] ids, bool dryRun) { if (dryRun) DryRuns++; else Removes++; }
+            public void Change(string[] ids, string[] retainedPins, bool dryRun) { if (dryRun) { DryRuns++; PreviewPins = retainedPins; } else { Removes++; RemovalPins = retainedPins; } }
             public bool Poll(out CrunchResult result) { result = Next; Next = null; return result != null; }
             public void Release() { Releases++; }
         }
@@ -82,6 +83,52 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             var packages = new Packages(); var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => { });
             controller.Preview(); Complete(packages, controller, Installed); Complete(packages, controller, new[] { Package(Installed[2].Id, "Git", "2.0.0") });
             Assert.That(controller.CanRemove, Is.False); Assert.That(controller.Record.message, Does.Contain(Installed[2].Id)); Assert.That(packages.Removes, Is.Zero);
+        }
+        /// <summary>Verifies God removal retains actual registry/module versions through the identical reviewed and confirmed transaction.</summary>
+        [Test] public void InstalledDependencyVersionsArePinnedBeforePreviewAndFrozenThroughRemoval()
+        {
+            var packages = new Packages();
+            var input = Package("com.unity.inputsystem", "Registry", "1.20.0");
+            var module = Package("com.unity.modules.audio", "BuiltIn");
+            var before = new[] { Installed[0], Installed[1], Installed[2], input, module };
+            var after = new[] { Installed[2], input, module };
+            var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => { });
+            controller.Preview(); Complete(packages, controller, before);
+            Assert.That(packages.PreviewPins, Is.EqualTo(new[] { "com.unity.inputsystem@1.20.0", "com.unity.modules.audio@1.0.0" }));
+            Complete(packages, controller, after); controller.Remove(true);
+            Assert.That(packages.RemovalPins, Is.EqualTo(packages.PreviewPins));
+            Assert.That(controller.Record.retainedPins, Is.EqualTo(packages.RemovalPins));
+            Complete(packages, controller, after); Complete(packages, controller, after);
+            Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.SUCCEEDED));
+        }
+        /// <summary>Verifies a lower registry or built-in version never authorizes removal even when retention was requested.</summary>
+        [TestCase("Registry")] [TestCase("BuiltIn")]
+        public void RetainedDependencyDowngradeStillBlocksRemoval(string source)
+        {
+            var packages = new Packages(); var kept = Package("com.example.dependency", source, "2.0.0");
+            var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => Assert.Fail("No settings cleanup allowed"));
+            controller.Preview(); Complete(packages, controller, new[] { Installed[0], Installed[1], kept });
+            Complete(packages, controller, new[] { Package(kept.Id, source, "1.0.0") }); controller.Remove(true);
+            Assert.That(controller.CanRemove, Is.False); Assert.That(packages.Removes, Is.Zero);
+            Assert.That(controller.Record.message, Does.Contain(kept.Id));
+        }
+        /// <summary>Verifies existing Git/local source identities are not rewritten as registry version declarations.</summary>
+        [Test] public void GitAndLocalLibrariesKeepTheirOriginalSourceEntries()
+        {
+            var packages = new Packages(); var local = Package("com.example.local", "Local");
+            var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => { });
+            controller.Preview(); Complete(packages, controller, new[] { Installed[0], Installed[1], Installed[2], local });
+            Assert.That(packages.PreviewPins, Is.Empty);
+            Complete(packages, controller, new[] { Installed[2], local }); Assert.That(controller.CanRemove, Is.True);
+        }
+        /// <summary>Verifies older local receipts remain readable without introducing automatic requests.</summary>
+        [Test] public void PreviousReceiptWithoutRetainedPinsRemainsReadable()
+        {
+            var packages = new Packages();
+            var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => { },
+                new CrunchRecord { stage = CRUNCH_STAGE.SUCCEEDED, targets = new[] { Installed[0].Id }, retainedPins = null });
+            Assert.That(controller.Record.retainedPins, Is.Empty); Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.SUCCEEDED));
+            Assert.That(packages.Lists + packages.DryRuns + packages.Removes, Is.Zero);
         }
         /// <summary>Verifies the RemainingForgePackagePreventsSettingsDeletion removal contract with isolated owned resources.</summary>
         [Test] public void RemainingForgePackagePreventsSettingsDeletion()

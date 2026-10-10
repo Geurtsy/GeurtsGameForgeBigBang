@@ -9,7 +9,7 @@ namespace Geurts.GameForge.BigBang.Editor
     /// <summary>Review and confirmed removal of all Forge packages, including the independent BigBang installer.</summary>
     public sealed class BigCrunchWindow : EditorWindow
     {
-        private Label _status, _reason, _targets;
+        private Label _status, _reason, _targets, _pins;
         private Button _preview, _remove;
         private IVisualElementScheduledItem _refresh;
         /// <summary>Opens BigCrunch locally without starting inspection or removal.</summary>
@@ -30,6 +30,8 @@ namespace Geurts.GameForge.BigBang.Editor
             scope.Foldout.Add(Label("Targets: installed packages in the com.geurts.gameforge namespace and only their own ProjectSettings/GeurtsGameForge/<package-id>.json files. BigBang itself will be removed. Embedded/local source folders block automatic removal."));
             scope.Foldout.Add(Label("Preserved: game scenes, assets, scripts, build profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries. Game scripts that reference Forge may stop compiling after uninstall; existing scene/prefab references may need your manual cleanup."));
             _targets = Label("Package list: not checked."); _targets.name = "bigcrunch_targets"; scope.Foldout.Add(_targets);
+            scope.Foldout.Add(Label("Registry packages and Unity modules retain their installed versions through exact package-manifest entries written only after confirmation. Indirect dependencies may become direct entries. Existing Git/local source entries remain unchanged."));
+            _pins = Label("Retained version entries: not checked."); _pins.name = "bigcrunch_retained_pins"; scope.Foldout.Add(_pins);
             scope.Foldout.Add(Label("The result is saved in Library/GeurtsGameForgeBigBang/bigcrunch.json before BigBang closes. Distributed player saves are untouched. An active Unity request continues even when this window closes."));
             var operationScroll = new ScrollView { name = "bigcrunch_operation_scroll" }; operationScroll.style.maxHeight = Length.Percent(45); operationScroll.style.flexShrink = 0; rootVisualElement.Add(operationScroll);
             var actions = new VisualElement { name = "bigcrunch_actions" }; actions.AddToClassList("forge-card"); actions.style.flexShrink = 0; operationScroll.Add(actions);
@@ -44,7 +46,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             var controller = BigCrunchService.Controller; if (controller?.CanRemove != true) return;
             string message = "Permanently remove these packages and each package's own saved Forge settings?\n\n" + string.Join("\n", controller.Record.targets) +
-                "\n\nBigBang and BigCrunch will close. Game assets, documentation, AI guides and third-party libraries stay. Existing Forge references may stop compiling or become missing components. Reinstallation uses fresh defaults. There is no automatic rollback.";
+                "\n\nThe reviewed registry/module versions will be written to Packages/manifest.json to keep libraries installed. Indirect dependencies may become direct entries. BigBang and BigCrunch will close. Game assets, documentation, AI guides and third-party libraries stay. Existing Forge references may stop compiling or become missing components. Reinstallation uses fresh defaults. There is no automatic rollback.";
             // Default and Escape are both non-destructive; only the alternate button confirms removal.
             bool confirmed = EditorUtility.DisplayDialogComplex("BigCrunch — uninstall Geurts Game Forge", message, "Keep Forge", "Cancel", "Uninstall Forge") == 2;
             controller.Remove(confirmed); Refresh();
@@ -57,6 +59,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _status.style.color = controller?.Record.stage == CRUNCH_STAGE.SUCCEEDED ? BigBangEditorTheme.Green : controller?.Record.stage == CRUNCH_STAGE.FAILED || controller?.Record.stage == CRUNCH_STAGE.UNKNOWN ? BigBangEditorTheme.Error : BigBangEditorTheme.Text;
             _reason.text = controller?.Reason ?? BigCrunchService.Error;
             _targets.text = controller == null || controller.Record.targets.Length == 0 ? "Package list: not checked or no Forge packages found." : string.Join("\n", controller.Record.targets.Select(id => id + "\n  Settings: ProjectSettings/GeurtsGameForge/" + id + ".json (if present)"));
+            _pins.text = controller == null || controller.Record.retainedPins.Length == 0 ? "Retained version entries: none reviewed." : "Retained version entries (written only after confirmation):\n" + string.Join("\n", controller.Record.retainedPins);
             _preview.SetEnabled(controller != null && controller.Reason.Length == 0);
             _remove.SetEnabled(controller?.CanRemove == true);
         }

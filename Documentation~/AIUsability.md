@@ -41,7 +41,7 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.0"
+  "packageVersion": "0.8.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -51,6 +51,8 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
 Open **Tools > Geurts Game Forge > BigCrunch**, or use **Open BigCrunch** in BigBang's Help. Select **Preview removal**, review the complete package/settings list, then select **Uninstall all Forge packages and settings**. The confirmation defaults to keeping Forge; Escape cancels. Opening the window and cancelling never uninstall anything.
 
 BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang itself. Unity computes a dry run first. A non-Forge package that still depends on Forge, a change to a retained third-party package, or an embedded/local Forge source blocks removal with an actionable explanation. Re-preview if package inputs change. BigCrunch serializes its native request and blocks BigBang/Steam acquisition while active; other package operations must finish first.
+
+Confirming removal writes exact installed Registry/BuiltIn dependency pins to Packages/manifest.json, preserving their current versions even when God supplied the version constraint. Indirect dependencies may become direct; the same pins are reviewed in the dry run and reused during removal. Existing Git/local source entries are preserved.
 
 After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
 

@@ -80,12 +80,12 @@ namespace Geurts.GameForge.BigBang.Editor
         private bool _locked;
         internal UnityCrunchPackages(CrunchStore store) { _store = store; }
         public void List() { if (_list != null || _change != null) throw new InvalidOperationException("A BigCrunch request is active."); _list = Client.List(true, true); }
-        public void Change(string[] ids, bool dryRun)
+        public void Change(string[] ids, string[] retainedPins, bool dryRun)
         {
             if (_list != null || _change != null) throw new InvalidOperationException("A BigCrunch request is active.");
             foreach (string id in ids) _store.SettingsPath(id);
             if (!dryRun) { EditorApplication.LockReloadAssemblies(); _locked = true; }
-            _change = Client.AddAndRemove(Array.Empty<string>(), ids, dryRun);
+            _change = Client.AddAndRemove(retainedPins, ids, dryRun);
         }
         public bool Poll(out CrunchResult result)
         {

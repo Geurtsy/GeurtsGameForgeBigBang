@@ -1,4 +1,4 @@
-# BigBang 0.8.0 maintenance contract
+# BigBang 0.8.1 maintenance contract
 
 The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its built-in module dependencies support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
 
@@ -18,6 +18,8 @@ Maintenance verification: run `Tools~/SyncEditorTheme.ps1 -Check`, the package v
 
 Current adoption uses exact authoritative Commandments0.44.11 revision6de49dcd9c08cbf0102fc11d569b56effb61e6ed. BigBang is exempt from dependency-compliance checks and dependency-driven rework. Its existing acquisition/install prerequisites are preserved operational behavior, not a new compliance requirement. The shared theme subset records immutable provenance; no God or vendor dependency was introduced by these presentation changes.
 
+Installed registry and Unity module versions are reviewed as exact retained entries. The confirmed batch writes those entries to Packages/manifest.json; indirect dependencies can become direct entries. This prevents a lower manifest minimum from downgrading a library after God is removed. Existing Git/local source entries remain unchanged, and the dry run and final graph must retain every non-Forge package identity and version.
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
@@ -27,7 +29,7 @@ Current adoption uses exact authoritative Commandments0.44.11 revision6de49dcd9c
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.0"
+  "packageVersion": "0.8.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

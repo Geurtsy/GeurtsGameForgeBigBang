@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1 - 2026-10-10
+
+- Keep installed registry and Unity module versions during BigCrunch preview and removal, so removing God cannot downgrade or discard retained dependencies.
+- Review the exact retained version entries and explain their package-manifest effect before confirmation. Existing Git/local sources keep their entries.
+- Add dependency-retention and older-receipt regressions, plus full-Forge native preservation evidence.
+
 ## 0.8.0
 
 - Add BigCrunch with an explicit offline inventory and Unity removal dry run, then a cancel-default confirmation for all Forge packages including BigBang.

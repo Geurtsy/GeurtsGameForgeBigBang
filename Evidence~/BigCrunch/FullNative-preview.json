@@ -1,0 +1,20 @@
+{
+    "passed": true,
+    "packageInputsUnchanged": true,
+    "settingsUnchanged": true,
+    "retainedFilesUnchanged": true,
+    "targets": [
+        "com.geurts.gameforge.angels",
+        "com.geurts.gameforge.audio",
+        "com.geurts.gameforge.bigbang",
+        "com.geurts.gameforge.diagnostics",
+        "com.geurts.gameforge.documentation",
+        "com.geurts.gameforge.god",
+        "com.geurts.gameforge.objectpooling",
+        "com.geurts.gameforge.saveload",
+        "com.geurts.gameforge.sceneloading",
+        "com.geurts.gameforge.settings",
+        "com.geurts.gameforge.steam",
+        "com.geurts.gameforge.userinterface"
+    ]
+}

@@ -9,7 +9,8 @@
     "Documentation~/CommandmentsHandoff.md",
     "Documentation~/GettingStarted.md",
     "README.md",
-    "Documentation~/SteamPreparation.md"
+    "Documentation~/SteamPreparation.md",
+    "Documentation~/GameIntegration.md"
   ],
   "historicalDocuments": [
     "Documentation~/AuthoringValidation.md",
@@ -23,5 +24,6 @@
       "source": "Tools~/Examples/AutomationExample.cs",
       "symbol": "GeurtsGameForgeBigBangAutomationExample"
     }
-  ]
+  ],
+  "integrationRecipes": []
 }

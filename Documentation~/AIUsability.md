@@ -61,3 +61,5 @@ Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, 
 ## Compliance boundary
 
 BigBang remains exempt from dependency-compliance checks and dependency-driven rework in this delivery. Its independent installer/uninstaller behavior and existing prerequisites are preserved. This package does not write a God module settings payload.
+
+Continue to the [checked practical integration](GameIntegration.md) when implementing game behavior; source inspection alone is not a successful integration.

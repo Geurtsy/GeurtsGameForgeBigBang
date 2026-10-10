@@ -4,7 +4,7 @@ The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Insp
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.2**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.8.3**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -33,7 +33,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.2"
+  "packageVersion": "0.8.3"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

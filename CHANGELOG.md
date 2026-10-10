@@ -1,15 +1,15 @@
 # Changelog
+## 0.8.3 — 2026-10-11
+
+- Retain current supported behavior and dependency boundaries while completing public API documentation.
+- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
+
+
 ## 0.8.2
 
 - Route current installation selection through the Commandments catalogue; retain dependency minimums.
 - Add practical integration setup, lifecycle, failures and cleanup with release-matched source/validation.
 - Require Steamworks.NET verification for every handoff, including existing God.
-
-
-## 0.8.2 — 2026-10-11
-
-- Retain current supported behavior and dependency boundaries while completing public API documentation.
-- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
 
 
 ## 0.8.1 - 2026-10-10

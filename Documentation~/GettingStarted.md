@@ -1,11 +1,11 @@
-# Getting started with BigBang 0.8.1
+# Getting started with BigBang 0.8.2
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
 2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.1`, the immutable release tag. The [0.8.1 release](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.1) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
+3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Use [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json), the immutable release tag. The [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json) also supplies the exact commit URL for an explicit commit pin. The package lives at the repository root and needs no `?path=` suffix. Keep the release tag or commit; do not use `main` or a development branch.
 4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
 
 This release presents six numbered setup steps and makes Steam API verification mandatory for installation and BigBang handoff. Its tested scope is recorded in the matching release evidence. Interactive visual checks are skipped at the user's direction and are not recorded as passed.
@@ -28,7 +28,7 @@ After relevant imports, require successful compilation and any reload needed for
 
 The Stage 2 fixture compatibility profile is Odin Inspector **4.0.2.4** and Quantum Console **2.6.7**. These are validation versions, not a licence detector or a promise about arbitrary future vendor releases. Imported vendor versions are not displayed unless reliable metadata is available. Missing APIs produce a specific explanation.
 
-Before initial **Install God**, add Steamworks.NET **2025.164.1** through BigBang's explicit **Add Steamworks.NET** action or the exact project Git source in [Steam preparation](SteamPreparation.md). Wait for successful compilation, then check prerequisites. Source/API/plugin checks are passive and do not require a Steam client or App ID. An existing differing integration is preserved and requires manual reconciliation. **Check Steamworks.NET** reconciles an interrupted request; no request is automatically repeated after a lost handle. This prerequisite does not block a verified existing God handoff.
+Before initial **Install God**, add Steamworks.NET **2025.164.1** through BigBang's explicit **Add Steamworks.NET** action or the exact project Git source in [Steam preparation](SteamPreparation.md). Wait for successful compilation, then check prerequisites. Source/API/plugin checks are passive and do not require a Steam client or App ID. An existing differing integration is preserved and requires manual reconciliation. **Check Steamworks.NET** reconciles an interrupted request; no request is automatically repeated after a lost handle. Steamworks.NET verification is required before every BigBang handoff, including when God is already installed. This is local preparation evidence; it does not certify native Steam startup.
 
 ## Install and continue
 
@@ -70,7 +70,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.1"
+  "packageVersion": "0.8.2"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

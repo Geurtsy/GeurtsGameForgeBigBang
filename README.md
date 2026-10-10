@@ -16,7 +16,7 @@ Open **Tools > Geurts Game Forge > BigBang** and follow the six steps: **1. Inst
 
 BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
-The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use `https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#v0.8.1`. The [release page](https://github.com/Geurtsy/GeurtsGameForgeBigBang/releases/tag/v0.8.1) includes the exact immutable commit URL. Git and access to this private repository are required.
+The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). The [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json) includes the exact immutable commit URL. Git and access to this private repository are required.
 
 This release is a preparation preview. The matching validation record states the tested scope. Interactive visual checks are skipped at the user's direction; previous appearance evidence remains historical. Alternate host skins, high DPI, physical-device and native Steam acceptance remain unverified. Commercial assets are acquired separately, and consumer installation remains manual.
 
@@ -33,7 +33,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.1"
+  "packageVersion": "0.8.2"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -47,3 +47,4 @@ BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang
 After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
 
 Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.
+Use [practical game integration](Documentation~/GameIntegration.md) for setup, use, failure handling and cleanup.

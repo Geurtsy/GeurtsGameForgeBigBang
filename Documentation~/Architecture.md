@@ -29,7 +29,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.1"
+  "packageVersion": "0.8.2"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

@@ -1,4 +1,10 @@
 # Changelog
+## 0.8.2
+
+- Route current installation selection through the Commandments catalogue; retain dependency minimums.
+- Add practical integration setup, lifecycle, failures and cleanup with release-matched source/validation.
+- Require Steamworks.NET verification for every handoff, including existing God.
+
 
 ## 0.8.1 - 2026-10-10
 

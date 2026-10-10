@@ -16,7 +16,7 @@ Open **Tools > Geurts Game Forge > BigBang** and follow the six steps: **1. Inst
 
 BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
 
-The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). The [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json) includes the exact immutable commit URL. Git and access to this private repository are required.
+The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use the current compatible BigBang release's immutable source from the [Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Git and access to this private repository are required.
 
 This release is a preparation preview. The matching validation record states the tested scope. Interactive visual checks are skipped at the user's direction; previous appearance evidence remains historical. Alternate host skins, high DPI, physical-device and native Steam acceptance remain unverified. Commercial assets are acquired separately, and consumer installation remains manual.
 

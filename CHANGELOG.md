@@ -1,4 +1,9 @@
 # Changelog
+
+## 0.8.4 — 2026-10-11
+
+Regenerate the dependency-free theme from God 0.38.4, preserving native-control contrast in both host skins and canonical spacing parity. Installer actions and foundation targets are unchanged.
+
 ## 0.8.3 — 2026-10-11
 
 - Retain current supported behavior and dependency boundaries while completing public API documentation.

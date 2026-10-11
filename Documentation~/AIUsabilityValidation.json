@@ -6,7 +6,7 @@
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1: normalized C# content hashes with sorted repository-relative paths. Evidence and documentation-only commits do not alter this source fingerprint.",
   "testedCandidateCommit": "0309de16972915ab53f03bfdbaafac10ac9de625",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-11T08:51:01.8714147+00:00",
+  "recordedUtc": "2026-10-11T16:51:01.8714147+08:00",
   "publicationReady": true,
   "passed": 145,
   "failed": 0,
@@ -30,7 +30,8 @@
       "failed": 0,
       "skipped": 0,
       "resultFile": "Documentation~/Validation/Theme084/EditorResults.json",
-      "sha256": "32d87483aac8948b7e464bf827b1528a51bb49d4295d994c2cf70904014ff92c"
+      "sha256": "2f4e86a5cd487dadca3bef6de631e95fb8db94c3dec7cbb25bf1999bac7104c3",
+      "sha256Algorithm": "UTF-8 content normalized to LF, without a BOM."
     }
   ],
   "conditionalChecks": [],
@@ -61,8 +62,9 @@
   },
   "generatedTheme": {
     "canonicalGodCommit": "ffb8d4f3024e7e0df0cde73dc1808594e658a751",
-    "canonicalUssSha256": "ece7731c411dac0856231b43e579fb6b95209f0ba2afebeb50b3afb0daee2080",
-    "generatedUssSha256": "ece7731c411dac0856231b43e579fb6b95209f0ba2afebeb50b3afb0daee2080",
-    "scope": "Tools~/ValidatePackage.ps1 -GodRoot verifies the exact dependency-free generated C# subset and complete canonical USS against the recorded God commit. Final God e7c5a61 changes tests only."
+    "canonicalUssSha256": "d5559682622cf441b69584a00503193b8abf1e5e452ab0608fe87ed038f275d2",
+    "generatedUssSha256": "d5559682622cf441b69584a00503193b8abf1e5e452ab0608fe87ed038f275d2",
+    "scope": "Tools~/ValidatePackage.ps1 -GodRoot verifies the exact dependency-free generated C# subset and complete canonical USS against the recorded God commit. Final God e7c5a61 changes tests only.",
+    "sha256Algorithm": "UTF-8 content normalized to LF, without a BOM."
   }
 }

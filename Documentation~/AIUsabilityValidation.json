@@ -1,122 +1,68 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.3",
-  "sourceFingerprint": "a6aa0af8436bf4e2363d26c2935a32a9b4832683e4f52e243b396826ea1ffa3e",
-  "testedCandidateCommit": "b07396e024d4437b229033661fbaf56bbf74454b",
+  "packageVersion": "0.8.4",
+  "sourceFingerprint": "48700db04dab1f14283631066eb47c2f2a4648f10ee23ecce212deb53b03b352",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1: normalized C# content hashes with sorted repository-relative paths. Evidence and documentation-only commits do not alter this source fingerprint.",
+  "testedCandidateCommit": "0309de16972915ab53f03bfdbaafac10ac9de625",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-11T00:24:28.605804+00:00",
+  "recordedUtc": "2026-10-11T08:51:01.8714147+00:00",
   "publicationReady": true,
-  "passed": 290,
+  "passed": 145,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
-  "exampleSource": "Tools~/Examples/AutomationExample.cs",
-  "commandmentsBaseline": {
-    "version": "0.59.1",
-    "commit": "1501f4644f1d750c7dd8ce7422163de648ee4d7d",
-    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
-    "originalAuditVersion": "0.59.0",
-    "originalAuditCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-    "changeReview": "Reviewed the complete upstream delta. Brick Contract 1.22.1 adds catalogue-only installation routing and release-matched practical recipes. Published upstream recipes and executable tests were preserved, declared, compiled and re-exercised in this combined delivery; the original seventeen findings and corrections remain applicable. Other selected subject rules are unchanged."
-  },
-  "scope": "Demonstrated compliance corrections only; source-matched Editor/Play checks and separately scoped native evidence. Counts are actual successful executions across the named runs, including repeated independent/bootstrap checks.",
-  "findings": [
-    {
-      "id": "GF-R3-006",
-      "title": "Public classes still lack meaningful XML descriptions",
-      "requirementReferences": [
-        {
-          "file": "GeurtsTechniques/GeurtsCodeTechnique.md",
-          "section": "Public Classes",
-          "version": "0.1.1",
-          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsCodeTechnique.md"
-        }
-      ]
-    },
-    {
-      "id": "GF-R3-007",
-      "title": "Public methods have incomplete XML summaries and parameter/return contracts",
-      "requirementReferences": [
-        {
-          "file": "GeurtsTechniques/GeurtsCodeTechnique.md",
-          "section": "Public Methods",
-          "version": "0.1.1",
-          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsCodeTechnique.md"
-        }
-      ]
-    },
-    {
-      "id": "GF-R3-017",
-      "title": "Current AI guides identify older releases as this release",
-      "requirementReferences": [
-        {
-          "file": "GeurtsTechniques/GeurtsBrickContract.md",
-          "section": "Release capabilities and supported automation",
-          "version": "1.22.0",
-          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsBrickContract.md"
-        },
-        {
-          "file": "GeurtsTechniques/GeurtsTechnicalTechnique.md",
-          "section": "Codex compatibility",
-          "version": "0.20.2",
-          "baselineCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-          "url": "https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/1efe5e03eb6b70a1188d9d999678dc6fb38b483a/GeurtsTechniques/GeurtsTechnicalTechnique.md"
-        }
-      ]
-    }
-  ],
-  "validationDependencies": {
-    "unmodifiedLicensedAssets": {
-      "Sirenix": {
-        "files": 99,
-        "treeSha256": "8e644e4845688597ad3f2eb19f6707afad960fa7196b4059d0afd64f84ec4a40",
-        "unmodifiedVendorSourceVerified": true
-      },
-      "QFSW": {
-        "files": 587,
-        "treeSha256": "80b5eb444a2ab188f25e7fa5f72ecc6a4b864f9613a284140d432795244d18b2",
-        "unmodifiedVendorSourceVerified": true
-      }
-    },
-    "allOwnerGitSourcesAndExamplesVerified": true
-  },
-  "runs": [
-    {
-      "kind": "full",
-      "passed": 145,
-      "failed": 0,
-      "skipped": 0,
-      "wholeRunResultSha256": "b93de884c9d244b97b39ff0dfea134ef7cb3b1b168ca7910d8f7ff8bcebeba69",
-      "resultFile": "Documentation~/Validation/Compliance17/fullResults.json"
-    },
-    {
-      "kind": "independent",
-      "passed": 145,
-      "failed": 0,
-      "skipped": 0,
-      "wholeRunResultSha256": "f0b0b2362ff0574bb74159ce304c5573b538d7b3bdca3ef4c0650890e2c34beb",
-      "resultFile": "Documentation~/Validation/Compliance17/independentResults.json"
-    }
-  ],
-  "conditionalChecks": [],
-  "unverified": [
-    "Physical keyboard/mouse, alternate skin, high-DPI and device acceptance were not performed. Native dark-skin Inspector captures are scoped to the recorded panels and widths.",
-    "Windows batch players validate APIs, persistence and ordinary bootstrap ownership. They do not certify visual console layout, physical input, audible output, native Steam sessions or every product capability.",
-    "FMOD has separately recorded real licensed compilation and native NOSOUND_NRT checks. Audible/device acceptance and unchanged vendor RuntimeManager behavior remain outside this correction.",
-    "Real paid model naming accuracy was not tested. Synthetic audio/filtering and controlled late/cancelled request tests do not certify semantic naming accuracy.",
-    "BigBang remains exempt from dependency compliance and dependency-driven changes. Consumer installation is manual; unfinished SaveLoad and Steam features were not implemented."
-  ],
-  "historicalEvidence": "Earlier evidence remains under Documentation~/History and is not used as validation for this release.",
-  "bigBangDependencyExempt": true,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs"
   ],
   "integrationRecipes": [],
-  "windowsPlayerValidation": "Documentation~/Validation/Compliance17/WindowsPlayers.json",
-  "ordinalSourceTreeSha256": "a6aa0af8436bf4e2363d26c2935a32a9b4832683e4f52e243b396826ea1ffa3e",
-  "sourceFingerprintAlgorithm": "The owning Validate-Release.ps1 algorithm; independent ordinal source hashes additionally match the Git-resolved fixture byte for byte after newline normalization."
+  "commandmentsBaseline": {
+    "version": "0.59.2",
+    "commit": "26f567252d32c5d027a934a861e91b463b492411",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "scope": "Current selected publication, authoring, dependency and appearance requirements; this delivery does not reopen the historical seventeen-finding correction."
+  },
+  "scope": "One final owner-scoped Editor run plus explicitly separate native desktop/player evidence. Passed counts are executed tests; conditional checks are not counted as passes.",
+  "runs": [
+    {
+      "kind": "final_editor",
+      "passed": 145,
+      "failed": 0,
+      "skipped": 0,
+      "resultFile": "Documentation~/Validation/Theme084/EditorResults.json",
+      "sha256": "32d87483aac8948b7e464bf827b1528a51bb49d4295d994c2cf70904014ff92c"
+    }
+  ],
+  "conditionalChecks": [],
+  "visualEvidence": [
+    {
+      "file": "Documentation~/Validation/Theme084/GeneratedThemeDark.png",
+      "sha256": "3bc1cb8edd0f408194b5d9e4b6ce5809ae0fa6e0360f8fbf1f082c4d1d096e9d",
+      "review": "Final 0309de1 independent BigBang fixture without God or vendor libraries: native dark rendering and injected scroll access. No acquisition or install action was invoked."
+    },
+    {
+      "file": "Documentation~/Validation/Theme084/GeneratedThemeDarkScrolled.png",
+      "sha256": "2f33a81aadc8d2c1482991e4e5b900e638ae0f3a78f73392e316893a06b062c2",
+      "review": "Final 0309de1 independent BigBang fixture without God or vendor libraries: native dark rendering and injected scroll access. No acquisition or install action was invoked."
+    }
+  ],
+  "bigBangDependencyExempt": true,
+  "historicalEvidence": "The prior release record is preserved under Documentation~/History. Existing Compliance17 evidence remains historical and is not counted as new acceptance.",
+  "unverified": [
+    "Physical hardware keyboard/mouse and gamepad acceptance. Desktop input here was injected through the Windows automation API.",
+    "IL2CPP, non-Windows platforms, cloud/account/Steam storage and concrete multiplayer transports were not exercised by this delivery.",
+    "Docking and full interaction at 150% scale are not certified; the scale check is native rendering evidence."
+  ],
+  "validationDependencies": {
+    "independentFixture": true,
+    "godInstalled": false,
+    "licensedVendorsInstalled": false,
+    "allOwnerGitSourcesAndExamplesVerified": true
+  },
+  "generatedTheme": {
+    "canonicalGodCommit": "ffb8d4f3024e7e0df0cde73dc1808594e658a751",
+    "canonicalUssSha256": "ece7731c411dac0856231b43e579fb6b95209f0ba2afebeb50b3afb0daee2080",
+    "generatedUssSha256": "ece7731c411dac0856231b43e579fb6b95209f0ba2afebeb50b3afb0daee2080",
+    "scope": "Tools~/ValidatePackage.ps1 -GodRoot verifies the exact dependency-free generated C# subset and complete canonical USS against the recorded God commit. Final God e7c5a61 changes tests only."
+  }
 }

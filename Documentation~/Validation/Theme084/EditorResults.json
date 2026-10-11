@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.8.4",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "0309de16972915ab53f03bfdbaafac10ac9de625",
+  "resolvedGitCandidates": {
+    "saveLoad": "48febf4ebe8f09ef5f4d5906d7e5c453548865f0",
+    "god": "e7c5a6199f926353c718aa83c015cf443110d6c9",
+    "bigBang": "0309de16972915ab53f03bfdbaafac10ac9de625"
+  },
+  "sourceFingerprint": "48700db04dab1f14283631066eb47c2f2a4648f10ee23ecce212deb53b03b352",
+  "wholeRunXmlSha256": "8244e5bba5543a02006bc8b5aa7ab5ea429d228097fd2ba9e528aef9d8237751",
+  "wholeRun": {
+    "total": 145,
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0
+  },
+  "passed": 145,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ClosedHeaderRetainsUncheckedWarningErrorAndCorrection",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ClosedScopesShowActualRecordedFailureAndClearAfterCorrectionWithoutRequests",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.EarlyReleasePreventsLateTreeReacquisition",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ReconstructionRetainsFoldingAndPinnedOperationControls",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.StepColorsSeparateLibraryAvailabilitySteamAndCompilationWithoutRequests",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.UnexpectedActionKeepsIndependentPinnedCorrection",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.CancellationAndBusyStateNeverRemovePackages",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ChangedPackageInputsInvalidateConfirmation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ConfirmationPersistsBeforeSingleDispatchAndCleansOnlyAfterVerification",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.DryRunCannotRemoveOrUpdateThirdPartyLibraries",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ExternalConsumerBlocksEntireRemoval",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.GitAndLocalLibrariesKeepTheirOriginalSourceEntries",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InstalledDependencyVersionsArePinnedBeforePreviewAndFrozenThroughRemoval",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InterruptedSelfRemovalNeverRedispatches(REMOVING)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InterruptedSelfRemovalNeverRedispatches(VERIFYING)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.OpeningWindowIsLocalAndRemovalControlsRemainOutsideFoldout",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.OwnedSettingsCleanupPreservesAllOtherContent",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PackageRequestFailureRetainsSettingsAndRequiresAnotherPreview",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PreviewUsesDryRunAndKeepsMutationDisabledUntilVerified",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PreviousReceiptWithoutRetainedPinsRemainsReadable",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RemainingForgePackagePreventsSettingsDeletion",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RetainedDependencyDowngradeStillBlocksRemoval(\"Registry\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RetainedDependencyDowngradeStillBlocksRemoval(\"BuiltIn\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SettingsFailureDoesNotClaimSuccessOrHoldReload",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"Embedded\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"Local\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"LocalTarball\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.StorageFailurePreventsDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.BusyCheckDoesNotSubmitUPM",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.CancellationDoesNotClaimNativeCancellation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ClosingAWindowDoesNotLoseControllerOutcome",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.CompatibleExistingGodIsReused",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Version\",\"9.0.0\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Version\",\"0.1.0\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Source\",\"Local\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Source\",\"Embedded\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Repository\",\"https://github.com/other/god.git\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DifferentInstallationIsPreserved(\"Commit\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DuplicateChecksShareNativeRequest",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.DuplicateInstallClicksDispatchOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ExistingCompiledGodDoesNotRequestCompilation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedCompilationBlocksStaleCapabilities",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedInventoryDoesNotAuthorizeRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FailedPersistencePreventsDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.FreshSuccessfulCompileAndEntryAreRequired",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffFailureIsSeparateFromInstallationSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffRechecksCompilationEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.HandoffRechecksCurrentGod",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.InstalledPackageAppearingBeforeDispatchIsPreserved",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.IntentIsSavedBeforeDispatchAndTargetIsFrozen",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.MissingEntryRemainsValidation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NativeSuccessWithoutRegisteredPackageRemainsUnknown",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NetworkFailureRetainsErrorUntilExplicitCheck",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NewSessionRequiresExplicitCheck",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.NewSessionUsesItsOwnCompilationCounterAfterExplicitCheck",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.OpeningPerformsNoRequests",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"host\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"unity\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"odin\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"quantum\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"busy\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(\"compile\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadFailureBlocksInstallation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadinessChecksDoNotRequestCompilationWithoutLibraries",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReadinessCompilationRequestedOnlyOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ReloadNeverDuplicatesAdd",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.SameSessionReloadResumesObservedSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.SuccessfulAddAloneDoesNotMeanReady",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnknownDispatchRequiresInspectionBeforeRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnsupportedFrozenDefinitionBlocksRecovery",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.VerificationCanStopWithoutRemovingGod",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLING,\"Installing God\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(VALIDATING,\"Installed - validating\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(COMPILATION_FAILED,\"Installed - compilation failed\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLATION_FAILED,\"Installation failed\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(UNKNOWN,\"Outcome unknown - check required\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(READY,\"God installed and compiled\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AssemblyIsEditorOnlyAndIndependent",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.BoxedCompilationContextsCompleteByValue",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedAssemblyRequiresReloadBeforeReadiness",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedInputsInvalidateSuccessfulLoadedEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.IdleWithoutObservedCompilationRemainsUnknown",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedFailedCycleKeepsItsErrorsAfterReload",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputFingerprintReadsBytesAndKeepsCanonicalIdentity(260)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputFingerprintReadsBytesAndKeepsCanonicalIdentity(320)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MalformedOperationIsRejected",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MissingCompilationInputHasStableMarkerDistinctFromPresentBytes",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.OperationStoreRoundTripsAndTouchesOnlyLibrary",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CHECKING)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(UNKNOWN)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CANCELLED)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.RealStoragePreservesFrozenDispatchedTarget",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetIsImmutableAndOfficial",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_library\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_members\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"unknown_library\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnmatchedFinishStopsRunningWithoutAuthorizingSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.BusyLatestSourceDoesNotStartGitOrPackageRequests",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelDuringInstallResolutionCannotDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelledSuccessfulResolutionCannotDispatchOrStartInventory",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallReleaseFailureDispatchesNothing",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallResolvesAgainAndFreezesNewReleaseBeforeDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LatestSourceAfterCompileReloadEnablesInstallWithoutAnotherCompile",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LatestSourceResolvesBeforeInventoryAndCoalescesClicks",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LocalPrerequisitesDoNotStartGitResolution",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LocalRecheckKeepsVerifiedSourceWithoutGitRequests",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MissingUnityBaselineFailsClosed",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(\"6000.7\",\"1f1\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(\"6000.6\",\"4f1\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerUnityBaselineIsNotSelected(\"6000.6\",\"3f2\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.OpeningDoesNotResolveOrAuthorizeBundledTarget",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PackageAppearingDuringRemoteCheckIsPreserved",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PeeledCommitSurvivesReorderedRefOutput",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PrerequisiteLossDuringResolutionPreventsDispatch",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadCannotRestartReleaseResolutionOrAdd",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadKeepsTheActuallyInstalledFrozenRelease",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagsSortSemanticallyAndUsePeeledCommit",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagVersionMismatchFailsClosed",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"main\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0.0-rc.1\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v9999999999999999.0.0\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.WrongPackageFailsClosed",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(\"\")",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Tests.FoundationBridgeTests.MissingOrOlderApiExplainsExplicitUpgradeWithoutAcquisition",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.BigBang.Tests.FoundationBridgeTests.UnverifiedGodBlocksFoundationAndDisposeClearsReadiness",
+      "result": "Passed"
+    }
+  ]
+}

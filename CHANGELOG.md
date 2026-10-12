@@ -1,29 +1,36 @@
 # Changelog
 
-## 0.8.7 — 2026-10-12
+## 0.8.8 — 2026-10-13
+
+- Reproduce and address Windows error 1175 while replacing BigBang operation state in the open Unity project.
+- Retry only safe file promotion, with five attempts, a short bounded delay and storage-path validation before every attempt.
+- Preserve committed intent and complete temporary state when replacement remains blocked; retain visible errors and prevent installation dispatch.
+- Cover repeated watched writes, transient/persistent failures, unknown outcomes, path drift, locked records and reload without duplicate package requests.
+
+## 0.8.7 â€” 2026-10-12
 
 - Treat Unity 6000.6.3f1 as the minimum; newer Editors are eligible and release evidence retains the exact tested version.
 - Use numeric core/channel/revision comparison for local prerequisites and native library import, with older or malformed versions blocked.
 - Resolve God releases against the current Editor, freeze any stricter release minimum, and preserve it through dispatch and reload.
 - Cover newer patches/series, older prereleases, malformed input and frozen-minimum regression cases without introducing God/vendor dependencies.
 
-## 0.8.6 — 2026-10-12
+## 0.8.6 â€” 2026-10-12
 
 - Regenerate the independent canonical theme with resize handling for already classified roots and repeated attachment.
 - Add rendered wide/narrow reflow and value-preservation coverage without God or vendor assemblies.
 - Reject missing or damaged current guide headings at the release gate.
 - Prepare deterministic source archives through an owner-bound hosted workflow before immutable publication.
 
-## 0.8.5 — 2026-10-12
+## 0.8.5 â€” 2026-10-12
 
 - Keep BigBang and BigCrunch content and actions reachable in one scrolling area with the canonical spacious rhythm.
 - Regenerate from God's spacing theme while retaining independent installer ownership and compilation.
 
-## 0.8.4 — 2026-10-11
+## 0.8.4 â€” 2026-10-11
 
 Regenerate the dependency-free theme from God 0.38.4, preserving native-control contrast in both host skins and canonical spacing parity. Installer actions and foundation targets are unchanged.
 
-## 0.8.3 — 2026-10-11
+## 0.8.3 â€” 2026-10-11
 
 - Retain current supported behavior and dependency boundaries while completing public API documentation.
 - Complete missing public API contracts, serialized field guidance and safe internal naming conventions.

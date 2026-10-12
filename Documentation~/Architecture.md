@@ -1,4 +1,4 @@
-# BigBang 0.8.6 maintenance contract
+# BigBang 0.8.8 maintenance contract
 
 The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its built-in module dependencies support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
 
@@ -29,10 +29,16 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.7"
+  "packageVersion": "0.8.8"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Operation-state persistence
+
+`OperationStore` keeps schema 1 and the frozen operation identity/source under `Library/GeurtsGameForgeBigBang/operation.json`. Save writes complete UTF-8 JSON to its adjacent `.tmp`, then promotes it through `File.Replace` (or `File.Move` for first creation). The previous record is never deleted as a fallback. Windows error 1175 guarantees both names remain intact; only that error is eligible for at most five replacement attempts, separated by 20 ms, while both files still exist. Every attempt revalidates the project/storage/file paths. Other or persistent errors propagate to the controller and prevent dispatch. This bounded file promotion does not retry an installation, reset state, change a frozen target, create a backup, or establish a general recovery service.
+
+Adopting the higher published package reloads the controller while retaining the saved record. Use the explicit local prerequisite check and source lookup to reconcile it. Persistent failures require correcting the reported filesystem condition; do not delete installation intent to suppress a warning. Automated regressions cover transient/persistent failures, unknown error codes, path drift, absent records, locked committed state, repeated watched writes and reload without duplicate dispatch. Actual open-project reproduction and desktop evidence remain separately recorded.
 
 ## BigCrunch: uninstall Forge
 

@@ -50,13 +50,37 @@ namespace Geurts.GameForge.BigBang.Editor
             record.target?.Validate();
             return record;
         }
+        /// <summary>Commits complete operation state, retaining the prior record if safe replacement cannot finish.</summary>
+        /// <param name="record">The controller-owned intent or result to persist before further installation work.</param>
         public void Save(OperationRecord record)
         {
             ValidatePath(); Directory.CreateDirectory(_directory); ValidatePath();
             File.WriteAllText(FilePath + ".tmp", JsonUtility.ToJson(record, true), new UTF8Encoding(false));
-            ValidatePath();
-            if (File.Exists(FilePath)) File.Replace(FilePath + ".tmp", FilePath, null);
-            else File.Move(FilePath + ".tmp", FilePath);
+            Promote(FilePath + ".tmp", FilePath, ValidatePath);
         }
+
+        // Windows error 1175 leaves both names intact. A short-lived delete-sharing conflict
+        // can clear without rewriting or deleting either record; other failures are not retried.
+        internal static void Promote(string temporary, string destination, Action validate,
+            Action<string, string> replace = null, Action<int> pause = null)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                validate();
+                try
+                {
+                    if (File.Exists(destination)) (replace ?? Replace)(temporary, destination);
+                    else File.Move(temporary, destination);
+                    return;
+                }
+                catch (IOException error) when ((error.HResult & 0xffff) == 1175 && attempt < 4 &&
+                    File.Exists(destination) && File.Exists(temporary))
+                {
+                    (pause ?? System.Threading.Thread.Sleep)(20);
+                }
+            }
+        }
+
+        private static void Replace(string temporary, string destination) => File.Replace(temporary, destination, null);
     }
 }

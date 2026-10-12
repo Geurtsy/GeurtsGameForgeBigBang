@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.7",
+  "packageVersion": "0.8.8",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -47,12 +47,13 @@
     },
     {
       "id": "independent_installer",
-      "description": "Independent explicit God Git installer and foundation handoff.",
+      "description": "Independent explicit God Git installer and foundation handoff, with bounded safe replacement of operation state on Windows error 1175.",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "none",
       "operations": [],
       "validation": [
+        "operation_state_failure_and_reload_regressions",
         "metadata_and_existing_owner_contract"
       ]
     },
@@ -71,7 +72,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "145 final Editor tests in an independent fixture without God or vendor libraries; literal automation example compiled, generated theme parity and native dark rendering/scroll access verified. See source-matched AIUsabilityValidation.json.",
+    "scope": "Source-matched independent Editor tests at Unity 6000.6.3f1 and 6000.6.5f1; literal automation example compiled. Operation-state replacement and single-dispatch preservation are covered; actual open-project storage reproduction and bounded-retry probes are recorded separately. See AIUsabilityValidation.json for completed acceptance and limits.",
     "unverified": [
       "Physical hardware keyboard/mouse and gamepad acceptance. Desktop input here was injected through the Windows automation API.",
       "IL2CPP, non-Windows platforms, cloud/account/Steam storage and concrete multiplayer transports were not exercised by this delivery.",

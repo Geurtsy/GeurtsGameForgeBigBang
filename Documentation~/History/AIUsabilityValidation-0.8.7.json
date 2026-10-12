@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.8.7",
+  "sourceFingerprint": "61196796485f5aba192d418174d631cc3620f22ebcd035f472a027e728cb5516",
+  "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized owning C# sources, tests and supported examples.",
+  "testedCandidateCommit": "eccd2743cabd77719c43b89041866fcf58a8275a",
+  "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-12T14:51:42.708033+00:00",
+  "publicationReady": true,
+  "passed": 185,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs"
+  ],
+  "integrationRecipes": [],
+  "conditionalChecks": [],
+  "scope": "Owning candidate Editor checks and compiled literal recipes; minimum/newer version eligibility is distinct from universal future-version, runtime or native-service compatibility.",
+  "runs": [
+    {
+      "editor": "6000.6.3f1",
+      "project": "C:/Dev/BBTest",
+      "resultXml": "C:\\Dev\\MV\\Evidence\\BigBangEditor600063.xml",
+      "totalPassed": 185,
+      "owningPassed": 185,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "editor": "6000.6.5f1",
+      "project": "C:/Dev/BBTest",
+      "resultXml": "C:\\Dev\\MV\\Evidence\\BigBangEditor600065.xml",
+      "owningPassed": 185,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "remainingLimits": [
+    "No native Steam or real account/AppID acceptance.",
+    "No gameplay/player/backend acceptance renewed by this Editor policy change.",
+    "Untested future Editors and optional dependency graphs remain unverified.",
+    "The old private SpacingFixture.cs emitted one UAC0005 warning on 6000.6.5f1; owning package source emitted no compiler diagnostics."
+  ],
+  "nativeAcceptance": {
+    "editor": "6000.6.5f1",
+    "scope": "Changed minimum-version message and real local prerequisite transition in the isolated BBTest Editor.",
+    "evidenceRoot": "C:\\Dev\\MV\\Evidence"
+  }
+}

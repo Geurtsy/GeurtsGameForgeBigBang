@@ -4,7 +4,7 @@ The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Insp
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.7**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.8.8**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -18,14 +18,18 @@ BigBang owns initial installation and the separately confirmed BigCrunch whole-F
 
 The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use the current compatible BigBang release's immutable source from the [Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Git and access to this private repository are required.
 
-This release is a preparation preview. The matching validation record states the tested scope. Interactive visual checks are skipped at the user's direction; previous appearance evidence remains historical. Alternate host skins, high DPI, physical-device and native Steam acceptance remain unverified. Commercial assets are acquired separately, and consumer installation remains manual.
+This release is a preparation preview. The matching validation record states the exact automated and desktop scope. Earlier appearance evidence retains its historical scope; native Steam, physical-device and untested display environments remain unverified. Commercial assets are acquired separately, and consumer installation remains explicit.
 
 Current Editor adoption gives every step a labelled boxed foldout with written status and an icon even when closed. Required source/installation/handoff/cancellation controls and operation failures remain outside the body scrolling. Rebuilding retains expansion state; reload/shutdown releases only this window's callbacks/schedule. Unexpected explicit-action failures are retained inline independently of Unity logging. Small installer navigation stays one coherent workflow; tabs add no benefit. See the [current acceptance record](Documentation~/AIUsabilityValidation.json) for this release and the [historical authoring record](Documentation~/AuthoringValidation.md) for earlier evidence. No acquisition or installation starts merely by opening. Users install updates manually.
 
 Installed registry and Unity module versions are reviewed as exact retained entries. The confirmed batch writes those entries to Packages/manifest.json; indirect dependencies can become direct entries. This prevents a lower manifest minimum from downgrading a library after God is removed. Existing Git/local source entries remain unchanged, and the dry run and final graph must retain every non-Forge package identity and version.
 
 
-## Minimum Unity version in 0.8.7
+## Operation-state writes
+
+BigBang saves a complete adjacent temporary record before replacing its committed state. Windows error 1175 can occur briefly while a file watcher holds the previous record. This release rechecks storage paths and retries only that replacement, at most five attempts with 20 ms between attempts. It never deletes the committed record or repeats a package request. Persistent and other errors remain visible and block installation. After adopting this release and its script reload, choose **Check prerequisites**, then **Get Latest Git Source** to reconcile existing God without reinstalling it. See the [storage contract](Documentation~/Architecture.md#operation-state-persistence).
+
+## Unity minimum
 
 Unity **6000.6.3f1 is the minimum**, with newer Editors accepted. Record the exact Editor and dependency graph actually tested; version eligibility alone does not certify untested Unity releases or native services. BigBang compares complete numeric Editor versions and selects God releases against the current Editor, retaining each selected release's stricter minimum for dispatch and reload checks. Release evidence accepts the minimum or newer tested Editors.
 
@@ -42,7 +46,7 @@ BigBang and BigCrunch use one scrolling content area, including their headers an
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.7"
+  "packageVersion": "0.8.8"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

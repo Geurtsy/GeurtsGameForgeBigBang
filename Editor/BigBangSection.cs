@@ -18,6 +18,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal BigBangSection(string id, string title, bool expanded)
         {
             name = id; AddToClassList("forge-card");
+            AddToClassList("forge-workflow");
             var header = new VisualElement(); header.style.flexDirection = FlexDirection.Row;
             header.style.flexShrink = 0; header.style.marginBottom = BigBangEditorTheme.RowGap;
             Icon = new Image { name = id + "_icon" }; Icon.style.width = 16; Icon.style.height = 16;

@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.8.5",
-  "sourceFingerprint": "5b225461d6b29ef703081681065a5a77e533e022ea6c15c14b956e77e29037b1",
+  "sourceFingerprint": "3becb9fde72d8ac921f3a7fb762f99333c0a146549db44718d2500d36bb6c874",
   "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized C# hashes; Toolkit USS separately compared with the exact installed Git candidate.",
-  "testedCandidateCommit": "5b0933ad3b0d30e564197a56726d59bc67cf53fc",
+  "testedCandidateCommit": "9baa3104597540a51e923c5b943a5c1466dc560c",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-12T05:04:04.2696556Z",
+  "recordedUtc": "2026-10-12T05:22:45.0745257Z",
   "publicationReady": false,
   "passed": 146,
   "failed": 0,
@@ -18,18 +18,18 @@
   "conditionalChecks": [],
   "scope": "Owner Editor suite, focused native layout tests and unchanged literal supported examples in an isolated official HTTPS Git fixture. Native desktop acceptance is recorded separately.",
   "commandmentsBaseline": {
-    "version": "0.60.0",
     "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
-    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf"
+    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf",
+    "version": "0.60.0"
   },
   "runs": [
     {
-      "resultFile": "Documentation~/Validation/Spacing085/EditorResults.json",
-      "kind": "final_editor",
-      "failed": 0,
-      "skipped": 0,
       "passed": 146,
-      "scope": "One final owner suite. Earlier attempts and repeated checks are not counted as extra tests."
+      "scope": "One final owner suite. Earlier attempts and repeated checks are not counted as extra tests.",
+      "skipped": 0,
+      "kind": "final_editor",
+      "resultFile": "Documentation~/Validation/Spacing085/EditorResults.json",
+      "failed": 0
     }
   ],
   "sourceComparison": "Documentation~/Validation/Spacing085/SourceVerification.json",
@@ -42,14 +42,14 @@
   ],
   "bigBangDependencyExempt": true,
   "validationDependencies": {
-    "scope": "Independent fixture contains only BigBang, built-in modules and the Test Framework.",
     "licensedVendorsInstalled": false,
-    "godInstalled": false,
+    "scope": "Independent fixture contains only BigBang, built-in modules and the Test Framework.",
     "independentFixture": true,
+    "godInstalled": false,
     "staleOdinDefine": "Verified through the actual Editor compiler response using Unity-authored fixture symbols; compile exited 0 and original symbols restored."
   },
   "generatedTheme": {
     "scope": "Generator-produced dependency-free C# and complete USS; parity checked by the owner source tool.",
-    "canonicalGodCommit": "76b3a58baf756bfaca4fef25868e48409cf5b683"
+    "canonicalGodCommit": "d4bda37eb7685a6a050cde0080b20f8c70413572"
   }
 }

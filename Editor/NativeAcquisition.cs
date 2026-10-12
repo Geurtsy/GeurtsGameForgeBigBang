@@ -26,6 +26,8 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         internal static void Import()
         {
+            if (!UnityVersion.IsAtLeast(Application.unityVersion, UnityVersion.Minimum))
+                throw new NotSupportedException("Use Unity " + UnityVersion.Minimum + " or newer before importing libraries through BigBang. Current Editor: " + Application.unityVersion + ".");
 #if UNITY_6000_6_OR_NEWER
             string busy = PrerequisiteChecker.BusyReason();
             if (!string.IsNullOrEmpty(busy)) throw new InvalidOperationException(busy);
@@ -37,7 +39,7 @@ namespace Geurts.GameForge.BigBang.Editor
             try { UnityEditor.AssetPackage.Package.Import(path, true); }
             catch { SessionState.SetBool(ImportKey, false); throw; }
 #else
-            throw new NotSupportedException("Use Unity 6000.6.3f1 before importing libraries through BigBang. Current Editor: " + Application.unityVersion + ".");
+            throw new NotSupportedException("Use Unity " + UnityVersion.Minimum + " or newer before importing libraries through BigBang. Current Editor: " + Application.unityVersion + ".");
 #endif
         }
         internal static void Vendor(string library) => Application.OpenURL(library == "Odin Inspector" ?

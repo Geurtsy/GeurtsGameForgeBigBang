@@ -17,7 +17,7 @@ Older God installations remain intact. Missing/incompatible public API explains 
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.6"
+  "packageVersion": "0.8.7"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

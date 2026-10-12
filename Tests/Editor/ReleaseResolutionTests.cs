@@ -130,8 +130,29 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         [Test] public void RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile()
         { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(),_profile,out var target), Is.True); Assert.That(target.Source, Does.EndWith(new string('a',40))); Assert.That(_profile.version, Is.EqualTo("0.27.0")); Assert.That(target.capabilities.Length, Is.EqualTo(_profile.capabilities.Length)); }
         [TestCase("6000.7","1f1")][TestCase("6000.6","4f1")][TestCase("6000.6","3f2")]
-        public void NewerUnityBaselineIsNotSelected(string unity,string patch)
-        { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,out _), Is.False); }
+        public void ReleaseAboveCurrentEditorIsNotSelected(string unity,string patch)
+        { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,"6000.6.3f1",out _), Is.False); }
+        [TestCase("6000.6","3f1","6000.6.5f1")]
+        [TestCase("6000.6","4f1","6000.6.5f1")]
+        [TestCase("6000.6","5f1","6000.6.5f1")]
+        [TestCase("6000.7","1f1","6000.7.1f1")]
+        public void CurrentEditorCanSelectReleaseAboveOriginalBaseline(string unity,string patch,string current)
+        {
+            Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,current,out var target), Is.True);
+            Assert.That(target.unity, Is.EqualTo(unity + "." + patch));
+            Assert.That(_profile.unity, Is.EqualTo("6000.6.3f1"));
+        }
+        [TestCase("6000.6","6f1")][TestCase("6000.7","0f1")]
+        public void NewerEditorStillRejectsReleaseItCannotRun(string unity,string patch)
+        { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,"6000.6.5f1",out _), Is.False); }
+        [Test] public void MissingManifestPatchUsesSeriesMinimumWithoutLoweringForgeFloor()
+        {
+            Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(patch:""),_profile,"6000.6.5f1",out var target), Is.True);
+            Assert.That(target.unity, Is.EqualTo("6000.6.3f1"));
+        }
+        [TestCase("6000.6.3","f1")][TestCase("6000.7","garbage")][TestCase("6000.6","3f1junk")]
+        public void MalformedMinimumFailsBeforeCompatibilityFiltering(string unity,string patch)
+        { Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,"6000.6.5f1",out _)); }
         [Test] public void TagVersionMismatchFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(version:"0.29.0"),_profile,out _));
         [Test] public void WrongPackageFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(id:"com.other.god"),_profile,out _));
         [Test] public void MissingUnityBaselineFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(unity:""),_profile,out _));

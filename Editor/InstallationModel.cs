@@ -30,7 +30,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (schemaVersion != 1 || packageId != "com.geurts.gameforge.god" ||
                 repository != "https://github.com/Geurtsy/com.geurts.gameforge.god.git" ||
                 !Regex.IsMatch(commit ?? "", "^[0-9a-f]{40}$") ||
-                !Regex.IsMatch(version ?? "", "^\\d+\\.\\d+\\.\\d+$") || unity != "6000.6.3f1" ||
+                !Regex.IsMatch(version ?? "", "^\\d+\\.\\d+\\.\\d+$") || !UnityVersion.IsAtLeast(unity, UnityVersion.Minimum) ||
                 menuPath != "Tools/Geurts Game Forge/Game Forge God" ||
                 entryAssembly != "Geurts.GameForge.God.Editor" ||
                 entryType != "Geurts.GameForge.God.Editor.BrickManagerWindow" || entryMethod != "Open" ||
@@ -65,7 +65,7 @@ namespace Geurts.GameForge.BigBang.Editor
     internal sealed class Readiness
     {
         internal bool SupportedHost, SupportedUnity, Odin, Quantum, Steam, Entry;
-        internal string Host, Unity, BusyReason, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
+        internal string Host, Unity, MinimumUnity, BusyReason, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
         internal COMPILE_STATE Compilation;
         internal int CompilationSerial;
         internal string BlockReason => GodBlockReason;
@@ -74,7 +74,7 @@ namespace Geurts.GameForge.BigBang.Editor
             get
             {
                 if (!SupportedHost) return "Use the supported Windows Editor host. " + Host;
-                if (!SupportedUnity) return "Use Unity 6000.6.3f1. Detected: " + Unity;
+                if (!SupportedUnity) return "Use Unity " + (MinimumUnity ?? UnityVersion.Minimum) + " or newer. Detected: " + Unity;
                 if (!string.IsNullOrEmpty(BusyReason)) return BusyReason;
                 if (!Odin) return OdinDetails;
                 if (!Quantum) return QuantumDetails;

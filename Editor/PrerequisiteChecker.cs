@@ -13,13 +13,16 @@ namespace Geurts.GameForge.BigBang.Editor
     /// <summary>Checks current local capability surfaces; licensing remains the vendor's responsibility.</summary>
     internal sealed class PrerequisiteChecker : IReadinessProbe
     {
+        /// <summary>Inspects the current host against the frozen release minimum and local prerequisite evidence without acquiring packages.</summary>
+        /// <param name="target">The verified installation target and required capability profile.</param>
+        /// <returns>Current readiness, including the detected Editor and required minimum.</returns>
         public Readiness Inspect(InstallationTarget target)
         {
             var result = new Readiness
             {
-                Host = SystemInfo.operatingSystem, Unity = Application.unityVersion,
+                Host = SystemInfo.operatingSystem, Unity = Application.unityVersion, MinimumUnity = target.unity,
                 SupportedHost = Application.platform == RuntimePlatform.WindowsEditor,
-                SupportedUnity = Application.unityVersion == target.unity,
+                SupportedUnity = UnityVersion.IsAtLeast(Application.unityVersion, target.unity),
                 BusyReason = BusyReason(), Compilation = CompilationEvidence.State,
                 CompilationSerial = CompilationEvidence.Record.serial
             };

@@ -100,7 +100,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _steamOperation = Text(""); steam.Add(_steamOperation);
 
             var prerequisites = Card(scroll, "bigbang_prerequisites", "3. Verify all prerequisites", expansion);
-            prerequisites.Add(Text("Supported host: Windows / Unity 6000.6.3f1. Your Editor: " + Application.unityVersion));
+            prerequisites.Add(Text("Supported host: Windows / Unity " + UnityVersion.Minimum + " or newer. Your Editor: " + Application.unityVersion));
             prerequisites.Add(Text("After steps 1 and 2, check the required APIs and successful project compilation. Resolve any red result before continuing."));
             _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
             _odin = Text("Odin Inspector: Not checked"); prerequisites.Add(_odin);

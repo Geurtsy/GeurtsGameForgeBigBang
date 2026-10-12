@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.7 — 2026-10-12
+
+- Treat Unity 6000.6.3f1 as the minimum; newer Editors are eligible and release evidence retains the exact tested version.
+- Use numeric core/channel/revision comparison for local prerequisites and native library import, with older or malformed versions blocked.
+- Resolve God releases against the current Editor, freeze any stricter release minimum, and preserve it through dispatch and reload.
+- Cover newer patches/series, older prereleases, malformed input and frozen-minimum regression cases without introducing God/vendor dependencies.
+
 ## 0.8.6 — 2026-10-12
 
 - Regenerate the independent canonical theme with resize handling for already classified roots and repeated attachment.

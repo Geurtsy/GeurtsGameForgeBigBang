@@ -1,6 +1,6 @@
 # BigBang Editor layout
 
-**Version:** 0.8.6
+**Version:** 0.8.7
 
 ## Help
 
@@ -18,7 +18,7 @@ The release's [current evidence](AIUsabilityValidation.json) records the exact c
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.6",
+  "packageVersion": "0.8.7",
   "dependencies": {"com.unity.modules.uielements":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.imgui":"1.0.0"}
 }
 ```

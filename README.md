@@ -4,7 +4,7 @@ The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Insp
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.6**. Independent Windows Editor installer for Unity **6000.6.3f1**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.8.7**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -25,7 +25,11 @@ Current Editor adoption gives every step a labelled boxed foldout with written s
 Installed registry and Unity module versions are reviewed as exact retained entries. The confirmed batch writes those entries to Packages/manifest.json; indirect dependencies can become direct entries. This prevents a lower manifest minimum from downgrading a library after God is removed. Existing Git/local source entries remain unchanged, and the dry run and final graph must retain every non-Forge package identity and version.
 
 
-## Editor spacing in 0.8.6
+## Minimum Unity version in 0.8.7
+
+Unity **6000.6.3f1 is the minimum**, with newer Editors accepted. Record the exact Editor and dependency graph actually tested; version eligibility alone does not certify untested Unity releases or native services. BigBang compares complete numeric Editor versions and selects God releases against the current Editor, retaining each selected release's stricter minimum for dispatch and reload checks. Release evidence accepts the minimum or newer tested Editors.
+
+## Historical Editor spacing in 0.8.6
 
 BigBang and BigCrunch use one scrolling content area, including their headers and operation controls, so the 360 by 300 supported minimum retains reachable content. The six setup steps retain their written status and borders. God source lookup, installation and handoff controls sit beside their relevant steps and remain outside collapsed instructions. Long Git source fields stack label and value. Status icons retain a fixed size while their text wraps. The generated theme is maintained from the canonical God source and remains independent of God and vendor assemblies. See [Editor layout](Documentation~/EditorLayout.md) and the matching validation receipt.
 
@@ -38,7 +42,7 @@ BigBang and BigCrunch use one scrolling content area, including their headers an
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.6"
+  "packageVersion": "0.8.7"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

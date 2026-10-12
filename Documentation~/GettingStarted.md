@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.8.6
+# Getting started with BigBang 0.8.7
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
@@ -16,7 +16,7 @@ The prerequisite form and bottom operation controls scroll independently. In a s
 
 ## Prepare prerequisites
 
-Select **Check prerequisites** to inspect the local environment, compilation and installed packages. This check requires no remote Git lookup. Opening the window remains offline. This release supports exactly Unity 6000.6.3f1 on Windows. Exit Play Mode and wait for imports, compilation or builds before setup.
+Select **Check prerequisites** to inspect the local environment, compilation and installed packages. This check requires no remote Git lookup. Opening the window remains offline. This release requires Unity 6000.6.3f1 or newer on Windows. Newer patches and Unity series satisfy version admission; the exact installed Editor and dependencies still need the affected checks. Exit Play Mode and wait for imports, compilation or builds before setup.
 
 Use **Get Odin Inspector** and **Get Quantum Console** to open their supported acquisition pages. Your vendor and Unity manage licensing, account login and download. BigBang checks technical API availability separately and does not infer licence ownership from files.
 
@@ -42,7 +42,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.6. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
+God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.7. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 
@@ -70,7 +70,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.6"
+  "packageVersion": "0.8.7"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

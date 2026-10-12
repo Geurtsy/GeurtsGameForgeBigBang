@@ -36,6 +36,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;
+        private readonly string _unityVersion;
         private CancellationTokenSource _cancellation;
         private Task<Snapshot> _task;
         private ReleaseTag[] _tags;
@@ -46,7 +47,7 @@ namespace Geurts.GameForge.BigBang.Editor
         public bool Busy => _task != null;
 
         internal GitReleaseResolver(InstallationTarget profile, string projectRoot)
-        { _profile = profile.Freeze(); _root = Path.GetFullPath(projectRoot); }
+        { _profile = profile.Freeze(); _root = Path.GetFullPath(projectRoot); _unityVersion = Application.unityVersion; }
 
         /// <summary>Starts an explicit repository read; never submits a package installation.</summary>
         public void Begin()
@@ -75,9 +76,9 @@ namespace Geurts.GameForge.BigBang.Editor
             try
             {
                 Snapshot snapshot = completed.GetAwaiter().GetResult();
-                if (!TryTarget(snapshot.Tag, snapshot.Manifest, _profile, out InstallationTarget target))
+                if (!TryTarget(snapshot.Tag, snapshot.Manifest, _profile, _unityVersion, out InstallationTarget target))
                 {
-                    if (++_index >= _tags.Length) throw new IOException("No published God release supports Unity 6000.6.3f1 and this API profile.");
+                    if (++_index >= _tags.Length) throw new IOException("No published God release supports the current Unity " + _unityVersion + " Editor and this API profile. BigBang requires " + UnityVersion.Minimum + " or newer.");
                     _task = Task.Run(() => Fetch(_tags[_index])); return false;
                 }
                 result = new ReleaseResult { Target = target };
@@ -110,20 +111,21 @@ namespace Geurts.GameForge.BigBang.Editor
         }
 
         internal static bool TryTarget(ReleaseTag tag, string json, InstallationTarget profile, out InstallationTarget target)
+            => TryTarget(tag, json, profile, Application.unityVersion, out target);
+
+        internal static bool TryTarget(ReleaseTag tag, string json, InstallationTarget profile, string currentUnity, out InstallationTarget target)
         {
             target = null;
             Manifest manifest = JsonUtility.FromJson<Manifest>(json);
             if (manifest == null || manifest.name != profile.packageId || manifest.version != tag.Version.ToString())
                 throw new IOException("The published God tag and package identity/version do not match.");
-            if (!Version.TryParse(manifest.unity, out Version minimum)) throw new IOException("God's manifest has no valid Unity baseline.");
-            if (minimum > new Version(6000, 6)) return false;
-            if (minimum == new Version(6000, 6))
-            {
-                Match patch = Regex.Match(manifest.unityRelease ?? "", @"^(\d+)f(\d+)$");
-                if (!patch.Success) throw new IOException("God's manifest has no supported stable Unity patch.");
-                if (!int.TryParse(patch.Groups[1].Value, out int number) || !int.TryParse(patch.Groups[2].Value, out int revision) || number > 3 || number == 3 && revision > 1) return false;
-            }
-            target = profile.Freeze(); target.version = manifest.version; target.commit = tag.Commit; target.Validate();
+            if (!UnityVersion.TryManifestMinimum(manifest.unity, manifest.unityRelease, out string minimum))
+                throw new IOException("God's manifest has no valid Unity minimum.");
+            if (!UnityVersion.IsAtLeast(currentUnity, profile.unity) || !UnityVersion.IsAtLeast(currentUnity, minimum)) return false;
+            target = profile.Freeze(); target.version = manifest.version; target.commit = tag.Commit;
+            // Preserve the selected release's stricter minimum for dispatch, reload and readiness revalidation.
+            if (UnityVersion.IsAtLeast(minimum, profile.unity)) target.unity = minimum;
+            target.Validate();
             return true;
         }
 

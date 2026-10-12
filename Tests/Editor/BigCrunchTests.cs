@@ -188,7 +188,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 window.CreateGUI(); var root = window.rootVisualElement;
                 Assert.That(root.Q<UnityEngine.UIElements.Button>("bigcrunch_preview"), Is.Not.Null);
                 Assert.That(root.Q<UnityEngine.UIElements.Button>("bigcrunch_uninstall").enabledSelf, Is.False);
-                Assert.That(root.Q<UnityEngine.UIElements.VisualElement>("bigcrunch_actions").parent.name, Is.EqualTo("bigcrunch_operation_scroll"));
+                Assert.That(root.Q<UnityEngine.UIElements.VisualElement>("bigcrunch_actions").GetFirstAncestorOfType<UnityEngine.UIElements.ScrollView>(), Is.SameAs(root.Q<UnityEngine.UIElements.ScrollView>("bigcrunch_review")));
                 Assert.That(root.Q<UnityEngine.UIElements.Label>("bigcrunch_targets").text, Does.Contain("not checked"));
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }

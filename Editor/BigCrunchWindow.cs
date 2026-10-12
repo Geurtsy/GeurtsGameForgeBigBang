@@ -21,10 +21,11 @@ namespace Geurts.GameForge.BigBang.Editor
         public void CreateGUI()
         {
             rootVisualElement.Clear(); BigBangEditorTheme.ApplyToolkit(rootVisualElement);
-            var header = new VisualElement(); header.AddToClassList("forge-header"); rootVisualElement.Add(header);
+            var scroll = new ScrollView { name = "bigcrunch_review" }; scroll.AddToClassList("forge-scroll");
+            scroll.style.flexGrow = 1; scroll.style.minHeight = 0; rootVisualElement.Add(scroll);
+            var header = new VisualElement(); header.AddToClassList("forge-header"); scroll.Add(header);
             header.Add(Label("Geurts Game Forge", "forge-eyebrow")); header.Add(Label("BigCrunch", "forge-title"));
             header.Add(Label("Uninstall all Forge packages, including BigBang. Review first, then confirm."));
-            var scroll = new ScrollView { name = "bigcrunch_review" }; scroll.style.flexGrow = 1; rootVisualElement.Add(scroll);
             var scope = new BigBangSection("bigcrunch_scope", "1. Review what will be removed", true); scroll.Add(scope);
             scope.SetStepStatus(STEP_STATE.ACTION_REQUIRED, "Destructive operation. Preview and review the exact package list before confirming.");
             scope.Foldout.Add(Label("Targets: installed packages in the com.geurts.gameforge namespace and only their own ProjectSettings/GeurtsGameForge/<package-id>.json files. BigBang itself will be removed. Embedded/local source folders block automatic removal."));
@@ -33,8 +34,7 @@ namespace Geurts.GameForge.BigBang.Editor
             scope.Foldout.Add(Label("Registry packages and Unity modules retain their installed versions through exact package-manifest entries written only after confirmation. Indirect dependencies may become direct entries. Existing Git/local source entries remain unchanged."));
             _pins = Label("Retained version entries: not checked."); _pins.name = "bigcrunch_retained_pins"; scope.Foldout.Add(_pins);
             scope.Foldout.Add(Label("The result is saved in Library/GeurtsGameForgeBigBang/bigcrunch.json before BigBang closes. Distributed player saves are untouched. An active Unity request continues even when this window closes."));
-            var operationScroll = new ScrollView { name = "bigcrunch_operation_scroll" }; operationScroll.style.maxHeight = Length.Percent(45); operationScroll.style.flexShrink = 0; rootVisualElement.Add(operationScroll);
-            var actions = new VisualElement { name = "bigcrunch_actions" }; actions.AddToClassList("forge-card"); actions.style.flexShrink = 0; operationScroll.Add(actions);
+            var actions = new VisualElement { name = "bigcrunch_actions" }; actions.AddToClassList("forge-card"); scroll.Add(actions);
             _status = Label(""); _status.name = "bigcrunch_status"; actions.Add(_status);
             _reason = Label(""); _reason.name = "bigcrunch_reason"; actions.Add(_reason);
             _preview = new Button(() => { BigCrunchService.Controller?.Preview(); Refresh(); }) { text = "Preview removal", name = "bigcrunch_preview" }; actions.Add(_preview);

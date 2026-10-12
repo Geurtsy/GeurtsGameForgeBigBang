@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.8.4",
+  "sourceFingerprint": "48700db04dab1f14283631066eb47c2f2a4648f10ee23ecce212deb53b03b352",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1: normalized C# content hashes with sorted repository-relative paths. Evidence and documentation-only commits do not alter this source fingerprint.",
+  "testedCandidateCommit": "0309de16972915ab53f03bfdbaafac10ac9de625",
+  "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-11T16:51:01.8714147+08:00",
+  "publicationReady": true,
+  "passed": 145,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs"
+  ],
+  "integrationRecipes": [],
+  "commandmentsBaseline": {
+    "version": "0.59.2",
+    "commit": "26f567252d32c5d027a934a861e91b463b492411",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "scope": "Current selected publication, authoring, dependency and appearance requirements; this delivery does not reopen the historical seventeen-finding correction."
+  },
+  "scope": "One final owner-scoped Editor run plus explicitly separate native desktop/player evidence. Passed counts are executed tests; conditional checks are not counted as passes.",
+  "runs": [
+    {
+      "kind": "final_editor",
+      "passed": 145,
+      "failed": 0,
+      "skipped": 0,
+      "resultFile": "Documentation~/Validation/Theme084/EditorResults.json",
+      "sha256": "2f4e86a5cd487dadca3bef6de631e95fb8db94c3dec7cbb25bf1999bac7104c3",
+      "sha256Algorithm": "UTF-8 content normalized to LF, without a BOM."
+    }
+  ],
+  "conditionalChecks": [],
+  "visualEvidence": [
+    {
+      "file": "Documentation~/Validation/Theme084/GeneratedThemeDark.png",
+      "sha256": "3bc1cb8edd0f408194b5d9e4b6ce5809ae0fa6e0360f8fbf1f082c4d1d096e9d",
+      "review": "Final 0309de1 independent BigBang fixture without God or vendor libraries: native dark rendering and injected scroll access. No acquisition or install action was invoked."
+    },
+    {
+      "file": "Documentation~/Validation/Theme084/GeneratedThemeDarkScrolled.png",
+      "sha256": "2f33a81aadc8d2c1482991e4e5b900e638ae0f3a78f73392e316893a06b062c2",
+      "review": "Final 0309de1 independent BigBang fixture without God or vendor libraries: native dark rendering and injected scroll access. No acquisition or install action was invoked."
+    }
+  ],
+  "bigBangDependencyExempt": true,
+  "historicalEvidence": "The prior release record is preserved under Documentation~/History. Existing Compliance17 evidence remains historical and is not counted as new acceptance.",
+  "unverified": [
+    "Physical hardware keyboard/mouse and gamepad acceptance. Desktop input here was injected through the Windows automation API.",
+    "IL2CPP, non-Windows platforms, cloud/account/Steam storage and concrete multiplayer transports were not exercised by this delivery.",
+    "Docking and full interaction at 150% scale are not certified; the scale check is native rendering evidence."
+  ],
+  "validationDependencies": {
+    "independentFixture": true,
+    "godInstalled": false,
+    "licensedVendorsInstalled": false,
+    "allOwnerGitSourcesAndExamplesVerified": true
+  },
+  "generatedTheme": {
+    "canonicalGodCommit": "ffb8d4f3024e7e0df0cde73dc1808594e658a751",
+    "canonicalUssSha256": "d5559682622cf441b69584a00503193b8abf1e5e452ab0608fe87ed038f275d2",
+    "generatedUssSha256": "d5559682622cf441b69584a00503193b8abf1e5e452ab0608fe87ed038f275d2",
+    "scope": "Tools~/ValidatePackage.ps1 -GodRoot verifies the exact dependency-free generated C# subset and complete canonical USS against the recorded God commit. Final God e7c5a61 changes tests only.",
+    "sha256Algorithm": "UTF-8 content normalized to LF, without a BOM."
+  }
+}

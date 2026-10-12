@@ -1,5 +1,5 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
-// Generated dependency-free UI Toolkit subset. Source God commit: ffb8d4f3024e7e0df0cde73dc1808594e658a751. Regenerate with Tools~/SyncEditorTheme.ps1.
+// Generated dependency-free UI Toolkit subset. Source God commit: 7d287dc58add8896fd7dee2dd77a350503815f06. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;
 using UnityEngine;
@@ -11,10 +11,18 @@ namespace Geurts.GameForge.BigBang.Editor
     public static class BigBangEditorTheme
     {
         /// <summary>Revision of the shared visual contract, independent of package version.</summary>
-        public const string StandardVersion = "1.2.0";
+        public const string StandardVersion = "1.3.0";
         private const string StyleSheetPath = "Packages/com.geurts.gameforge.bigbang/Editor/BigBangEditorTheme.uss";
         /// <summary>Root class that confines UI Toolkit styling to the owning Forge surface.</summary>
         public const string RootClass = "geurts-forge";
+        /// <summary>Minimum inset around owned content, in Editor points.</summary>
+        public const int ContentInset = 12;
+        /// <summary>Minimum separation between control rows and their guidance, in Editor points.</summary>
+        public const int RowGap = 8;
+        /// <summary>Minimum separation between independent content sections, in Editor points.</summary>
+        public const int SectionGap = 16;
+        /// <summary>Width below which labelled Toolkit fields stack vertically, in Editor points.</summary>
+        public const int CompactWidth = 540;
         /// <summary>Near-black canvas.</summary>
         public static readonly Color Background = new Color32(10, 16, 18, 255);
         /// <summary>Primary card surface.</summary>
@@ -70,9 +78,19 @@ namespace Geurts.GameForge.BigBang.Editor
         public static void ApplyToolkit(VisualElement root)
         {
             if (root == null) throw new ArgumentNullException(nameof(root));
+            bool attached = root.ClassListContains(RootClass);
             root.AddToClassList(RootClass);
+            root.AddToClassList("forge-spacious");
+            if (!attached) root.RegisterCallback<GeometryChangedEvent>(UpdateToolkitWidth);
+            root.EnableInClassList("forge-compact", root.resolvedStyle.width > 0 && root.resolvedStyle.width < CompactWidth);
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(StyleSheetPath);
             if (sheet != null && !root.styleSheets.Contains(sheet)) root.styleSheets.Add(sheet);
+        }
+
+        private static void UpdateToolkitWidth(GeometryChangedEvent evt)
+        {
+            if (evt.target is VisualElement root && evt.newRect.width > 0)
+                root.EnableInClassList("forge-compact", evt.newRect.width < CompactWidth);
         }
     }
 }

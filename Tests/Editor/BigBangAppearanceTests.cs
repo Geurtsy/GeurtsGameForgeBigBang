@@ -59,7 +59,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Assert.That(section.style.borderRightColor.value, Is.EqualTo(BigBangEditorTheme.Error));
             Assert.That(section.Foldout.value, Is.False); Assert.That(section.Status.text, Does.Contain("Required API missing"));
         }
-        [Test] public void ReconstructionRetainsFoldingAndPinnedOperationControls()
+        [Test] public void ReconstructionRetainsFoldingAndOperationControlsOutsideSteps()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
             try
@@ -70,8 +70,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 foreach (string name in new[] { "bigbang_install", "bigbang_cancel", "bigbang_open", "bigbang_source_pin", "bigbang_action_error" })
                 {
                     var element = root.Q(name); Assert.That(element, Is.Not.Null, name);
-                    Assert.That(element.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(root.Q<ScrollView>("bigbang_operation_scroll")), name);
-                    Assert.That(root.Q<ScrollView>("bigbang_form").Contains(element), Is.False, name);
+                    Assert.That(element.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(root.Q<ScrollView>("bigbang_form")), name);
                     Assert.That(element.GetFirstAncestorOfType<Foldout>(), Is.Null, name);
                 }
                 window.CreateGUI(); Assert.That(root.Q<BigBangSection>("bigbang_source").Foldout.value, Is.False);
@@ -133,7 +132,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { window.Close(); }
         }
-        [UnityTest] public IEnumerator UnexpectedActionKeepsIndependentPinnedCorrection()
+        [UnityTest] public IEnumerator UnexpectedActionKeepsIndependentVisibleCorrection()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
             try
@@ -145,10 +144,43 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 yield return null;
                 var error = window.rootVisualElement.Q<Label>("bigbang_action_error");
                 Assert.That(error.text, Does.Contain("Action failed: Explicit action fixture failed"));
-                Assert.That(error.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(window.rootVisualElement.Q<ScrollView>("bigbang_operation_scroll")));
-                Assert.That(window.rootVisualElement.Q<ScrollView>("bigbang_form").Contains(error), Is.False); Assert.That(error.GetFirstAncestorOfType<Foldout>(), Is.Null);
+                Assert.That(error.GetFirstAncestorOfType<ScrollView>(), Is.SameAs(window.rootVisualElement.Q<ScrollView>("bigbang_form")));
+                Assert.That(error.GetFirstAncestorOfType<Foldout>(), Is.Null);
                 typeof(BigBangWindow).GetMethod("RefreshView", BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(window, null);
                 yield return null; Assert.That(error.text, Does.Contain("Explicit action fixture failed")); LogAssert.NoUnexpectedReceived();
+            }
+            finally { window.Close(); }
+        }
+        [UnityTest] public IEnumerator SmallWindowReservesWrappedStatusAndKeepsContextualActionsReachable()
+        {
+            var window = ScriptableObject.CreateInstance<BigBangWindow>(); window.Show();
+            try
+            {
+                foreach (var size in new[] { new Vector2(360, 300), new Vector2(1000, 760) })
+                {
+                    window.position = new Rect(30, 30, size.x, size.y); window.CreateGUI();
+                    var root = window.rootVisualElement;
+                    var section = root.Q<BigBangSection>("bigbang_source");
+                    section.SetStepStatus(STEP_STATE.PENDING, string.Join(" ", Enumerable.Repeat("A long local explanation must reserve its full rendered height.", 8)));
+                    root.Q<Foldout>("bigbang_help").value = true;
+                    for (int frame = 0; frame < 8; frame++) yield return null;
+                    var status = section.Status;
+                    float needed = status.MeasureTextSize(status.text, status.resolvedStyle.width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined).y;
+                    Assert.That(status.resolvedStyle.height, Is.GreaterThanOrEqualTo(needed - 1), "The full message must fit before the foldout.");
+                    Assert.That(section.Foldout.worldBound.yMin, Is.GreaterThanOrEqualTo(status.worldBound.yMax + 7));
+                    var scroll = root.Q<ScrollView>("bigbang_form");
+                    Assert.That(scroll.contentViewport.resolvedStyle.height, Is.GreaterThan(200), "Pinned text must not starve a small window of its content area.");
+                    foreach (string id in new[] { "bigbang_install", "bigbang_open", "bigbang_source_pin" })
+                    {
+                        var control = root.Q(id); scroll.ScrollTo(control);
+                        for (int frame = 0; frame < 3; frame++) yield return null;
+                        Assert.That(control.worldBound.Overlaps(scroll.contentViewport.worldBound), Is.True, id + " remains scroll-reachable.");
+                        Assert.That(control.GetFirstAncestorOfType<Foldout>(), Is.Null);
+                    }
+                    var field = root.Q<TextField>("bigbang_source_pin");
+                    Assert.That(field.labelElement.worldBound.yMax, Is.LessThanOrEqualTo(field.Q(className: "unity-text-field__input").worldBound.yMin - 7), "Long source fields stack label and value.");
+                    LogAssert.NoUnexpectedReceived();
+                }
             }
             finally { window.Close(); }
         }

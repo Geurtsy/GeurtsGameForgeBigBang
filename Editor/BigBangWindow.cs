@@ -53,7 +53,9 @@ namespace Geurts.GameForge.BigBang.Editor
             var expansion = _sections.ToDictionary(item => item.Key, item => item.Value.Foldout.value);
             Vector2 offset = _scroll?.scrollOffset ?? Vector2.zero; _sections.Clear();
             var root = rootVisualElement; root.Clear(); BigBangEditorTheme.ApplyToolkit(root);
-            var header = new VisualElement(); header.AddToClassList("forge-header"); header.style.flexShrink = 0; root.Add(header);
+            var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll;
+            scroll.AddToClassList("forge-scroll"); scroll.style.flexGrow = 1; scroll.style.minHeight = 0; root.Add(scroll);
+            var header = new VisualElement(); header.AddToClassList("forge-header"); scroll.Add(header);
             header.Add(Text("Geurts Game Forge", "forge-eyebrow"));
             header.Add(Text("BigBang", "forge-title"));
             header.Add(Text("Complete the steps in order to prepare and install Geurts Game Forge God."));
@@ -61,9 +63,9 @@ namespace Geurts.GameForge.BigBang.Editor
             _progress = Text(""); _progress.name = "bigbang_step_progress"; header.Add(_progress);
             _status = Text("Not checked"); header.Add(_status);
             _details = Text(""); _details.name = "bigbang_operation_message"; header.Add(_details);
-            var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll; scroll.style.flexGrow = 1; scroll.style.minHeight = 0; scroll.style.paddingLeft = 14; scroll.style.paddingRight = 14; root.Add(scroll);
-            var operationScroll = new ScrollView { name = "bigbang_operation_scroll" }; operationScroll.style.maxHeight = Length.Percent(45); operationScroll.style.flexShrink = 0; root.Add(operationScroll);
-            var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); actions.style.flexShrink = 0; operationScroll.Add(actions);
+            var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); scroll.Add(actions);
+            _cancel = ActionButton(actions, "Stop undispatched verification", () => BigBangService.Controller.Cancel()); _cancel.name = "bigbang_cancel";
+            _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error; actions.Add(_actionError);
 
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
             help.Add(Text("BigBang is an independent installer. Odin Inspector, Quantum Console and the Steam API through Steamworks.NET are mandatory. Follow steps 1–3 to install and verify them, step 4 to get the latest released God source, step 5 to install God and step 6 to continue. An existing God installation is preserved, but Steam API verification is also required for BigBang's handoff. Local verification requires no Steam client, account or game App ID. Opening Help stays offline and changes nothing."));
@@ -81,7 +83,8 @@ namespace Geurts.GameForge.BigBang.Editor
             var steam = Card(scroll, "bigbang_steam", "2. Install required Steam API", expansion);
             steam.Add(Text("Required: Steamworks.NET 2025.164.1 supplies the managed Steam API and Windows x64 native-plugin files. It must be verified before Install God or BigBang's existing-God handoff. If it is already installed, use Check Steamworks.NET."));
             steam.Add(Text("Add the tested Git source below. No Steam client, login or App ID is required for this local check. The vendor import may create sample steam_appid.txt (480) and add STEAMWORKS_NET; these do not enable Steam or identify your game. Existing differing imports are preserved."));
-            var steamSource = new TextField("Required Steam API Git source") { value = SteamPrerequisite.Source, isReadOnly = true, multiline = true, name = "bigbang_steam_source" }; steam.Add(steamSource);
+            var steamSource = new TextField("Required Steam API Git source") { value = SteamPrerequisite.Source, isReadOnly = true, multiline = true, name = "bigbang_steam_source" };
+            steamSource.AddToClassList("forge-field-stacked"); steam.Add(steamSource);
             _steamAdd = ActionButton(steam, "Add Steamworks.NET", SteamAcquisition.Add);
             _steamAdd.name = "bigbang_add_steamworks";
             _steamReason = Text(""); steam.Add(_steamReason);
@@ -99,27 +102,26 @@ namespace Geurts.GameForge.BigBang.Editor
             _compilation = Text("Compilation: Unknown"); prerequisites.Add(_compilation);
 
             var source = Card(scroll, "bigbang_source", "4. Get latest God source", expansion);
-            _getSource = ActionButton(source, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
-            _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); actions.Add(_target);
-            _pin = new TextField("God Git source") { name = "bigbang_source_pin", isReadOnly = true, multiline = true }; actions.Add(_pin);
             source.Add(Text("Get the latest compatible published God release from its official Git repository. The selected source stays visible below. After a script reload, get it again. Install God checks for a newer release immediately before downloading."));
+            _getSource = ActionButton(source.parent, "Get Latest Git Source", () => BigBangService.Controller.GetLatestSource());
+            _target = Text("Latest published God: Not checked. Select Get Latest Git Source."); source.parent.Add(_target);
+            _pin = new TextField("God Git source") { name = "bigbang_source_pin", isReadOnly = true, multiline = true };
+            _pin.AddToClassList("forge-field-stacked"); source.parent.Add(_pin);
             var foundation = Card(scroll, "bigbang_installation", "5. Install and verify God", expansion);
             _installed = Text("Existing God: Not checked"); foundation.Add(_installed);
-            _install = ActionButton(actions, "Install God", () => BigBangService.Controller.Install()); _install.name = "bigbang_install"; _install.AddToClassList("forge-primary");
-            _installReason = Text(""); actions.Add(_installReason);
-            _cancel = ActionButton(actions, "Stop undispatched verification", () => BigBangService.Controller.Cancel()); _cancel.name = "bigbang_cancel";
+            _install = ActionButton(foundation.parent, "Install God", () => BigBangService.Controller.Install()); _install.name = "bigbang_install"; _install.AddToClassList("forge-primary");
+            _installReason = Text(""); foundation.parent.Add(_installReason);
             foundation.Add(Text("An active Unity Package Manager request continues when this window closes. BigBang preserves existing installations and never removes or downgrades God."));
 
             var continuation = Card(scroll, "bigbang_continuation", "6. Continue with God", expansion);
-            _open = ActionButton(actions, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.name = "bigbang_open"; _open.AddToClassList("forge-primary");
-            _openReason = Text(""); actions.Add(_openReason);
-            _handoff = Text(""); actions.Add(_handoff);
+            _open = ActionButton(continuation.parent, "Open Game Forge God", () => BigBangService.Controller.OpenGod()); _open.name = "bigbang_open"; _open.AddToClassList("forge-primary");
+            _openReason = Text(""); continuation.parent.Add(_openReason);
+            _handoff = Text(""); continuation.parent.Add(_handoff);
             continuation.Add(Text("God performs Commandments acquisition through its public API and its own cancel-default four-target confirmation. After local foundation is ready, open God for the separate bootstrap step. Optional project tools belong to Angels and the console belongs to Diagnostics."));
             _foundationStatus = Text(""); _foundationStatus.name = "bigbang_foundation_status"; continuation.Add(_foundationStatus);
             _foundationCheck = ActionButton(continuation, "Check local foundation", () => _foundation.Inspect());
             _foundationUpdate = ActionButton(continuation, "Set up Commandments through God", () => _foundation.Update());
             _foundationOpen = ActionButton(continuation, "Open Commandments in God", () => _foundation.Open());
-            _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error; actions.Add(_actionError);
             scroll.scrollOffset = offset;
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }
@@ -194,8 +196,11 @@ namespace Geurts.GameForge.BigBang.Editor
             _installReason.text = idle ? controller.InstallReason : busy;
             _openReason.text = idle ? controller.OpenReason : busy;
             _cancel.SetEnabled(controller.Active && (record.requestCompleted || record.stage == INSTALL_STAGE.CHECKING));
+            _cancel.style.display = controller.Active ? DisplayStyle.Flex : DisplayStyle.None;
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
+            _actionError.style.display = string.IsNullOrEmpty(_actionError.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            _cancel.parent.style.display = controller.Active || !string.IsNullOrEmpty(_actionError.text) ? DisplayStyle.Flex : DisplayStyle.None;
             RefreshSteps(controller);
         }
         private void RefreshSteps(InstallationController controller)

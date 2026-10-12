@@ -19,8 +19,11 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             name = id; AddToClassList("forge-card");
             var header = new VisualElement(); header.style.flexDirection = FlexDirection.Row;
-            Icon = new Image { name = id + "_icon" }; Icon.style.width = 16; Icon.style.height = 16; header.Add(Icon);
-            Status = new Label { name = id + "_status", enableRichText = false }; Status.style.whiteSpace = WhiteSpace.Normal; Status.style.flexGrow = 1; header.Add(Status);
+            header.style.flexShrink = 0; header.style.marginBottom = BigBangEditorTheme.RowGap;
+            Icon = new Image { name = id + "_icon" }; Icon.style.width = 16; Icon.style.height = 16;
+            Icon.style.flexShrink = 0; Icon.style.marginRight = BigBangEditorTheme.RowGap; header.Add(Icon);
+            Status = new Label { name = id + "_status", enableRichText = false }; Status.style.whiteSpace = WhiteSpace.Normal;
+            Status.style.minWidth = 0; Status.style.flexGrow = 1; header.Add(Status);
             Foldout = new Foldout { text = title, value = expanded, viewDataKey = id + "_expanded" };
             Add(header); Add(Foldout);
             style.borderTopWidth = style.borderRightWidth = style.borderBottomWidth = 2;

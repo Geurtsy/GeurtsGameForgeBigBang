@@ -4,9 +4,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
-$sourceCommit = 'ffb8d4f3024e7e0df0cde73dc1808594e658a751'
+$sourceCommit = '7d287dc58add8896fd7dee2dd77a350503815f06'
 $resolved = (git -C $GodRoot rev-parse $sourceCommit).Trim()
-if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.38.4 theme source commit.' }
+if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.39.1 theme source commit.' }
 $dirty = git -C $GodRoot status --porcelain -- Editor/ForgeEditorTheme.cs Editor/ForgeEditorTheme.uss
 if ($dirty) { throw 'Canonical theme source has uncommitted changes.' }
 foreach ($themePath in @('Editor/ForgeEditorTheme.cs', 'Editor/ForgeEditorTheme.uss')) {

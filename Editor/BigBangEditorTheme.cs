@@ -1,5 +1,5 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
-// Generated dependency-free UI Toolkit subset. Source God commit: 16dcfe5923866c4781c9d65ea4c8755b8044d128. Regenerate with Tools~/SyncEditorTheme.ps1.
+// Generated dependency-free UI Toolkit subset. Source God commit: 31b04e30b8f8ea59d73c532a337dc32ac44ee91f. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;
 using UnityEngine;

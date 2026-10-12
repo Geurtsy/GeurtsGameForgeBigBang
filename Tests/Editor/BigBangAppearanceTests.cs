@@ -170,6 +170,11 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                     Assert.That(section.Foldout.worldBound.yMin, Is.GreaterThanOrEqualTo(status.worldBound.yMax + 7));
                     var scroll = root.Q<ScrollView>("bigbang_form");
                     Assert.That(scroll.contentViewport.resolvedStyle.height, Is.GreaterThan(200), "Pinned text must not starve a small window of its content area.");
+                    foreach (var card in root.Query<BigBangSection>().ToList())
+                        Assert.That(card.Status.worldBound.xMax, Is.LessThanOrEqualTo(card.worldBound.xMax - BigBangEditorTheme.ContentInset + 1), "Every status wraps inside its card, including the real prerequisite messages.");
+                    Assert.That(scroll.horizontalScroller.highValue, Is.LessThanOrEqualTo(1), "Wrapped content must not require horizontal scrolling.");
+                    var steamCopy = root.Q<BigBangSection>("bigbang_steam").Foldout.contentContainer.Children().OfType<Label>().Take(2).ToArray();
+                    Assert.That(steamCopy[1].worldBound.yMin, Is.GreaterThanOrEqualTo(steamCopy[0].worldBound.yMax + 7), "Adjacent instructions retain the shared row gap.");
                     foreach (string id in new[] { "bigbang_install", "bigbang_open", "bigbang_source_pin" })
                     {
                         var control = root.Q(id); scroll.ScrollTo(control);

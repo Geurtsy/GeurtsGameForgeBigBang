@@ -41,7 +41,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _remove = new Button(Confirm) { text = "Uninstall all Forge packages and settings…", name = "bigcrunch_uninstall" }; _remove.style.color = BigBangEditorTheme.Error; actions.Add(_remove);
             _refresh?.Pause(); _refresh = rootVisualElement.schedule.Execute(Refresh).Every(250); Refresh();
         }
-        private static Label Label(string text, string css = null) { var label = new Label(text); label.enableRichText = false; label.selection.isSelectable = true; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0; if (css != null) label.AddToClassList(css); return label; }
+        private static Label Label(string text, string css = null) { var label = new Label(text); label.enableRichText = false; label.selection.isSelectable = true; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0; label.style.minWidth = 0; label.style.marginBottom = BigBangEditorTheme.RowGap; if (css != null) label.AddToClassList(css); return label; }
         private void Confirm()
         {
             var controller = BigCrunchService.Controller; if (controller?.CanRemove != true) return;

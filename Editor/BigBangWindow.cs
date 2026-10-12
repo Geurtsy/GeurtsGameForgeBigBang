@@ -136,6 +136,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static Label Text(string text, string style = null)
         {
             var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0;
+            label.style.minWidth = 0; label.style.marginBottom = BigBangEditorTheme.RowGap;
             label.selection.isSelectable = true;
             label.tabIndex = -1;
             if (style != null) label.AddToClassList(style);

@@ -2,19 +2,54 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.8.5",
+  "sourceFingerprint": "5b225461d6b29ef703081681065a5a77e533e022ea6c15c14b956e77e29037b1",
+  "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized C# hashes; Toolkit USS separately compared with the exact installed Git candidate.",
+  "testedCandidateCommit": "5b0933ad3b0d30e564197a56726d59bc67cf53fc",
   "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-12T05:04:04.2696556Z",
   "publicationReady": false,
-  "passed": 0,
+  "passed": 146,
   "failed": 0,
   "skipped": 0,
-  "examplesCompiled": false,
-  "scope": "Spacious Editor layout candidate. Compilation, rendered layout and release acceptance are pending.",
-  "unverified": [
-    "Current candidate compilation and Editor behavior.",
-    "Normal/narrow, host-skin and display-scale native appearance."
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs"
   ],
+  "conditionalChecks": [],
+  "scope": "Owner Editor suite, focused native layout tests and unchanged literal supported examples in an isolated official HTTPS Git fixture. Native desktop acceptance is recorded separately.",
   "commandmentsBaseline": {
-    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf",
-    "version": "0.60.0"
+    "version": "0.60.0",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf"
+  },
+  "runs": [
+    {
+      "resultFile": "Documentation~/Validation/Spacing085/EditorResults.json",
+      "kind": "final_editor",
+      "failed": 0,
+      "skipped": 0,
+      "passed": 146,
+      "scope": "One final owner suite. Earlier attempts and repeated checks are not counted as extra tests."
+    }
+  ],
+  "sourceComparison": "Documentation~/Validation/Spacing085/SourceVerification.json",
+  "integrationRecipes": [],
+  "nativeVisualAcceptance": "Pending administrator-notice confirmation and actual normal/narrow, light/dark, normal/high scale review.",
+  "unverified": [
+    "Native desktop appearance and injected interaction acceptance are pending; passing layout assertions alone do not certify rendered conformance.",
+    "Other optional brick screens have not received a complete individual native audit.",
+    "Physical input hardware, runtime/player presentation and non-Windows platforms are outside this Editor spacing change."
+  ],
+  "bigBangDependencyExempt": true,
+  "validationDependencies": {
+    "scope": "Independent fixture contains only BigBang, built-in modules and the Test Framework.",
+    "licensedVendorsInstalled": false,
+    "godInstalled": false,
+    "independentFixture": true,
+    "staleOdinDefine": "Verified through the actual Editor compiler response using Unity-authored fixture symbols; compile exited 0 and original symbols restored."
+  },
+  "generatedTheme": {
+    "scope": "Generator-produced dependency-free C# and complete USS; parity checked by the owner source tool.",
+    "canonicalGodCommit": "76b3a58baf756bfaca4fef25868e48409cf5b683"
   }
 }

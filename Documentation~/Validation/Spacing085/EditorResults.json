@@ -1,0 +1,18 @@
+{
+  "owner": "BigBang",
+  "passed": 146,
+  "failed": 0,
+  "skipped": 0,
+  "gitSource": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#5b0933ad3b0d30e564197a56726d59bc67cf53fc",
+  "source": "git",
+  "commit": "5b0933ad3b0d30e564197a56726d59bc67cf53fc",
+  "resultPath": "C:\\Dev\\UI\\BBFinalEditor.xml",
+  "resultSha256": "0f1af72a6ac32b19dbcba8226e6225aa1f34e30154a4e9c1d0192526b6bde85a",
+  "skips": [],
+  "newLayoutChecks": [
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.SmallWindowReservesWrappedStatusAndKeepsContextualActionsReachable",
+      "result": "Passed"
+    }
+  ]
+}

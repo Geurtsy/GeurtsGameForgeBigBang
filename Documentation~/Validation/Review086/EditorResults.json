@@ -1,0 +1,15 @@
+{
+  "Owner": "BB",
+  "Commit": "4b9be902def426cd938630c2d141a094d02172a6",
+  "Passed": 147,
+  "Failed": 0,
+  "Skipped": 0,
+  "ResultSha256": "88676cde2b1d6609c6ccfe08d4e6ad67b70bf3e89015ba7a5008894108635f79",
+  "ConditionalChecks": [],
+  "ResponsiveChecks": [
+    {
+      "name": "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.PreclassifiedRootReflowsAndPreservesValuesAfterRepeatedThemeAttachment",
+      "result": "Passed"
+    }
+  ]
+}

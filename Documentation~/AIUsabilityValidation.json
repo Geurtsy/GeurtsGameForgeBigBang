@@ -2,6 +2,170 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.8.6",
-  "publicationReady": false,
-  "scope": "Candidate awaiting owner tests, exact installed source verification and native desktop acceptance."
+  "sourceFingerprint": "809359b9040e9b6eb7875a01bb708c7381b255eaa5c2d19bcfe25ff8fff777f8",
+  "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized C# hashes; Toolkit USS independently matched to the exact installed Git candidate.",
+  "testedCandidateCommit": "4b9be902def426cd938630c2d141a094d02172a6",
+  "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-12T11:16:48.1446214Z",
+  "publicationReady": true,
+  "passed": 147,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs"
+  ],
+  "conditionalChecks": [],
+  "scope": "Owning Editor suite and unchanged literal examples resolved from exact private Git commits. God additionally runs the private failing-before/passing-after regression probe. Native desktop acceptance is separately scoped.",
+  "commandmentsBaseline": {
+    "version": "0.61.2",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "scope": "Normative source read for this review; the private fixture retains its earlier installed foundation snapshot.",
+    "commit": "4e17303e4f557bfaccf12a9bce7e6bb294a00a0e"
+  },
+  "runs": [
+    {
+      "kind": "final_editor",
+      "failed": 0,
+      "passed": 147,
+      "scope": "One final owner run. Before-fix negative checks and repeats are not added to this count.",
+      "skipped": 0,
+      "resultFile": "Documentation~/Validation/Review086/EditorResults.json"
+    }
+  ],
+  "sourceComparison": "Documentation~/Validation/Review086/SourceVerification.json",
+  "integrationRecipes": [],
+  "nativeVisualAcceptance": {
+    "status": "ACCEPTED",
+    "unityVersion": "6000.6.3f1",
+    "testedCandidateCommit": "4b9be902def426cd938630c2d141a094d02172a6",
+    "recordedUtc": "2026-10-12T11:16:48.1379402Z",
+    "scope": "Targeted preclassified-root responsive theme regression in native docked Editor views on this Windows machine.",
+    "reviewed": [
+      "Light host at actual 100% and dark host at actual 150% scaling.",
+      "Mouse resizing in both directions, real keyboard edits and repeated native button-driven theme attachment.",
+      "Labels and inputs remain separate and edits retained within each environment."
+    ],
+    "captures": [
+      {
+        "name": "BB-Light100-Wide",
+        "image": "Documentation~/Validation/Review086/Native/BB-Light100-Wide.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Light100-Wide.json",
+        "sha256": "09751c87b84b65f1168cbd5e61dde6e5199a8662677342daeecc2e406246eca6",
+        "rootWidth": 733.0,
+        "compact": false,
+        "pixelsPerPoint": 1.0,
+        "lightSkin": true,
+        "value": "Retained native BigBang edit at 100",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      },
+      {
+        "name": "BB-Light100-Narrow",
+        "image": "Documentation~/Validation/Review086/Native/BB-Light100-Narrow.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Light100-Narrow.json",
+        "sha256": "889030e8d71e7e309de854077e37b4c728ba7fa25f48ff50b24505e59c354e67",
+        "rootWidth": 455.0,
+        "compact": true,
+        "pixelsPerPoint": 1.0,
+        "lightSkin": true,
+        "value": "Retained native BigBang edit at 100",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      },
+      {
+        "name": "BB-Light100-WideRestored",
+        "image": "Documentation~/Validation/Review086/Native/BB-Light100-WideRestored.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Light100-WideRestored.json",
+        "sha256": "50195cbc46420fcfeb7c948f78b74eb9e642611510426703c587df124e7005d6",
+        "rootWidth": 732.0,
+        "compact": false,
+        "pixelsPerPoint": 1.0,
+        "lightSkin": true,
+        "value": "Retained native BigBang edit at 100",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      },
+      {
+        "name": "BB-Dark150-Wide",
+        "image": "Documentation~/Validation/Review086/Native/BB-Dark150-Wide.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Dark150-Wide.json",
+        "sha256": "42cd66098b0bb2bf277ed41ed08f6bc633de7410981e9bbbbd143f98b0486f10",
+        "rootWidth": 732.6666870117188,
+        "compact": false,
+        "pixelsPerPoint": 1.5,
+        "lightSkin": false,
+        "value": "Retained native BigBang edit",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      },
+      {
+        "name": "BB-Dark150-Narrow",
+        "image": "Documentation~/Validation/Review086/Native/BB-Dark150-Narrow.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Dark150-Narrow.json",
+        "sha256": "c5091e13a68928a3dec24c32bff391e0c7947afb1cddaacd4e7a660516d3d186",
+        "rootWidth": 458.0,
+        "compact": true,
+        "pixelsPerPoint": 1.5,
+        "lightSkin": false,
+        "value": "Retained native BigBang edit",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      },
+      {
+        "name": "BB-Dark150-WideRestored",
+        "image": "Documentation~/Validation/Review086/Native/BB-Dark150-WideRestored.jpg",
+        "layout": "Documentation~/Validation/Review086/Native/BB-Dark150-WideRestored.json",
+        "sha256": "ff6e2d33e973852110acb9cf20e75895aaea20ba08cb1d8b399c02ebdfc74abf",
+        "rootWidth": 732.6666870117188,
+        "compact": false,
+        "pixelsPerPoint": 1.5,
+        "lightSkin": false,
+        "value": "Retained native BigBang edit",
+        "themeApplications": 3,
+        "stylesheetsIncludingHost": 2
+      }
+    ],
+    "environmentPreparation": "High scale and original appearance configured through the supported Unity EditorPrefs API in a guarded private fixture; actual scale and final Preferences readback inspected on the desktop.",
+    "preferencesReadback": {
+      "initial": {
+        "skin": "Light",
+        "defaultDesktopScaling": true,
+        "scale": 100,
+        "interactionMode": "Default",
+        "showAllWindowsInTaskbar": false
+      },
+      "restored": {
+        "skin": "Light",
+        "defaultDesktopScaling": true,
+        "scale": 100,
+        "interactionMode": "Default",
+        "showAllWindowsInTaskbar": false
+      },
+      "verification": "Native Preferences screenshots and actual pixelsPerPoint=1.0 after restart",
+      "liveProjectModified": false
+    },
+    "unverified": [
+      "The scoped regression view exercises the actual owning theme. This is not a renewed individual native audit of every optional brick or core window.",
+      "Skin/scaling restarts recreate the private view; retained-edit assertions apply to resize and repeated attachment within each environment.",
+      "Runtime/player UI, physical input hardware and non-Windows platforms are outside this Editor patch."
+    ]
+  },
+  "releaseGateTests": "Documentation~/Validation/Review086/ReleaseGateTests.json",
+  "regressionBefore": "Documentation~/Validation/Review086/RegressionBefore.json",
+  "unverified": [
+    "The scoped regression view exercises the actual owning theme. This is not a renewed individual native audit of every optional brick or core window.",
+    "Skin/scaling restarts recreate the private view; retained-edit assertions apply to resize and repeated attachment within each environment.",
+    "Runtime/player UI, physical input hardware and non-Windows platforms are outside this Editor patch."
+  ],
+  "validationDependencies": {
+    "independentCompile": "Documentation~/Validation/Review086/IndependentCompile.json",
+    "godInstalled": false,
+    "licensedVendorsInstalled": false,
+    "staleOdinDefine": "Confirmed in the real Editor compiler response; original symbols restored."
+  },
+  "generatedTheme": {
+    "canonicalGodCommit": "e826284337e729fcbafee45d8d1a6b5f626e8095",
+    "scope": "Regenerated canonical dependency-free C# and full USS; source parity checked."
+  }
 }

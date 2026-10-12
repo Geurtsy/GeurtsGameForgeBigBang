@@ -1,0 +1,10 @@
+{
+  "package": "com.geurts.gameforge.bigbang",
+  "commit": "4b9be902def426cd938630c2d141a094d02172a6",
+  "source": "git",
+  "url": "git+file:///C:/Dev/Review/BB.git#4b9be902def426cd938630c2d141a094d02172a6",
+  "filesCompared": 27,
+  "differences": [],
+  "normalization": "CRLF to LF only",
+  "cachedPackage": "C:\\Dev\\BBTest\\Library\\PackageCache\\com.geurts.gameforge.bigbang@4b9be902def4"
+}

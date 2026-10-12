@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "valid release",
+    "reject $10.8.6",
+    "reject Release 0.8.6. No heading."
+  ],
+  "failed": 0,
+  "passed": 3
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.6 — 2026-10-12
+
+- Regenerate the independent canonical theme with resize handling for already classified roots and repeated attachment.
+- Add rendered wide/narrow reflow and value-preservation coverage without God or vendor assemblies.
+- Reject missing or damaged current guide headings at the release gate.
+
+## 0.8.5 — 2026-10-12
+
+- Keep BigBang and BigCrunch content and actions reachable in one scrolling area with the canonical spacious rhythm.
+- Regenerate from God's spacing theme while retaining independent installer ownership and compilation.
+
 ## 0.8.4 — 2026-10-11
 
 Regenerate the dependency-free theme from God 0.38.4, preserving native-control contrast in both host skins and canonical spacing parity. Installer actions and foundation targets are unchanged.

@@ -1,6 +1,6 @@
 # AI usability in Geurts Game Forge BigBang
 
-Release 0.8.5. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
+Release 0.8.6. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
 
 This independent package declares metadata without acquiring a God dependency. Its existing owner APIs remain authoritative; God automation operations are not advertised.
 
@@ -42,7 +42,7 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.5"
+  "packageVersion": "0.8.6"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

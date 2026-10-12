@@ -1,5 +1,5 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
-// Generated dependency-free UI Toolkit subset. Source God commit: 31b04e30b8f8ea59d73c532a337dc32ac44ee91f. Regenerate with Tools~/SyncEditorTheme.ps1.
+// Generated dependency-free UI Toolkit subset. Source God commit: e826284337e729fcbafee45d8d1a6b5f626e8095. Regenerate with Tools~/SyncEditorTheme.ps1.
 using System;
 using UnityEditor;
 using UnityEngine;
@@ -78,10 +78,10 @@ namespace Geurts.GameForge.BigBang.Editor
         public static void ApplyToolkit(VisualElement root)
         {
             if (root == null) throw new ArgumentNullException(nameof(root));
-            bool attached = root.ClassListContains(RootClass);
             root.AddToClassList(RootClass);
             root.AddToClassList("forge-spacious");
-            if (!attached) root.RegisterCallback<GeometryChangedEvent>(UpdateToolkitWidth);
+            // A preclassified root still needs resize handling; Unity ignores duplicate registrations.
+            root.RegisterCallback<GeometryChangedEvent>(UpdateToolkitWidth);
             root.EnableInClassList("forge-compact", root.resolvedStyle.width > 0 && root.resolvedStyle.width < CompactWidth);
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(StyleSheetPath);
             if (sheet != null && !root.styleSheets.Contains(sheet)) root.styleSheets.Add(sheet);

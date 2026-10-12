@@ -15,6 +15,49 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
 {
     internal sealed class BigBangAppearanceTests
     {
+        private sealed class PreclassifiedLayoutWindow : EditorWindow
+        {
+            internal TextField Field;
+            internal Button Following;
+
+            public void CreateGUI()
+            {
+                rootVisualElement.AddToClassList(BigBangEditorTheme.RootClass);
+                BigBangEditorTheme.ApplyToolkit(rootVisualElement);
+                BigBangEditorTheme.ApplyToolkit(rootVisualElement);
+                Field = new TextField("A descriptive configuration label") { value = "Retained authoring value" };
+                Following = new Button { text = "The next action remains reachable" };
+                rootVisualElement.Add(Field);
+                rootVisualElement.Add(Following);
+            }
+        }
+
+        /// <summary>Checks preclassified roots reflow and retain values with the independent generated theme.</summary>
+        /// <returns>The rendered Editor validation routine.</returns>
+        [UnityTest]
+        public IEnumerator PreclassifiedRootReflowsAndPreservesValuesAfterRepeatedThemeAttachment()
+        {
+            var window = ScriptableObject.CreateInstance<PreclassifiedLayoutWindow>();
+            window.Show();
+            try
+            {
+                foreach (float width in new[] { 1000f, 360f, 1000f })
+                {
+                    window.position = new Rect(40, 40, width, 500);
+                    for (int frame = 0; frame < 8; frame++) yield return null;
+                    var input = window.Field.Q(className: "unity-text-field__input");
+                    Assert.That(window.Field.value, Is.EqualTo("Retained authoring value"));
+                    Assert.That(window.Following.worldBound.yMin, Is.GreaterThanOrEqualTo(window.Field.worldBound.yMax + 7));
+                    if (width < BigBangEditorTheme.CompactWidth)
+                        Assert.That(window.Field.labelElement.worldBound.yMax, Is.LessThanOrEqualTo(input.worldBound.yMin - 7));
+                    else
+                        Assert.That(input.worldBound.yMin, Is.LessThan(window.Field.labelElement.worldBound.yMax), "Wide rows must recover their horizontal layout.");
+                    LogAssert.NoUnexpectedReceived();
+                }
+            }
+            finally { window.Close(); }
+        }
+
         [Test] public void StepColorsSeparateLibraryAvailabilitySteamAndCompilationWithoutRequests()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();

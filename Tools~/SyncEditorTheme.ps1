@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
-$sourceCommit = '7c7ab3e4ccb20f98940b2ef4ef692fe91c06efe4'
+$sourceCommit = '76b3a58baf756bfaca4fef25868e48409cf5b683'
 $resolved = (git -C $GodRoot rev-parse $sourceCommit).Trim()
 if ($LASTEXITCODE -ne 0 -or $resolved -ne $sourceCommit) { throw 'Select the exact God 0.39.1 theme source commit.' }
 $dirty = git -C $GodRoot status --porcelain -- Editor/ForgeEditorTheme.cs Editor/ForgeEditorTheme.uss

@@ -5,6 +5,7 @@
 - Regenerate the independent canonical theme with resize handling for already classified roots and repeated attachment.
 - Add rendered wide/narrow reflow and value-preservation coverage without God or vendor assemblies.
 - Reject missing or damaged current guide headings at the release gate.
+- Prepare deterministic source archives through an owner-bound hosted workflow before immutable publication.
 
 ## 0.8.5 — 2026-10-12
 

@@ -23,6 +23,8 @@ namespace Geurts.GameForge.BigBang.Editor
         private FoundationBridge _foundation;
         private Label _foundationStatus;
         private Label _steam, _steamOperation, _steamReason;
+        private Label _cancelReason;
+        private VisualElement _errorRow;
         private Button _steamAdd, _steamCheck, _steamCancel;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
@@ -65,7 +67,12 @@ namespace Geurts.GameForge.BigBang.Editor
             _details = Text(""); _details.name = "bigbang_operation_message"; header.Add(_details);
             var actions = new VisualElement { name = "bigbang_operation_controls" }; actions.AddToClassList("forge-card"); scroll.Add(actions);
             _cancel = ActionButton(actions, "Stop undispatched verification", () => BigBangService.Controller.Cancel()); _cancel.name = "bigbang_cancel";
-            _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error; actions.Add(_actionError);
+            _cancelReason = Text(""); _cancelReason.name = "bigbang_cancel_reason"; actions.Add(_cancelReason);
+            _errorRow = new VisualElement(); _errorRow.style.flexDirection = FlexDirection.Row; _errorRow.style.flexShrink = 0; actions.Add(_errorRow);
+            var errorIcon = new Image { image = EditorGUIUtility.IconContent("console.erroricon.sml").image, name = "bigbang_action_error_icon" };
+            errorIcon.style.width = errorIcon.style.height = 16; errorIcon.style.flexShrink = 0; errorIcon.style.marginRight = BigBangEditorTheme.RowGap; _errorRow.Add(errorIcon);
+            _actionError = Text(""); _actionError.name = "bigbang_action_error"; _actionError.style.color = BigBangEditorTheme.Error;
+            _actionError.style.flexShrink = 1; _actionError.style.minWidth = 0; _errorRow.Add(_actionError); _errorRow.style.display = DisplayStyle.None;
 
             var help = new Foldout { text = "Help", value = false, name = "bigbang_help" };
             help.Add(Text("BigBang is an independent installer. Odin Inspector, Quantum Console and the Steam API through Steamworks.NET are mandatory. Follow steps 1–3 to install and verify them, step 4 to get the latest released God source, step 5 to install God and step 6 to continue. An existing God installation is preserved, but Steam API verification is also required for BigBang's handoff. Local verification requires no Steam client, account or game App ID. Opening Help stays offline and changes nothing."));
@@ -197,9 +204,15 @@ namespace Geurts.GameForge.BigBang.Editor
             _openReason.text = idle ? controller.OpenReason : busy;
             _cancel.SetEnabled(controller.Active && (record.requestCompleted || record.stage == INSTALL_STAGE.CHECKING));
             _cancel.style.display = controller.Active ? DisplayStyle.Flex : DisplayStyle.None;
+            _cancelReason.text = controller.ResolvingRelease ? "Wait for the Git source check to return. This view does not expose cancellation for that lookup." :
+                record.dispatched && !record.requestCompleted ? "The dispatched Unity package request cannot be cancelled. It continues if this window closes." : "This check has no cancellable work at its current stage. Wait for it to return.";
+            _cancelReason.style.display = controller.Active && !_cancel.enabledSelf ? DisplayStyle.Flex : DisplayStyle.None;
             _handoff.text = record.handoffError ?? "";
             _actionError.text = !string.IsNullOrEmpty(_localError) ? _localError : controller.StorageError ?? "";
             _actionError.style.display = string.IsNullOrEmpty(_actionError.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            _errorRow.style.display = _actionError.style.display;
+            Color operationBorder = string.IsNullOrEmpty(_actionError.text) ? BigBangEditorTheme.Border : BigBangEditorTheme.Error;
+            _cancel.parent.style.borderTopColor = _cancel.parent.style.borderRightColor = _cancel.parent.style.borderBottomColor = _cancel.parent.style.borderLeftColor = operationBorder;
             _cancel.parent.style.display = controller.Active || !string.IsNullOrEmpty(_actionError.text) ? DisplayStyle.Flex : DisplayStyle.None;
             RefreshSteps(controller);
         }

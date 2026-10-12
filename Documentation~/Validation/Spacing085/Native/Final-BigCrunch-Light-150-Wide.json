@@ -1,0 +1,47 @@
+{
+  "command": "size:600,500",
+  "unity": "6000.6.3f1",
+  "window": "Spacing QA · bigcrunch",
+  "focus": "",
+  "dark": false,
+  "docked": false,
+  "pixelsPerPoint": 1.5,
+  "width": 600,
+  "height": 500,
+  "labels": [
+    "Geurts Game Forge | (x:28.00, y:50.00, width:535.33, height:12.67)",
+    "BigCrunch | (x:28.00, y:70.67, width:535.33, height:32.00)",
+    "Uninstall all Forge packages, including BigBang. Review first, then confirm. | (x:28.00, y:110.67, width:535.33, height:14.67)",
+    "Action required: Destructive operation. Preview and review the exact package list before confirming. | (x:52.00, y:184.67, width:509.33, height:29.33)",
+    "1. Review what will be removed | (x:48.00, y:227.33, width:510.00, height:16.00)",
+    "Targets: installed packages in the com.geurts.gameforge namespace and only their own ProjectSettings/GeurtsGameForge/<package-id>.json files. BigBang itself will be removed. Embedded/local source folders block automatic removal. | (x:43.33, y:263.33, width:518.00, height:44.00)",
+    "Preserved: game scenes, assets, scripts, build profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries. Game scripts that reference Forge may stop compiling after uninstall; existing scene/prefab references may need your manual cleanup. | (x:43.33, y:315.33, width:518.00, height:58.67)",
+    "Package list: not checked or no Forge packages found. | (x:43.33, y:382.00, width:518.00, height:14.67)",
+    "Registry packages and Unity modules retain their installed versions through exact package-manifest entries written only after confirmation. Indirect dependencies may become direct entries. Existing Git/local source entries remain unchanged. | (x:43.33, y:404.67, width:518.00, height:44.00)",
+    "Retained version entries: none reviewed. | (x:43.33, y:456.67, width:518.00, height:14.67)",
+    "The result is saved in Library/GeurtsGameForgeBigBang/bigcrunch.json before BigBang closes. Distributed player saves are untouched. An active Unity request continues even when this window closes. | (x:43.33, y:479.33, width:518.00, height:44.00)",
+    "IDLE: Select Preview removal. Opening BigCrunch changes nothing. | (x:25.33, y:598.67, width:536.67, height:14.67)",
+    " | (x:25.33, y:621.33, width:536.67, height:0.00)"
+  ],
+  "buttons": [
+    "Preview removal | True | (x:25.33, y:629.33, width:536.67, height:32.00)",
+    "Uninstall all Forge packages and settings… | False | (x:25.33, y:669.33, width:536.67, height:32.00)"
+  ],
+  "values": [],
+  "packageSource": {
+    "version": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#31c68098cca99ad83c20544d35cffefa404bc0a2",
+    "depth": 0,
+    "source": "git",
+    "dependencies": {
+      "com.unity.modules.uielements": "1.0.0",
+      "com.unity.modules.jsonserialize": "1.0.0",
+      "com.unity.modules.imgui": "1.0.0"
+    },
+    "hash": "31c68098cca99ad83c20544d35cffefa404bc0a2"
+  },
+  "recordedUtc": "2026-10-12T06:54:28.570Z",
+  "screenshot": {
+    "width": 902,
+    "height": 821
+  }
+}

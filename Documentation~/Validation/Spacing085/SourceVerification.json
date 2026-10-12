@@ -1,9 +1,9 @@
 {
   "package": "com.geurts.gameforge.bigbang",
-  "commit": "9baa3104597540a51e923c5b943a5c1466dc560c",
+  "commit": "32bd208c1c873229cd80d1d5c5ad7d7465dd01b1",
   "source": "git",
   "filesCompared": 27,
   "differences": [],
   "normalization": "CRLF to LF only",
-  "cachedPackage": "C:\\Dev\\BBTest\\Library\\PackageCache\\com.geurts.gameforge.bigbang@9baa31045975"
+  "cachedPackage": "C:\\Dev\\BBTest\\Library\\PackageCache\\com.geurts.gameforge.bigbang@32bd208c1c87"
 }

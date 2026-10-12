@@ -2,12 +2,12 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.8.5",
-  "sourceFingerprint": "3becb9fde72d8ac921f3a7fb762f99333c0a146549db44718d2500d36bb6c874",
+  "sourceFingerprint": "015208fd9f9a7bda63d9f64dd9b99131e346a15524dda7267383ed327b7fb126",
   "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized C# hashes; Toolkit USS separately compared with the exact installed Git candidate.",
-  "testedCandidateCommit": "9baa3104597540a51e923c5b943a5c1466dc560c",
+  "testedCandidateCommit": "32bd208c1c873229cd80d1d5c5ad7d7465dd01b1",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-12T05:22:45.0745257Z",
-  "publicationReady": false,
+  "recordedUtc": "2026-10-12T07:45:05.6891194Z",
+  "publicationReady": true,
   "passed": 146,
   "failed": 0,
   "skipped": 0,
@@ -18,38 +18,193 @@
   "conditionalChecks": [],
   "scope": "Owner Editor suite, focused native layout tests and unchanged literal supported examples in an isolated official HTTPS Git fixture. Native desktop acceptance is recorded separately.",
   "commandmentsBaseline": {
+    "version": "0.60.0",
     "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
-    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf",
-    "version": "0.60.0"
+    "commit": "92d2e08af33fa5f5e23b2b98199f15adf8d1a2cf"
   },
   "runs": [
     {
       "passed": 146,
       "scope": "One final owner suite. Earlier attempts and repeated checks are not counted as extra tests.",
+      "failed": 0,
       "skipped": 0,
-      "kind": "final_editor",
       "resultFile": "Documentation~/Validation/Spacing085/EditorResults.json",
-      "failed": 0
+      "kind": "final_editor"
     }
   ],
   "sourceComparison": "Documentation~/Validation/Spacing085/SourceVerification.json",
   "integrationRecipes": [],
-  "nativeVisualAcceptance": "Pending administrator-notice confirmation and actual normal/narrow, light/dark, normal/high scale review.",
+  "nativeVisualAcceptance": {
+    "status": "ACCEPTED",
+    "unityVersion": "6000.6.3f1",
+    "recordedUtc": "2026-10-12T07:45:04.4802048Z",
+    "scope": "Windows core owner UI spacing and shared authoring presentation in isolated official Git fixtures.",
+    "reviewed": [
+      "Supported normal/narrow sizes; wrapped text remains separate from following controls.",
+      "Expanded/collapsed Help and setup sections; scrolling retains contextual actions.",
+      "Dark host at 100% and light host at actual 150% scaling; detailed environments are recorded per capture.",
+      "Floating and docked owner views; native mouse wheel/foldout interaction and keyboard Space toggle.",
+      "Independent BigBang/BigCrunch without God or licensed vendor assemblies; disabled reasons and collapsed-step actions remain reachable."
+    ],
+    "captures": [
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Docked.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigBang-Dark-100-Docked",
+        "height": 521,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Docked.png",
+        "docked": true,
+        "dark": true,
+        "width": 302,
+        "sha256": "22a258cf43ee367e43c430254154221d24805267b68c78a824af7480992d6889",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Narrow.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigBang-Dark-100-Narrow",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Narrow.png",
+        "docked": false,
+        "dark": true,
+        "width": 360,
+        "sha256": "632e719eecd722aa6e3f4f10a88a4770f4d57dec69a16584d29bfb10503e2b76",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-CollapsedActions.json",
+        "git": "32bd208c1c873229cd80d1d5c5ad7d7465dd01b1",
+        "name": "Final-BigBang-Dark-100-Restored-CollapsedActions",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-CollapsedActions.png",
+        "docked": false,
+        "dark": true,
+        "width": 360,
+        "sha256": "a1c33960a831e9ea8fe1037118199c38985c493cef2d2c88d6964895702df040",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-Narrow.json",
+        "git": "32bd208c1c873229cd80d1d5c5ad7d7465dd01b1",
+        "name": "Final-BigBang-Dark-100-Restored-Narrow",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-Narrow.png",
+        "docked": false,
+        "dark": true,
+        "width": 360,
+        "sha256": "632e719eecd722aa6e3f4f10a88a4770f4d57dec69a16584d29bfb10503e2b76",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-Wide.json",
+        "git": "32bd208c1c873229cd80d1d5c5ad7d7465dd01b1",
+        "name": "Final-BigBang-Dark-100-Restored-Wide",
+        "height": 760,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Restored-Wide.png",
+        "docked": false,
+        "dark": true,
+        "width": 1000,
+        "sha256": "8b4ebb18ac9cc6f8bba05d583e3500c10b6ee3877adc7ddfbeb10ec2ef62c78a",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Wide.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigBang-Dark-100-Wide",
+        "height": 760,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Dark-100-Wide.png",
+        "docked": false,
+        "dark": true,
+        "width": 1000,
+        "sha256": "b6c06a7fda1e199de241ef385e5ff818a66afc882702df5f9d609548d8431577",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Light-150-CollapsedActions.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigBang-Light-150-CollapsedActions",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Light-150-CollapsedActions.png",
+        "docked": false,
+        "dark": false,
+        "width": 360,
+        "sha256": "28ce6a37694247b7ca6faa62c0b09a4bca26b63d8309b521aa3ab3cc4b656259",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1.5
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Light-150-Narrow.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigBang-Light-150-Narrow",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigBang-Light-150-Narrow.png",
+        "docked": false,
+        "dark": false,
+        "width": 360,
+        "sha256": "8ede77684524ac00f611d28a478c78cd3f1701e22a624269c39c47775b721870",
+        "surface": "Spacing QA · bigbang",
+        "pixelsPerPoint": 1.5
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigCrunch-Light-150-Narrow-Actions.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigCrunch-Light-150-Narrow-Actions",
+        "height": 300,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigCrunch-Light-150-Narrow-Actions.png",
+        "docked": false,
+        "dark": false,
+        "width": 360,
+        "sha256": "6675fe06bb6553e4f07f329bf5642169b117b07ce6ed4720dda4cbe5467c906c",
+        "surface": "Spacing QA · bigcrunch",
+        "pixelsPerPoint": 1.5
+      },
+      {
+        "layout": "Documentation~/Validation/Spacing085/Native/Final-BigCrunch-Light-150-Wide.json",
+        "git": "31c68098cca99ad83c20544d35cffefa404bc0a2",
+        "name": "Final-BigCrunch-Light-150-Wide",
+        "height": 500,
+        "image": "Documentation~/Validation/Spacing085/Native/Final-BigCrunch-Light-150-Wide.png",
+        "docked": false,
+        "dark": false,
+        "width": 600,
+        "sha256": "53720e7e6bbc545b4c3e4db817557d3b4f59d6575982af3855cf48f0580414a1",
+        "surface": "Spacing QA · bigcrunch",
+        "pixelsPerPoint": 1.5
+      }
+    ],
+    "sourceProvenance": "Captures retain their actual Git candidate. Final source comparisons bind Editor/Runtime C# and USS to the tested official Git packages. Subsequent BB regeneration changes only the canonical source comment; God high-DPI/native-list scope changes are separately rechecked in the final source.",
+    "displayPreferencesRestored": {
+      "theme": "Dark",
+      "liveUnityProjectChanged": false,
+      "scaling": "Default desktop setting"
+    },
+    "unverified": [
+      "This is a scoped core UI review; every optional brick, runtime/player UI and non-Windows platform has not received an individual native audit.",
+      "The complete Cartesian product of every surface, size, dock, skin and scale was not repeated; actual combinations are listed in the captures.",
+      "Physical input hardware and actual package/network failure timing are outside this appearance acceptance; synthetic long failure presentation is identified as a fixture."
+    ]
+  },
   "unverified": [
-    "Native desktop appearance and injected interaction acceptance are pending; passing layout assertions alone do not certify rendered conformance.",
-    "Other optional brick screens have not received a complete individual native audit.",
-    "Physical input hardware, runtime/player presentation and non-Windows platforms are outside this Editor spacing change."
+    "This is a scoped core UI review; every optional brick, runtime/player UI and non-Windows platform has not received an individual native audit.",
+    "The complete Cartesian product of every surface, size, dock, skin and scale was not repeated; actual combinations are listed in the captures.",
+    "Physical input hardware and actual package/network failure timing are outside this appearance acceptance; synthetic long failure presentation is identified as a fixture."
   ],
   "bigBangDependencyExempt": true,
   "validationDependencies": {
-    "licensedVendorsInstalled": false,
-    "scope": "Independent fixture contains only BigBang, built-in modules and the Test Framework.",
-    "independentFixture": true,
     "godInstalled": false,
-    "staleOdinDefine": "Verified through the actual Editor compiler response using Unity-authored fixture symbols; compile exited 0 and original symbols restored."
+    "independentFixture": true,
+    "staleOdinDefine": "Verified through the actual Editor compiler response using Unity-authored fixture symbols; compile exited 0 and original symbols restored.",
+    "scope": "Independent fixture contains only BigBang, built-in modules and the Test Framework.",
+    "licensedVendorsInstalled": false
   },
   "generatedTheme": {
     "scope": "Generator-produced dependency-free C# and complete USS; parity checked by the owner source tool.",
-    "canonicalGodCommit": "d4bda37eb7685a6a050cde0080b20f8c70413572"
+    "canonicalGodCommit": "31b04e30b8f8ea59d73c532a337dc32ac44ee91f"
   }
 }

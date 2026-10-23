@@ -16,6 +16,7 @@ After the current Commandments entry and manifest, select the row matching the t
 | Verify Steam prerequisites | [Read this section](SteamPreparation.md) |
 | Understand installation ownership | [Read this section](Architecture.md) |
 | Remove Forge with confirmation | [Read this section](GettingStarted.md#bigcrunch-uninstall-forge) |
+| Validate this owner (maintainers) | [Release gate](../Tools~/Validate-Release.ps1) and [recorded evidence](AIUsabilityValidation.json) |
 
 ## Supported operations
 

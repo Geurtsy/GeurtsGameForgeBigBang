@@ -46,18 +46,11 @@ BigBang and BigCrunch use one scrolling content area, including their headers an
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.8"
+  "packageVersion": "0.8.9"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
 
 ## BigCrunch: uninstall Forge
 
-Open **Tools > Geurts Game Forge > BigCrunch**, or use **Open BigCrunch** in BigBang's Help. Select **Preview removal**, review the complete package/settings list, then select **Uninstall all Forge packages and settings**. The confirmation defaults to keeping Forge; Escape cancels. Opening the window and cancelling never uninstall anything.
-
-BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang itself. Unity computes a dry run first. A non-Forge package that still depends on Forge, a change to a retained third-party package, or an embedded/local Forge source blocks removal with an actionable explanation. Re-preview if package inputs change. BigCrunch serializes its native request and blocks BigBang/Steam acquisition while active; other package operations must finish first.
-
-After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
-
-Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.
-Use [practical game integration](Documentation~/GameIntegration.md) for setup, use, failure handling and cleanup.
+Review a fresh removal preview and accept its cancel-default confirmation before uninstalling. Only verified removed packages lose their own settings; game content and third-party libraries remain. Game-owned references may need manual cleanup. See the [complete removal steps and mutation boundary](Documentation~/GettingStarted.md#bigcrunch-uninstall-forge).

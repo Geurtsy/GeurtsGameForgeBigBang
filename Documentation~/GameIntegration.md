@@ -19,7 +19,7 @@ The existing checked [metadata example](../Tools~/Examples/AutomationExample.cs)
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.8",
+  "packageVersion": "0.8.9",
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",

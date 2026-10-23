@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.8.8
+# Getting started with BigBang 0.8.9
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
@@ -70,7 +70,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.8"
+  "packageVersion": "0.8.9"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

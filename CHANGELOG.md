@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.9 - 2026-10-23
+
+- Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
+
 ## 0.8.8 — 2026-10-13
 
 - Reproduce and address Windows error 1175 while replacing BigBang operation state in the open Unity project.

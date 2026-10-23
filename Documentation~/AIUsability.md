@@ -1,10 +1,21 @@
 # AI usability in Geurts Game Forge BigBang
 
-Release 0.8.8. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
+Release 0.8.9. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
 
 This independent package declares metadata without acquiring a God dependency. Its existing owner APIs remain authoritative; God automation operations are not advertised.
 
 `ForgeProjectReport.Capture()` in God reads owned assets and loaded scenes. Pass an explicit target collection to restrict scope. It never opens other scenes, runs deep checks, repairs assets or reads game-design files. Object/property identity remains unknown when it cannot be resolved. Metadata/owner-running observations do not certify runtime behavior.
+
+## Read only for the task
+
+After the current Commandments entry and manifest, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
+
+| Task | Minimum package reading |
+|---|---|
+| Prepare libraries and install God | [Read this section](GettingStarted.md) |
+| Verify Steam prerequisites | [Read this section](SteamPreparation.md) |
+| Understand installation ownership | [Read this section](Architecture.md) |
+| Remove Forge with confirmation | [Read this section](GettingStarted.md#bigcrunch-uninstall-forge) |
 
 ## Supported operations
 
@@ -42,22 +53,15 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.8"
+  "packageVersion": "0.8.9"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
 
 ## BigCrunch: uninstall Forge
 
-Open **Tools > Geurts Game Forge > BigCrunch**, or use **Open BigCrunch** in BigBang's Help. Select **Preview removal**, review the complete package/settings list, then select **Uninstall all Forge packages and settings**. The confirmation defaults to keeping Forge; Escape cancels. Opening the window and cancelling never uninstall anything.
+Removal needs a fresh preview and cancel-default confirmation. It can leave game-owned missing references; no rollback is implied. Follow the [complete BigCrunch workflow](GettingStarted.md#bigcrunch-uninstall-forge).
 
-BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang itself. Unity computes a dry run first. A non-Forge package that still depends on Forge, a change to a retained third-party package, or an embedded/local Forge source blocks removal with an actionable explanation. Re-preview if package inputs change. BigCrunch serializes its native request and blocks BigBang/Steam acquisition while active; other package operations must finish first.
-
-Confirming removal writes exact installed Registry/BuiltIn dependency pins to Packages/manifest.json, preserving their current versions even when God supplied the version constraint. Indirect dependencies may become direct; the same pins are reviewed in the dry run and reused during removal. Existing Git/local source entries are preserved.
-
-After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
-
-Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.
 ## Compliance boundary
 
 BigBang remains exempt from dependency-compliance checks and dependency-driven rework in this delivery. Its independent installer/uninstaller behavior and existing prerequisites are preserved. This package does not write a God module settings payload.

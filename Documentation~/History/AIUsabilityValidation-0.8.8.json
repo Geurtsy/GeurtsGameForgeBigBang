@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.8.8",
+  "sourceFingerprint": "c667379fb1567d4d9bf9f14c010665a01d47db34cdb56acb79c3c64fa4df9d92",
+  "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized owning C# sources, tests and supported examples.",
+  "testedCandidateCommit": "200044f347c06398ef0d80437c0e3df4709ca004",
+  "unityVersion": "6000.6.3f1",
+  "recordedUtc": "2026-10-13T00:27:29.031672+08:00",
+  "publicationReady": true,
+  "passed": 194,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs"
+  ],
+  "integrationRecipes": [],
+  "conditionalChecks": [],
+  "scope": "Independent Git-resolved Editor tests with God, Odin, Quantum Console, Steamworks.NET, Input System and uGUI absent. Native storage reproduction and consumer desktop acceptance are separate.",
+  "runs": [
+    {
+      "editor": "6000.6.3f1",
+      "project": "C:/Dev/OS/Min",
+      "resultXml": "C:\\Dev\\OS\\Evidence\\BigBangEditor600063.xml",
+      "totalPassed": 195,
+      "owningPassed": 194,
+      "privateResponsivePassed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "storageRegressionPassedTests": [
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.LockedCommittedRecordFailsWithoutDeletingOrTruncatingIt",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(True)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(False)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024891)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024864)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147023720)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.PersistentRemoveFailureStopsAndPreservesPreviouslyCommittedIntent",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RepeatedWatchedWritesAndReloadPreserveFrozenDispatchedTargetWithoutRedispatch",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RetryRevalidatesPathsAndStopsWhenGuardChanges",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.TransientRemoveFailureRetainsBothRecordsUntilSuccessfulPromotion"
+      ]
+    },
+    {
+      "editor": "6000.6.5f1",
+      "project": "C:/Dev/BBTest",
+      "resultXml": "C:\\Dev\\OS\\Evidence\\BigBangEditor600065.xml",
+      "totalPassed": 195,
+      "owningPassed": 194,
+      "privateResponsivePassed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "storageRegressionPassedTests": [
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.LockedCommittedRecordFailsWithoutDeletingOrTruncatingIt",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(True)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(False)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024891)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024864)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147023720)",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.PersistentRemoveFailureStopsAndPreservesPreviouslyCommittedIntent",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RepeatedWatchedWritesAndReloadPreserveFrozenDispatchedTargetWithoutRedispatch",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RetryRevalidatesPathsAndStopsWhenGuardChanges",
+        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.TransientRemoveFailureRetainsBothRecordsUntilSuccessfulPromotion"
+      ]
+    }
+  ],
+  "storageReproduction": {
+    "editor": "6000.6.5f1",
+    "evidenceRoot": "C:\\Dev\\OS\\Evidence",
+    "originalError": 1175,
+    "originalRecordsPreserved": true,
+    "boundedRetryProbePassed": 100,
+    "source": "Microsoft ReplaceFileW contract: error 1175 retains both original names.",
+    "reference": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew"
+  },
+  "remainingLimits": [
+    "No native Steam/account/AppID acceptance.",
+    "No runtime/player/backend acceptance renewed by this Editor-only persistence change.",
+    "Other Unity versions and dependency graphs remain unverified.",
+    "The existing private SpacingFixture.cs emitted UAC0005 on 6000.6.5f1; owning package source emitted no compiler diagnostics.",
+    "Physical hardware input and new high-DPI coverage are not certified by injected desktop input."
+  ],
+  "nativeAcceptance": {
+    "editor": "6000.6.5f1",
+    "project": "C:\\Dev\\BBTest",
+    "skin": "Light",
+    "scale": 1.0,
+    "evidenceRoot": "C:\\Dev\\OS\\Evidence",
+    "scope": "Native mouse/scroll checks: two explicit prerequisite actions persist complete state, retain real missing-vendor/wrapper findings and keep installation undispatched. Production-source adoption and live success handoff remain separately verified after publication."
+  }
+}

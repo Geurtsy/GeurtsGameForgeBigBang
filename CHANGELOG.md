@@ -2,6 +2,8 @@
 
 ## 0.8.9 - 2026-10-23
 
+- Centralize the full BigCrunch workflow and retain concise consent/preservation warnings.
+
 - Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
 
 ## 0.8.8 — 2026-10-13

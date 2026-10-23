@@ -1,91 +1,69 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.8",
+  "packageVersion": "0.8.9",
   "sourceFingerprint": "c667379fb1567d4d9bf9f14c010665a01d47db34cdb56acb79c3c64fa4df9d92",
-  "sourceFingerprintAlgorithm": "Owning release gate: sorted normalized owning C# sources, tests and supported examples.",
-  "testedCandidateCommit": "200044f347c06398ef0d80437c0e3df4709ca004",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-13T00:27:29.031672+08:00",
-  "publicationReady": true,
-  "passed": 194,
+  "candidateCommit": "788536a921fd65af691c5ddc028a55650f8ecf28",
+  "testedCandidateCommit": "788536a921fd65af691c5ddc028a55650f8ecf28",
+  "sourceKind": "git",
+  "resolvedPackageHash": "788536a921fd65af691c5ddc028a55650f8ecf28",
+  "testedPackagePins": {
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#2338772f7cf6232a3d40d30a8b37d23c88b6c3aa",
+    "com.geurts.gameforge.angels": "https://github.com/Geurtsy/com.geurts.gameforge.angels.git#83a0c2f0df50b6889a8777343bac2f26e9aeba21",
+    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#788536a921fd65af691c5ddc028a55650f8ecf28",
+    "com.geurts.gameforge.documentation": "https://github.com/Geurtsy/com.geurts.gameforge.commandments.git#05e5ec0ef91e7e41ee0fd7ec262a27f6231510f4",
+    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#5775e713c9b71877f89caf8035d437a49fb3285f",
+    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#300f8a17cf0ed28a4c5c0018933048231bdbdf85",
+    "com.geurts.gameforge.settings": "https://github.com/Geurtsy/com.geurts.gameforge.settings.git#d0d6d44b64e117b45e55193740402461ab482844",
+    "com.geurts.gameforge.sceneloading": "https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#fc5827bbe3f6a652029541319da12d037e5db947",
+    "com.geurts.gameforge.saveload": "https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#89259ddcaf89acda424a4b888af01ec80e3ed5c7",
+    "com.geurts.gameforge.audio": "https://github.com/Geurtsy/com.geurts.gameforge.audio.git#2f3d6af7c694df1eaed01fc500ad077472182625",
+    "com.geurts.gameforge.userinterface": "https://github.com/Geurtsy/com.geurts.gameforge.userinterface.git#c86f1ddbcd372b28090da23086f9980e4416b647",
+    "com.geurts.gameforge.objectpooling": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#3dcefd5c1adffc73ed8a3e7e31c141a8f6f76148",
+    "com.geurts.gameforge.gitflow": "https://github.com/Geurtsy/com.geurts.gameforge.gitflow.git#88abe279dd95b45f4294e7b348a342fdbee74ea3"
+  },
+  "passed": 2,
   "failed": 0,
   "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.BigBang.Tests.FoundationBridgeTests.MissingOrOlderApiExplainsExplicitUpgradeWithoutAcquisition",
+    "Geurts.GameForge.BigBang.Tests.FoundationBridgeTests.UnverifiedGodBlocksFoundationAndDisposeClearsReadiness"
+  ],
   "examplesCompiled": true,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs"
   ],
   "integrationRecipes": [],
-  "conditionalChecks": [],
-  "scope": "Independent Git-resolved Editor tests with God, Odin, Quantum Console, Steamworks.NET, Input System and uGUI absent. Native storage reproduction and consumer desktop acceptance are separate.",
+  "publicationReady": true,
+  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.8.8.json",
+  "scope": "AI reading-efficiency maintenance: all supported examples compiled; ten practical recipes, selected owner lifecycle/preservation checks and all-owner operation parity executed. Package runtime behavior is unchanged apart from version metadata.",
   "runs": [
     {
-      "editor": "6000.6.3f1",
-      "project": "C:/Dev/OS/Min",
-      "resultXml": "C:\\Dev\\OS\\Evidence\\BigBangEditor600063.xml",
-      "totalPassed": 195,
-      "owningPassed": 194,
-      "privateResponsivePassed": 1,
-      "failed": 0,
-      "skipped": 0,
-      "storageRegressionPassedTests": [
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.LockedCommittedRecordFailsWithoutDeletingOrTruncatingIt",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(True)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(False)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024891)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024864)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147023720)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.PersistentRemoveFailureStopsAndPreservesPreviouslyCommittedIntent",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RepeatedWatchedWritesAndReloadPreserveFrozenDispatchedTargetWithoutRedispatch",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RetryRevalidatesPathsAndStopsWhenGuardChanges",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.TransientRemoveFailureRetainsBothRecordsUntilSuccessfulPromotion"
-      ]
+      "file": "recipes-results.xml",
+      "sha256": "eefe7e885911adfa93abe0051f3238ded7370f52066d6b5405abfabf699e230b",
+      "passed": 51,
+      "failed": 2,
+      "skipped": 0
     },
     {
-      "editor": "6000.6.5f1",
-      "project": "C:/Dev/BBTest",
-      "resultXml": "C:\\Dev\\OS\\Evidence\\BigBangEditor600065.xml",
-      "totalPassed": 195,
-      "owningPassed": 194,
-      "privateResponsivePassed": 1,
+      "file": "graphics-results.xml",
+      "sha256": "46167c5cda34a00ea40f689f6ac09fed5d94b9bdb90ab180fd32e8e30d17aacb",
+      "passed": 5,
       "failed": 0,
-      "skipped": 0,
-      "storageRegressionPassedTests": [
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.LockedCommittedRecordFailsWithoutDeletingOrTruncatingIt",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(True)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.MissingRecordAfterFailureDoesNotAuthorizeReplacementRetry(False)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024891)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147024864)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.OtherIoFailuresAreVisibleWithoutRetry(-2147023720)",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.PersistentRemoveFailureStopsAndPreservesPreviouslyCommittedIntent",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RepeatedWatchedWritesAndReloadPreserveFrozenDispatchedTargetWithoutRedispatch",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.RetryRevalidatesPathsAndStopsWhenGuardChanges",
-        "Geurts.GameForge.BigBang.Editor.Tests.OperationStoreTests.TransientRemoveFailureRetainsBothRecordsUntilSuccessfulPromotion"
-      ]
+      "skipped": 0
     }
   ],
-  "storageReproduction": {
-    "editor": "6000.6.5f1",
-    "evidenceRoot": "C:\\Dev\\OS\\Evidence",
-    "originalError": 1175,
-    "originalRecordsPreserved": true,
-    "boundedRetryProbePassed": 100,
-    "source": "Microsoft ReplaceFileW contract: error 1175 retains both original names.",
-    "reference": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew"
+  "resolvedFixtureFailures": {
+    "originalFailed": [
+      "Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests.PrimaryMenuIsTruthfulAndReadOnly",
+      "Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests.SharedSourceRulesAndExplicitCreationPreserveScope"
+    ],
+    "reason": "Initial headless fixture could not create a real Editor view and omitted the legacy test folder. The same unchanged cases passed with graphics and the missing disposable folder; no product assertion was changed."
   },
-  "remainingLimits": [
-    "No native Steam/account/AppID acceptance.",
-    "No runtime/player/backend acceptance renewed by this Editor-only persistence change.",
-    "Other Unity versions and dependency graphs remain unverified.",
-    "The existing private SpacingFixture.cs emitted UAC0005 on 6000.6.5f1; owning package source emitted no compiler diagnostics.",
-    "Physical hardware input and new high-DPI coverage are not certified by injected desktop input."
-  ],
-  "nativeAcceptance": {
-    "editor": "6000.6.5f1",
-    "project": "C:\\Dev\\BBTest",
-    "skin": "Light",
-    "scale": 1.0,
-    "evidenceRoot": "C:\\Dev\\OS\\Evidence",
-    "scope": "Native mouse/scroll checks: two explicit prerequisite actions persist complete state, retain real missing-vendor/wrapper findings and keep installation undispatched. Production-source adoption and live success handoff remain separately verified after publication."
-  }
+  "unverified": [
+    "No new player/backend, native Steam, audio listening, physical input, visual-layout or newer-Editor acceptance is claimed. Prior release evidence retains its original source/environment scope.",
+    "No consumer project or Docs/GameDesign content was modified. Consumer adoption remains manual."
+  ]
 }

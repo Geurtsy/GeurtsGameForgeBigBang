@@ -5,7 +5,9 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    /// <summary>Ordered owned phases of a reviewed initial operation.</summary>
     internal enum GUIDED_SETUP_STAGE { IDLE, REVIEW, PACKAGES, LIBRARIES, GOD, DOCUMENTATION, SCENES, COMPLETE }
+    /// <summary>Written operation states independent of download or installation percentages.</summary>
     internal enum GUIDED_SETUP_STATE { IDLE, REVIEWING, RUNNING, WAITING, STOPPED, FAILED, INTERRUPTED, COMPLETE }
 
     /// <summary>Exact installed package identity retained across a reviewed setup operation.</summary>
@@ -51,6 +53,7 @@ namespace Geurts.GameForge.BigBang.Editor
         string BusyReason { get; }
         bool NativeBusy { get; }
         bool ContentBusy { get; }
+        bool SceneBusy { get; }
         bool ContentFailed { get; }
         string ContentMessage { get; }
         Readiness Inspect(InstallationTarget target);
@@ -59,12 +62,14 @@ namespace Geurts.GameForge.BigBang.Editor
         void CapturePackageFingerprint(GuidedSetupPlan plan);
         void BeginPackages(GuidedSetupPlan plan, string[] additions);
         bool PollPackages(out GuidedNativeResult result);
+        void CancelUndispatchedPackages();
         void ReleasePackages();
         void RequestCompilation();
         bool FoundationReady(out string reason);
         bool BeginDocumentation();
         bool BootstrapReady(out string reason);
         void SetupBootstrap();
+        bool PollBootstrap();
     }
 
     /// <summary>Advances one approved setup without retries, duplicate native dispatch or startup consent.</summary>
@@ -121,14 +126,16 @@ namespace Geurts.GameForge.BigBang.Editor
         internal void Stop()
         {
             Record.stopRequested = true;
-            Set(_host.NativeBusy || _host.ContentBusy ? GUIDED_SETUP_STATE.RUNNING : GUIDED_SETUP_STATE.STOPPED,
-                _host.NativeBusy || _host.ContentBusy ? "Stopping after the active owner finishes. Its dispatched changes cannot be cancelled or rolled back here." : "Setup stopped. Completed changes are retained; no future step will run.");
+            _host.CancelUndispatchedPackages();
+            bool active = _host.NativeBusy || _host.ContentBusy || _host.SceneBusy;
+            Set(active ? GUIDED_SETUP_STATE.RUNNING : GUIDED_SETUP_STATE.STOPPED,
+                active ? "Stopping after the active owner finishes. Its dispatched changes cannot be cancelled or rolled back here." : "Setup stopped. Completed changes are retained; no future step will run.");
         }
 
         /// <summary>Reconciles saved package outcomes explicitly and never repeats an unknown content or scene mutation.</summary>
         internal void Resume()
         {
-            if (!Record.approved || _host.NativeBusy || _host.ContentBusy) return;
+            if (!Record.approved || _host.NativeBusy || _host.ContentBusy || _host.SceneBusy) return;
             if (Record.contentStarted || Record.sceneStarted)
             { Set(GUIDED_SETUP_STATE.FAILED, "The previous content or scene result is unknown. Inspect it in the owning tool, then Start setup for a new review and confirmation. No mutation was repeated."); return; }
             Record.reconciled = true;
@@ -149,7 +156,7 @@ namespace Geurts.GameForge.BigBang.Editor
         /// <summary>Runs at most one stage transition, using native completion and current readiness evidence.</summary>
         internal void Tick()
         {
-            if (_checking || !OwnsOperation && !_host.NativeBusy) return;
+            if (_checking || !OwnsOperation && !_host.NativeBusy && !_host.SceneBusy) return;
             _checking = true;
             try { Advance(); }
             catch (Exception error) { Set(GUIDED_SETUP_STATE.FAILED, "Setup failed: " + error.GetBaseException().Message + " Completed changes are retained. Inspect the result before starting another review."); }
@@ -166,12 +173,18 @@ namespace Geurts.GameForge.BigBang.Editor
                 {
                     Record.nativeCompleted = true; Record.nativeSucceeded = result.success; Record.nativeResult = result.detail;
                     Save();
-                    if (!result.success) { Set(GUIDED_SETUP_STATE.FAILED, "Package preparation failed: " + result.detail); return; }
+                    if (!result.success) { Set(Record.stopRequested ? GUIDED_SETUP_STATE.STOPPED : GUIDED_SETUP_STATE.FAILED, "Package preparation did not complete: " + result.detail); return; }
                     string verification = _host.VerifyPackages(Record.plan, Record.stage == GUIDED_SETUP_STAGE.GOD);
                     if (!string.IsNullOrEmpty(verification)) { Set(GUIDED_SETUP_STATE.FAILED, "Package result needs inspection: " + verification); return; }
                     _host.CapturePackageFingerprint(Record.plan); Save();
                 }
                 finally { _host.ReleasePackages(); }
+            }
+            if (Record.sceneStarted)
+            {
+                if (!_host.PollBootstrap()) return;
+                if (!_host.BootstrapReady(out string sceneReason)) { Set(GUIDED_SETUP_STATE.FAILED, "Scene setup is incomplete: " + sceneReason); return; }
+                Record.sceneStarted = false; Save();
             }
             if (Record.contentStarted)
             {
@@ -233,6 +246,7 @@ namespace Geurts.GameForge.BigBang.Editor
                         {
                             // Save intent first. A reload here cannot repeat an unknown scene mutation.
                             Record.sceneStarted = true; Save(); _host.SetupBootstrap();
+                            if (!_host.PollBootstrap()) return;
                             if (!_host.BootstrapReady(out string bootstrapReason)) { Set(GUIDED_SETUP_STATE.FAILED, "Scene setup is incomplete: " + bootstrapReason); return; }
                             Record.sceneStarted = false;
                         }

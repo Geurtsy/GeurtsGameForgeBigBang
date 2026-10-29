@@ -77,6 +77,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _record.inputHash = FingerprintInputs(_cyclePaths);
             _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
+        /// <summary>Retains every compiler warning or error so clean readiness cannot hide vendor diagnostics.</summary>
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
         {
             _record.assemblies++; _record.compiledAssemblies++;

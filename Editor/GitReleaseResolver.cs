@@ -32,7 +32,8 @@ namespace Geurts.GameForge.BigBang.Editor
             internal string Name, Commit;
             internal Version Version;
         }
-        [Serializable] private sealed class Manifest { public string name, version, unity, unityRelease; }
+        /// <summary>Root package identity read from the exact stable Git revision.</summary>
+        [Serializable] private sealed class Manifest { public string name = "", version = "", unity = "", unityRelease = ""; }
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;

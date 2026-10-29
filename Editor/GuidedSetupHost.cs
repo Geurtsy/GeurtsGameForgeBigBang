@@ -26,7 +26,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private readonly PrerequisiteChecker _probe = new PrerequisiteChecker();
         private AddAndRemoveRequest _request;
         private bool _reloadLocked;
-        private bool _preview;
+        private bool _preview, _stopPackages;
         private GuidedSetupPlan _packagePlan;
         private string[] _additions;
         private double _started;
@@ -34,8 +34,10 @@ namespace Geurts.GameForge.BigBang.Editor
         private Readiness _readiness;
         private bool _invalidated = true;
         private Type _content, _bootstrap;
+        private Task<string> _sceneTask;
         internal string StatePath => Path.Combine(_root, "Library/GeurtsGameForgeBigBang/guided_setup.json");
         public bool NativeBusy => _request != null;
+        public bool SceneBusy => _sceneTask != null && !_sceneTask.IsCompleted;
         public bool ContentBusy => _content != null && ReadProperty<bool>(_content, "IsBusy");
         public bool ContentFailed => _content != null && ReadProperty<bool>(_content, "Failed");
         public string ContentMessage => _content == null ? "God's content service is not connected." : ReadProperty<string>(_content, "StatusMessage");
@@ -196,7 +198,7 @@ namespace Geurts.GameForge.BigBang.Editor
         public void BeginPackages(GuidedSetupPlan plan, string[] additions)
         {
             if (NativeBusy || !string.IsNullOrEmpty(BusyReason)) throw new InvalidOperationException("Another Unity operation is active.");
-            _packagePlan = plan; _additions = (string[])additions.Clone(); _preview = true;
+            _packagePlan = plan; _additions = (string[])additions.Clone(); _preview = true; _stopPackages = false;
             _resolved = null; EditorApplication.LockReloadAssemblies(); _reloadLocked = true;
             try { _started = EditorApplication.timeSinceStartup; _request = Client.AddAndRemove(_additions, Array.Empty<string>(), true); }
             catch { ReleasePackages(); throw; }
@@ -204,6 +206,20 @@ namespace Geurts.GameForge.BigBang.Editor
 
         /// <summary>Observes the native outcome without inventing percentages or retrying the request.</summary>
         public bool PollPackages(out GuidedNativeResult result)
+        {
+            try { return PollNativePackages(out result); }
+            catch
+            {
+                if (_request?.IsCompleted == true) _request = null;
+                _resolved = null; ReleasePackages(); throw;
+            }
+        }
+
+        /// <summary>Stops after a dry-run result; an already applied native request remains observable.</summary>
+        public void CancelUndispatchedPackages() => _stopPackages = true;
+
+        /// <summary>Checks the native preview before issuing the single approved mutation.</summary>
+        private bool PollNativePackages(out GuidedNativeResult result)
         {
             result = null;
             if (_request == null) return false;
@@ -216,6 +232,11 @@ namespace Geurts.GameForge.BigBang.Editor
             if (success) _resolved = _request.Result.ToArray();
             if (success && _preview)
             {
+                if (_stopPackages)
+                {
+                    _request = null; _resolved = null;
+                    result = new GuidedNativeResult { success = false, detail = "Stopped after Unity's preview. No package mutation was dispatched." }; return true;
+                }
                 string graphReason = VerifyPackages(_packagePlan, _additions.Contains(_packagePlan.god.Source));
                 _resolved = null; _request = null;
                 string drift = ValidatePlan(_packagePlan, false);
@@ -273,14 +294,20 @@ namespace Geurts.GameForge.BigBang.Editor
             return assessment.GetType().GetProperty("Status").GetValue(assessment).ToString() == "READY";
         }
 
-        /// <summary>Delegates scene creation to God's synchronous-completing public task, with existing-startup preservation.</summary>
+        /// <summary>Starts God's public scene task once, preserving authored startup and never blocking the Editor thread.</summary>
         public void SetupBootstrap()
         {
             Connect(); string conflict = ExistingBootstrapReason();
             if (conflict != null) throw new InvalidOperationException(conflict);
-            var task = Invoke(_bootstrap, "SetupScenesAsync") as Task<string>;
-            if (task == null || !task.IsCompleted) throw new InvalidOperationException("God's scene operation returned an unsupported pending result. Inspect its outcome in Build Forge before any new setup.");
-            task.GetAwaiter().GetResult();
+            _sceneTask = Invoke(_bootstrap, "SetupScenesAsync") as Task<string> ?? throw new InvalidOperationException("God's scene operation did not return its documented task. Inspect Build Forge before any new setup.");
+        }
+
+        /// <summary>Observes the actual owner task, including faults, without repeating its scene operation.</summary>
+        public bool PollBootstrap()
+        {
+            if (_sceneTask == null) throw new InvalidOperationException("The scene task outcome is unknown. Inspect Build Forge before a new review.");
+            if (!_sceneTask.IsCompleted) return false;
+            _sceneTask.GetAwaiter().GetResult(); return true;
         }
 
         /// <summary>Refuses adding a second runtime bootstrap to an already authored entry scene.</summary>

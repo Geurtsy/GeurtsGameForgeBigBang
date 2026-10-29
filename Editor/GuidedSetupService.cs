@@ -19,7 +19,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal static GuidedSetupController Controller { get; }
         internal static string Error { get; private set; }
         internal static bool Reviewing => _resolver?.Busy == true;
-        internal static bool OwnsOperation => Reviewing || Controller?.OwnsOperation == true || _host?.NativeBusy == true;
+        internal static bool OwnsOperation => Reviewing || Controller?.OwnsOperation == true || _host?.NativeBusy == true || _host?.SceneBusy == true;
         internal static event Action Changed;
 
         /// <summary>Restores local state without starting a new launch's setup or a remote lookup.</summary>

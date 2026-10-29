@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
   "packageVersion": "0.9.0",
-  "sourceFingerprint": "pending",
+  "sourceFingerprint": "fd5bf3cbb9b7f2849c503ce40b98221caf9e5851582fab32daf0a3414c2234c6",
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
   "unityVersion": "6000.6.3f1",
   "sourceKind": "git",
@@ -10,12 +10,38 @@
   "passed": 0,
   "failed": 0,
   "skipped": 0,
-  "examplesCompiled": false,
+  "examplesCompiled": true,
   "acceptancePending": [
-    "Independent Git-resolved Editor validation is pending.",
+    "Unity Editor batch tests were blocked by automatic approval review; the explicit permission request is pending. No Unity test process was launched.",
     "Manual-only God 0.40.0 is a draft candidate, not a published stable release.",
-    "Mandatory Quantum Console core warnings block clean full-owner acceptance; no vendor edits or exception are assumed.",
-    "Full native content/bootstrap run and authorized visual/input acceptance remain unverified."
+    "Full licensed-vendor acceptance, native package previews, content confirmation and bootstrap execution remain unverified. Vendor compatibility work is owned separately; this candidate contains no vendor edits.",
+    "Authorized visual/input acceptance and actual scene-preservation fixture execution remain unverified."
   ],
-  "liveProjectsModified": []
+  "liveProjectsModified": [],
+  "staticCompilation": {
+    "executed": true,
+    "sourceFingerprint": "fd5bf3cbb9b7f2849c503ce40b98221caf9e5851582fab32daf0a3414c2234c6",
+    "compiler": "dotnet SDK 10.0.400, target netstandard2.1",
+    "unityReferenceVersion": "6000.6.3f1",
+    "warnings": 0,
+    "errors": 0,
+    "scope": "All Editor source, the documented automation example and the new guided controller/preservation test sources",
+    "symbols": [
+      "UNITY_EDITOR",
+      "UNITY_EDITOR_WIN",
+      "UNITY_6000_6_OR_NEWER",
+      "ODIN_INSPECTOR"
+    ],
+    "limitations": "Uses actual installed Unity reference assemblies. Does not run Unity, serialize with Unity JsonUtility, import packages, render UI or execute the scene fixture."
+  },
+  "portableControllerTests": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "result": "Validation/GuidedSetup/PortableControllerResults.xml",
+    "sourceFingerprint": "fd5bf3cbb9b7f2849c503ce40b98221caf9e5851582fab32daf0a3414c2234c6",
+    "framework": "NUnitLite 3.14.0 / .NET 10.0.11",
+    "serialization": "System.Text.Json field adapter in an external disposable harness",
+    "limitations": "Decision logic only. Does not execute Unity, prove native package/content/scene behavior or certify Unity serialization. The narrow portable subset emits unassigned-field compiler warnings because production field writers are absent; these are not suppressed or a passed release warning gate."
+  }
 }

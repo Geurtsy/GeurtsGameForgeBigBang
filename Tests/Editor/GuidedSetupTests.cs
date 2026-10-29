@@ -136,6 +136,42 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Assert.That(_host.SceneCalls, Is.Zero); Assert.That(_controller.Record.state, Is.EqualTo(GUIDED_SETUP_STATE.FAILED));
         }
 
+        /// <summary>Waits for the actual scene task and retains its result when future steps are stopped.</summary>
+        [Test]
+        public void PendingSceneTaskIsNeverDispatchedTwiceAndStopWaitsForItsOutcome()
+        {
+            ReadyForContent(); _controller.Tick(); _host.ContentBusy = false; _host.Foundation = true; _host.SceneBusy = true;
+            _controller.Tick(); _controller.Tick(); Assert.That(_host.SceneCalls, Is.EqualTo(1));
+            Assert.That(_saved.sceneStarted, Is.True); _controller.Stop();
+            Assert.That(_controller.Record.state, Is.EqualTo(GUIDED_SETUP_STATE.RUNNING));
+            _host.SceneBusy = false; _controller.Tick();
+            Assert.That(_controller.Record.state, Is.EqualTo(GUIDED_SETUP_STATE.STOPPED));
+            Assert.That(_saved.sceneStarted, Is.False); Assert.That(_host.SceneCalls, Is.EqualTo(1));
+        }
+
+        /// <summary>Revalidates current compilation after a new launch before offering content confirmation.</summary>
+        [Test]
+        public void RestartBeforeContentRequiresCurrentSessionReadiness()
+        {
+            ReadyForContent(); _controller = Create(_saved, "session_two");
+            _host.Readiness.Compilation = COMPILE_STATE.UNKNOWN; _controller.Resume(); _controller.Tick();
+            Assert.That(_host.ContentCalls, Is.Zero); Assert.That(_host.CompilationRequests, Is.EqualTo(1));
+            _host.Readiness.Compilation = COMPILE_STATE.SUCCEEDED; _controller.Tick();
+            Assert.That(_host.ContentCalls, Is.EqualTo(1));
+        }
+
+        /// <summary>Allows a failed local reconciliation to be replaced only by a fresh explicitly approved review.</summary>
+        [Test]
+        public void UnknownPackageOutcomeCannotRedispatchWithoutFreshApproval()
+        {
+            _controller.Approve(); _controller.Tick(); _host.NativeBusy = false;
+            _controller = Create(_saved, "session_two"); _host.Verification = "Reviewed package is absent";
+            Assert.Throws<InvalidOperationException>(() => _controller.Review(_controller.Record.plan));
+            _controller.Resume(); Assert.That(_controller.Record.state, Is.EqualTo(GUIDED_SETUP_STATE.FAILED));
+            _host.Verification = null; _controller.Review(_controller.Record.plan); _controller.Tick();
+            Assert.That(_controller.Record.approved, Is.False); Assert.That(_host.Dispatches, Is.EqualTo(1));
+        }
+
         /// <summary>Advances an already installed, verified package to the separate content action.</summary>
         private void ReadyForContent()
         {
@@ -148,11 +184,12 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         {
             internal int Dispatches, ContentCalls, SceneCalls, CompilationRequests;
             internal bool Foundation, Bootstrap, AcceptContent = true, PackageFinished;
-            internal string Drift;
+            internal string Drift, Verification;
             internal readonly Readiness Readiness = new Readiness { SupportedHost = true, SupportedUnity = true, Odin = true, Quantum = true, Steam = true, Entry = true, Compilation = COMPILE_STATE.SUCCEEDED, CompilationSerial = 1 };
             public string BusyReason => null;
             public bool NativeBusy { get; set; }
             public bool ContentBusy { get; set; }
+            public bool SceneBusy { get; set; }
             public bool ContentFailed { get; set; }
             public string ContentMessage => "Controlled owner result";
             /// <summary>Returns the explicitly controlled current compilation/API evidence.</summary>
@@ -160,7 +197,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             /// <summary>Returns controlled approval drift.</summary>
             public string ValidatePlan(GuidedSetupPlan plan, bool scenes) => Drift;
             /// <summary>Supplies matching native readback for orchestration-only tests.</summary>
-            public string VerifyPackages(GuidedSetupPlan plan, bool god) => null;
+            public string VerifyPackages(GuidedSetupPlan plan, bool god) => Verification;
             /// <summary>Records no physical files in this controlled boundary.</summary>
             public void CapturePackageFingerprint(GuidedSetupPlan plan) { }
             /// <summary>Counts actual controller dispatches.</summary>
@@ -172,6 +209,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             internal void CompletePackages() { PackageFinished = true; Readiness.CompilationSerial++; }
             /// <summary>Has no native reload lock.</summary>
             public void ReleasePackages() { }
+            /// <summary>Has no independent native preview; real preview cancellation is separately validated.</summary>
+            public void CancelUndispatchedPackages() { }
             /// <summary>Counts readiness compilation requests.</summary>
             public void RequestCompilation() => CompilationRequests++;
             /// <summary>Returns independent local foundation evidence.</summary>
@@ -182,6 +221,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             public bool BootstrapReady(out string reason) { reason = "Bootstrap state"; return Bootstrap; }
             /// <summary>Counts owner mutations only after the controller's guards.</summary>
             public void SetupBootstrap() { SceneCalls++; Bootstrap = true; }
+            /// <summary>Reports completion independently from the bootstrap readiness observation.</summary>
+            public bool PollBootstrap() => !SceneBusy;
         }
     }
 }

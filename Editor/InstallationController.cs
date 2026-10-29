@@ -34,6 +34,7 @@ namespace Geurts.GameForge.BigBang.Editor
             Readiness?.GodBlockReason ?? "Select Check prerequisites.";
         internal bool CanOpen => string.IsNullOrEmpty(OpenReason);
 
+        /// <summary>Restores one manual operation and observes shared guided ownership before any explicit action.</summary>
         internal InstallationController(InstallationTarget release, IPackageAdapter packages, IReadinessProbe probe,
             IOperationStore store, IGodHandoff handoff, string session, IReleaseResolver resolver = null, Func<string> externalReason = null)
         {
@@ -80,6 +81,7 @@ namespace Geurts.GameForge.BigBang.Editor
             catch (Exception exception) { FailUnknown(exception.Message); }
         }
 
+        /// <summary>Requires exclusive local readiness and resets stale session counters before a manual check.</summary>
         private bool PrepareCheck()
         {
             if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return false;
@@ -104,6 +106,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _resolver.Begin();
         }
 
+        /// <summary>Rechecks a manual install without conflicting with an approved guided operation.</summary>
         internal void Install()
         {
             if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return;
@@ -248,6 +251,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 Set(INSTALL_STAGE.UNKNOWN, "God readiness changed. Select Check prerequisites to verify the current state.");
         }
 
+        /// <summary>Verifies current readiness before the explicit guarded dashboard handoff.</summary>
         internal void OpenGod()
         {
             if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return;

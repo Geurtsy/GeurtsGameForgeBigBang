@@ -12,7 +12,7 @@
   "skipped": 0,
   "examplesCompiled": true,
   "acceptancePending": [
-    "Unity Editor batch tests were blocked by automatic approval review; the explicit permission request is pending. No Unity test process was launched.",
+    "The human explicitly approved hidden Unity 6000.6.3f1 batch tests in C:/gfb-setup/independent. The authorized launch was still rejected by automatic approval review with blocked by policy and no further reason. No Unity process or tests ran; the remaining blocker is execution policy, not missing human approval.",
     "Manual-only God 0.40.0 is a draft candidate, not a published stable release.",
     "Full licensed-vendor acceptance, native package previews, content confirmation and bootstrap execution remain unverified. Vendor compatibility work is owned separately; this candidate contains no vendor edits.",
     "Authorized visual/input acceptance and actual scene-preservation fixture execution remain unverified."
@@ -43,5 +43,17 @@
     "framework": "NUnitLite 3.14.0 / .NET 10.0.11",
     "serialization": "System.Text.Json field adapter in an external disposable harness",
     "limitations": "Decision logic only. Does not execute Unity, prove native package/content/scene behavior or certify Unity serialization. The narrow portable subset emits unassigned-field compiler warnings because production field writers are absent; these are not suppressed or a passed release warning gate."
+  },
+  "unityExecutionAuthorization": {
+    "authorized": true,
+    "authorizedDate": "2026-10-30",
+    "timezone": "Australia/Perth",
+    "scope": "Hidden/background Unity 6000.6.3f1 batch tests in the disposable independent fixture; no live-game or foreground interactive operation.",
+    "launchAttemptedAfterApproval": true,
+    "processStarted": false,
+    "rejection": "blocked by policy",
+    "fixture": "C:/gfb-setup/independent",
+    "fixturePrepared": true,
+    "candidateCommit": "c628a4dd81b95b01498974af19fe1b5633a1fb4a"
   }
 }

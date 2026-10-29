@@ -26,6 +26,8 @@ namespace Geurts.GameForge.BigBang.Editor
         private Label _cancelReason;
         private VisualElement _errorRow;
         private Button _steamAdd, _steamCheck, _steamCancel;
+        private GuidedSetupView _guided;
+        private Foldout _manual;
 
         /// <summary>Opens or reuses the BigBang window, preserving an existing arrangement.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
@@ -41,6 +43,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private void OnDisable() => Release();
         private void Release()
         {
+            _guided?.Dispose(); _guided = null;
             _lifetimeEnded = true; _foundation?.Dispose(); _foundation = null; _refresh?.Pause(); _refresh = null;
             if (!_subscribed) return; _subscribed = false;
             BigBangService.Changed -= RefreshView;
@@ -57,6 +60,8 @@ namespace Geurts.GameForge.BigBang.Editor
             var root = rootVisualElement; root.Clear(); BigBangEditorTheme.ApplyToolkit(root);
             var scroll = new ScrollView { name = "bigbang_form" }; _scroll = scroll;
             scroll.AddToClassList("forge-scroll"); scroll.style.flexGrow = 1; scroll.style.minHeight = 0; root.Add(scroll);
+            _guided?.Dispose(); _guided = new GuidedSetupView(); scroll.Add(_guided);
+            _manual = new Foldout { text = "Individual actions and recovery", value = false, name = "bigbang_manual_actions" }; scroll.Add(_manual);
             var header = new VisualElement(); header.AddToClassList("forge-header"); scroll.Add(header);
             header.Add(Text("Geurts Game Forge", "forge-eyebrow"));
             header.Add(Text("BigBang", "forge-title"));
@@ -129,6 +134,9 @@ namespace Geurts.GameForge.BigBang.Editor
             _foundationCheck = ActionButton(continuation, "Check local foundation", () => _foundation.Inspect());
             _foundationUpdate = ActionButton(continuation, "Set up Commandments through God", () => _foundation.Update());
             _foundationOpen = ActionButton(continuation, "Open Commandments in God", () => _foundation.Open());
+            // The existing manual workflow remains available behind an explicit recovery section.
+            foreach (var child in scroll.Children().ToArray())
+                if (child != _guided && child != _manual) _manual.Add(child);
             scroll.scrollOffset = offset;
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }
@@ -160,6 +168,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal void RefreshView(InstallationController controller)
         {
             if (_lifetimeEnded || _status == null) return;
+            _manual?.SetEnabled(!GuidedSetupService.OwnsOperation);
             if (controller == null)
             {
                 _status.text = "Unavailable"; _details.text = BigBangService.InitializationError;

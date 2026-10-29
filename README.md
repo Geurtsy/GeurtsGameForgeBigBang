@@ -1,10 +1,12 @@
 # Geurts Game Forge BigBang
 
+The primary flow in 0.9.0 is **Start setup → review → Approve setup**, with explicit existing-game adoption and separate owner confirmations. Read [Guided setup and preservation](Documentation~/GuidedSetup.md). The six manual actions below remain available in a collapsed recovery section. Guided setup requires a published manual-only God 0.40.0 or newer; a draft is not substituted. See the matching candidate evidence for unverified acceptance.
+
 The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Inspector and Quantum Console. BigBang verifies it before both installation and existing-God handoff, while preserving existing packages. See [Steam preparation](Documentation~/SteamPreparation.md). Local verification needs no native Steam session or release pipeline.
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.8**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.9.0**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -14,7 +16,7 @@ The minimum compatibility profile is God **0.27.0**; the Commandments migration 
 
 Open **Tools > Geurts Game Forge > BigBang** and follow the six steps: **1. Install required libraries â†’ 2. Install required Steam API â†’ 3. Verify all prerequisites â†’ 4. Get latest God source â†’ 5. Install and verify God â†’ 6. Continue with God**. Opening displays local state only. Red borders mean action required, Orange means waiting/checking, and Green means verified complete. Each border has a written status; collapsed steps retain their result and explanation.
 
-BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. BigBang does not configure scenes, Build Profiles, project Git, optional bricks or game design.
+BigBang owns initial installation and the separately confirmed BigCrunch whole-Forge uninstall. God owns runtime initialization, `SCN_BigBang`, ongoing package management and later project setup. God 0.29.0 includes the Commandments Editor service; the passive Companion adapter is only for existing integrations. Guided setup delegates selected starting scenes and build order to God; project Git, optional bricks and game design stay separate.
 
 The package is at the repository root. In Unity Package Manager's **Install package from git URL**, use the current compatible BigBang release's immutable source from the [Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Git and access to this private repository are required.
 
@@ -46,7 +48,7 @@ BigBang and BigCrunch use one scrolling content area, including their headers an
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

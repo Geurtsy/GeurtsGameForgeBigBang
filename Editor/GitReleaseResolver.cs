@@ -32,7 +32,8 @@ namespace Geurts.GameForge.BigBang.Editor
             internal string Name, Commit;
             internal Version Version;
         }
-        [Serializable] private sealed class Manifest { public string name, version, unity, unityRelease; }
+        /// <summary>Root package identity read from the exact stable Git revision.</summary>
+        [Serializable] private sealed class Manifest { public string name = "", version = "", unity = "", unityRelease = ""; }
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;
@@ -42,6 +43,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private ReleaseTag[] _tags;
         private int _index;
         private string _cache;
+        private InstalledGod _installedSelection;
         private readonly object _processLock = new object();
         private Process _process;
         public bool Busy => _task != null;
@@ -54,17 +56,28 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             if (Busy) throw new InvalidOperationException("A God release check is already running.");
             _cancellation = new CancellationTokenSource(); _index = 0;
-            _cache = Path.Combine(_root, "Library", "GeurtsGameForgeBigBang", "ReleaseCache", Guid.NewGuid().ToString("N"));
+            _cache = Path.Combine(_root, "Library", "GeurtsGameForgeBigBang", "ReleaseCache", "metadata");
             ValidateCachePath();
             _task = Task.Run(() =>
             {
                 string refs = Git("ls-remote", "--tags", _profile.repository);
                 _tags = ParseTags(refs).Where(tag => tag.Version >= Version.Parse(_profile.version)).ToArray();
+                if (_installedSelection != null)
+                    _tags = _tags.Where(tag => tag.Commit == _installedSelection.Commit && tag.Version.ToString() == _installedSelection.Version).ToArray();
                 if (_tags.Length == 0) throw new IOException("No supported stable God release tags were found.");
                 ValidateCachePath(); Directory.CreateDirectory(_cache); ValidateCachePath();
                 Git("init", "--bare", _cache);
                 return Fetch(_tags[0]);
             });
+        }
+
+        /// <summary>Verifies an existing official stable installation without selecting a newer or lower release.</summary>
+        internal void BeginInstalled(InstalledGod installed)
+        {
+            if (installed == null || installed.Source != "Git" || installed.Repository != _profile.repository)
+                throw new InvalidOperationException("Existing God uses an unsupported source. Preserve it and reconcile through Unity Package Manager separately.");
+            _installedSelection = installed;
+            Begin();
         }
 
         /// <summary>Returns a verified release or a visible failure on the Editor thread.</summary>
@@ -93,7 +106,10 @@ namespace Geurts.GameForge.BigBang.Editor
             Git("-C", _cache, "fetch", "--depth=1", "--no-tags", _profile.repository, "refs/tags/" + tag.Name);
             string fetched = Git("-C", _cache, "rev-parse", "FETCH_HEAD^{commit}").Trim();
             if (fetched != tag.Commit) throw new IOException("The release tag changed during verification. Check again before installing.");
-            return new Snapshot { Tag = tag, Manifest = Git("-C", _cache, "show", tag.Commit + ":package.json") };
+            var snapshot = new Snapshot { Tag = tag, Manifest = Git("-C", _cache, "show", tag.Commit + ":package.json") };
+            // Only this fixed, private metadata repository is compacted; live Unity caches are never touched.
+            Git("-C", _cache, "gc", "--prune=now");
+            return snapshot;
         }
 
         internal static ReleaseTag[] ParseTags(string refs)
@@ -136,6 +152,7 @@ namespace Geurts.GameForge.BigBang.Editor
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
                 RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = _root };
             start.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0";
+            start.EnvironmentVariables["GCM_INTERACTIVE"] = "Never";
             using (var process = Process.Start(start))
             {
                 if (process == null) throw new IOException("Git could not start. Install Git for Windows and restart Unity.");

@@ -1,4 +1,6 @@
-# BigBang 0.8.9 maintenance contract
+# BigBang 0.9.0 maintenance contract
+
+The primary flow in 0.9.0 is **Start setup → review → Approve setup**, with explicit existing-game adoption and separate owner confirmations. Read [Guided setup and preservation](GuidedSetup.md). The six manual actions below remain available in a collapsed recovery section. Guided setup requires a published manual-only God 0.40.0 or newer; a draft is not substituted. See the matching candidate evidence for unverified acceptance.
 
 The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its built-in module dependencies support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
 
@@ -29,7 +31,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -43,3 +45,9 @@ Adopting the higher published package reloads the controller while retaining the
 ## BigCrunch: uninstall Forge
 
 Review a fresh removal preview and accept its cancel-default confirmation before uninstalling. Only verified removed packages lose their own settings; game content and third-party libraries remain. Game-owned references may need manual cleanup. See the [complete removal steps and mutation boundary](GettingStarted.md#bigcrunch-uninstall-forge).
+
+## Guided operation ownership
+
+GuidedSetupService owns one project-scoped controller across window closure. Its bounded guided_setup.json record stores the exact reviewed plan, preserved package identities and package/scene fingerprints. It writes dispatch intent before a supported native dry run; the dry run must preserve every retained package before the approved mutation starts. Native completion is persisted before releasing the reload lock. Current compilation evidence is required after package changes and again before content or scene actions, including explicit restart reconciliation. Unknown content/scene outcomes are not replayed. Local status is cached and invalidated by actual package, project and compilation events. The service polls only active work and never starts a remote lookup from repaint or project opening.
+
+GuidedSetupHost calls only public Unity APIs and documented public God methods through a fixed late-bound boundary. It adds no vendor reference, content acquisition implementation or independent bootstrap engine. The native God scene task must complete through its documented owner before bootstrap readiness can be reported. Existing authored startup without ForgeBootstrap blocks scene mutation. A private bounded Git metadata cache supplies verified stable tags; draft branches are never a consumer installation source.

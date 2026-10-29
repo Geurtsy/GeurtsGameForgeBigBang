@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 - 2026-10-30 (candidate)
+
+- Add reviewed guided initial setup, bounded exact package preparation, licensed-import pauses and explicit existing-game adoption.
+- Delegate confirmed documentation acquisition and selected bootstrap scenes to God's public owner APIs; preserve custom startup and require separate game integration.
+- Retain durable operation intent, known native outcomes and same-session continuation; require explicit restart reconciliation and never repeat unknown effects.
+- Require clean compilation and the published manual-only God baseline; block older dashboard opening preferences from becoming implicit update consent.
+- Preserve standalone compilation and optional extras; keep existing manual actions available in a collapsed section and record remaining acceptance gates honestly.
+
 ## 0.8.9 - 2026-10-23
 
 - Centralize the full BigCrunch workflow and retain concise consent/preservation warnings.

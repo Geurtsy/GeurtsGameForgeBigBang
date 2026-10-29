@@ -77,15 +77,13 @@ namespace Geurts.GameForge.BigBang.Editor
             _record.inputHash = FingerprintInputs(_cyclePaths);
             _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
+        /// <summary>Retains every compiler warning or error so clean readiness cannot hide vendor diagnostics.</summary>
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
         {
             _record.assemblies++; _record.compiledAssemblies++;
             foreach (var message in messages)
             {
-                bool obsoleteForge = message.type == CompilerMessageType.Warning &&
-                    (message.message.Contains("CS0618") || message.message.Contains("CS0612")) &&
-                    (message.file.Contains("com.geurts.gameforge.bigbang") || message.file.Contains("com.geurts.gameforge.god"));
-                if (message.type != CompilerMessageType.Error && !obsoleteForge) continue;
+                if (message.type != CompilerMessageType.Error && message.type != CompilerMessageType.Warning) continue;
                 _record.failed = true;
                 if ((_record.errors ?? "").Length < 12000)
                     _record.errors += message.file + ":" + message.line + " " + message.message + "\n";

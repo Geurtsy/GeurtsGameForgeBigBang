@@ -55,8 +55,16 @@ namespace Geurts.GameForge.BigBang.Editor
         }
     }
 
+    /// <summary>Opens the dashboard only when its released owner enforces manual updates.</summary>
     internal sealed class GodHandoff : IGodHandoff
     {
-        public bool Open(string menuPath) => EditorApplication.ExecuteMenuItem(menuPath);
+        /// <summary>Refuses older saved opening preferences instead of treating navigation as update consent.</summary>
+        public bool Open(string menuPath)
+        {
+            InstalledGod installed = new UnityPackageAdapter().ReadLocal();
+            if (!Version.TryParse(installed?.Version, out Version version) || version < new Version(0, 40, 0))
+                throw new InvalidOperationException("This older God dashboard can run saved automatic updates. Use Build Forge or Commandments directly, or explicitly update to a published manual-only God release (0.40.0 or newer) through Unity Package Manager.");
+            return EditorApplication.ExecuteMenuItem(menuPath);
+        }
     }
 }

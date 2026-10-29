@@ -1,8 +1,8 @@
 {
   "name": "com.geurts.gameforge.bigbang",
-  "version": "0.8.9",
+  "version": "0.9.0",
   "displayName": "Geurts Game Forge BigBang",
-  "description": "Independent Editor installer and confirmed BigCrunch uninstaller for Geurts Game Forge. Requires Windows and Unity 6000.6.3f1 or newer. Commercial assets are acquired separately.",
+  "description": "Independent reviewed guided setup, existing-game adoption and confirmed BigCrunch uninstaller for Geurts Game Forge. Requires Windows and Unity 6000.6.3f1 or newer. Commercial assets are acquired separately.",
   "unity": "6000.6",
   "unityRelease": "3f1",
   "dependencies": {

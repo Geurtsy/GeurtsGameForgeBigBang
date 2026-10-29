@@ -128,6 +128,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         internal static string BusyReason()
         {
+            if (GuidedSetupService.OwnsOperation) return "Finish or stop guided setup before removing Forge.";
             string busy = PrerequisiteChecker.BusyReason(); if (!string.IsNullOrEmpty(busy)) return busy;
             if (BigBangService.Controller?.Active == true || SteamAcquisition.Busy) return "Wait for BigBang or Steam package work to finish.";
             try

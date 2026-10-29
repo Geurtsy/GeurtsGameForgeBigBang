@@ -15,6 +15,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private readonly IOperationStore _store;
         private readonly IGodHandoff _handoff;
         private readonly string _session;
+        private readonly Func<string> _externalReason;
         private bool _listing, _resumeVerification;
         internal OperationRecord Record { get; private set; }
         internal Readiness Readiness { get; private set; }
@@ -34,10 +35,10 @@ namespace Geurts.GameForge.BigBang.Editor
         internal bool CanOpen => string.IsNullOrEmpty(OpenReason);
 
         internal InstallationController(InstallationTarget release, IPackageAdapter packages, IReadinessProbe probe,
-            IOperationStore store, IGodHandoff handoff, string session, IReleaseResolver resolver = null)
+            IOperationStore store, IGodHandoff handoff, string session, IReleaseResolver resolver = null, Func<string> externalReason = null)
         {
             release.Validate(); _release = release.Freeze(); _packages = packages; _probe = probe;
-            _store = store; _handoff = handoff; _session = session; _resolver = resolver; _releaseKnown = resolver == null;
+            _store = store; _handoff = handoff; _session = session; _resolver = resolver; _releaseKnown = resolver == null; _externalReason = externalReason;
             try { Record = store.Load(); }
             catch (Exception exception) { StorageError = "Operation state could not be read. " + exception.Message; }
             Record = Record ?? new OperationRecord { stage = INSTALL_STAGE.NOT_CHECKED, session = session };
@@ -81,6 +82,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         private bool PrepareCheck()
         {
+            if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return false;
             if (_packages.Busy || ResolvingRelease || !string.IsNullOrEmpty(StorageError)) return false;
             Readiness = _probe.Inspect(Target);
             if (!string.IsNullOrEmpty(Readiness.BusyReason)) { Record.message = Readiness.BusyReason; return false; }
@@ -104,6 +106,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void Install()
         {
+            if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return;
             if (!CanInstall) return;
             if (_resolver != null)
             {
@@ -247,6 +250,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         internal void OpenGod()
         {
+            if (!string.IsNullOrEmpty(_externalReason?.Invoke())) return;
             RefreshLocal();
             if (!CanOpen) return;
             try

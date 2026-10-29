@@ -1,6 +1,8 @@
 # BigBang Editor layout
 
-**Version:** 0.8.9
+The primary flow in 0.9.0 is **Start setup → review → Approve setup**, with explicit existing-game adoption and separate owner confirmations. Read [Guided setup and preservation](GuidedSetup.md). The six manual actions below remain available in a collapsed recovery section. Guided setup requires a published manual-only God 0.40.0 or newer; a draft is not substituted. See the matching candidate evidence for unverified acceptance.
+
+**Version:** 0.9.0
 
 ## Help
 
@@ -18,7 +20,7 @@ The release's [current evidence](AIUsabilityValidation.json) records the exact c
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.9",
+  "packageVersion": "0.9.0",
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",

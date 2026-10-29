@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.9",
+  "packageVersion": "0.9.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -67,16 +67,29 @@
       ],
       "id": "steam_prerequisite",
       "maturity": "pre_release"
+    },
+    {
+      "id": "guided_initial_setup",
+      "description": "Reviewed exact initial setup and existing-game preservation, with owner-confirmed documentation and selected bootstrap scenes. Requires a published manual-only God 0.40.0 or newer.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "guided_controller_lifecycle_regressions",
+        "authored_scene_preservation_fixture"
+      ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Source-matched independent Editor tests at Unity 6000.6.3f1 and 6000.6.5f1; literal automation example compiled. Operation-state replacement and single-dispatch preservation are covered; actual open-project storage reproduction and bounded-retry probes are recorded separately. See AIUsabilityValidation.json for completed acceptance and limits.",
+    "scope": "Candidate scope is recorded in AIUsabilityValidation.json. Independent Editor/controller/preservation checks are distinct from licensed vendor and complete owner acceptance.",
     "unverified": [
-      "Physical hardware keyboard/mouse and gamepad acceptance. Desktop input here was injected through the Windows automation API.",
-      "IL2CPP, non-Windows platforms, cloud/account/Steam storage and concrete multiplayer transports were not exercised by this delivery.",
-      "Docking and full interaction at 150% scale are not certified; the scale check is native rendering evidence."
+      "Full guided setup with licensed vendors and published manual-only God.",
+      "Native content confirmation and complete bootstrap execution.",
+      "Visual, keyboard, physical device and display-scale acceptance.",
+      "Live existing-game adoption, save migration and multiplayer integration."
     ]
   }
 }

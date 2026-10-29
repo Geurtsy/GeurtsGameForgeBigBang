@@ -1,4 +1,6 @@
-# Getting started with BigBang 0.8.9
+# Getting started with BigBang 0.9.0
+
+The primary flow in 0.9.0 is **Start setup → review → Approve setup**, with explicit existing-game adoption and separate owner confirmations. Read [Guided setup and preservation](GuidedSetup.md). The six manual actions below remain available in a collapsed recovery section. Guided setup requires a published manual-only God 0.40.0 or newer; a draft is not substituted. See the matching candidate evidence for unverified acceptance.
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
@@ -12,7 +14,7 @@ This release presents six numbered setup steps and makes Steam API verification 
 
 Follow the window's steps: **1. Install required libraries; 2. Install required Steam API; 3. Verify all prerequisites; 4. Get latest God source; 5. Install and verify God; 6. Continue with God.** If Odin Inspector and Quantum Console are already installed, verify them in step 3. Steamworks.NET is required even when God is already installed. Red borders mean action required, Orange means not checked/waiting/checking, and Green means that step is verified complete. The written status remains visible when a step is collapsed; unknown compilation never counts as complete.
 
-The prerequisite form and bottom operation controls scroll independently. In a short or narrow window, scroll the form to reach Steam preparation and Help; scroll the bottom area when an expanded operation message needs more room. Disabled actions keep their current recovery reason beside them.
+The window uses one scroll area for the guided flow and collapsed manual recovery actions. In a short or narrow window, scroll the form to reach Steam preparation and Help; scroll the bottom area when an expanded operation message needs more room. Disabled actions keep their current recovery reason beside them.
 
 ## Prepare prerequisites
 
@@ -20,7 +22,7 @@ Select **Check prerequisites** to inspect the local environment, compilation and
 
 Use **Get Odin Inspector** and **Get Quantum Console** to open their supported acquisition pages. Your vendor and Unity manage licensing, account login and download. BigBang checks technical API availability separately and does not infer licence ownership from files.
 
-Complete the vendor's prerequisite setup before importing its source. The tested Quantum Console 2.6.7 assembly references Input System and TextMesh Pro. In Unity Package Manager install compatible **Input System 1.20.0** and **uGUI 2.6.0** (which includes TextMesh Pro) if missing, then import Quantum Console. Its bundled **Extras** also require the **Screen Capture** built-in module (`com.unity.modules.screencapture` 1.0.0); enable that module in Package Manager when importing those extras into a minimal project. Preserve the vendor's supported import selection. This explicit native vendor setup avoids importing source with unresolved references. BigBang does not implement a dependency planner; God's verified manifest still declares and resolves its own dependencies through UPM. If those vendor prerequisites are missing in an already imported project, use Package Manager manually, resolve the compilation errors and recheck.
+Complete the vendor's prerequisite setup before importing its source. The tested Quantum Console 2.6.7 assembly references Input System and TextMesh Pro. In Unity Package Manager install compatible **Input System 1.20.0** and **uGUI 2.6.0** (which includes TextMesh Pro) if missing, then import Quantum Console. Its bundled **Extras** also require the **Screen Capture** built-in module (`com.unity.modules.screencapture` 1.0.0); enable that module in Package Manager when importing those extras into a minimal project. Preserve the vendor's supported import selection. This explicit native vendor setup avoids importing source with unresolved references. The manual route requires these separate prerequisite actions; guided setup previews and prepares its explicitly reviewed missing packages; God's verified manifest still declares and resolves its own dependencies through UPM. If those vendor prerequisites are missing in an already imported project, use Package Manager manually, resolve the compilation errors and recheck.
 
 **Open Package Manager** opens Unity's supported window. Choose **My Assets**, select your licensed assets, then use **Download** and **Import**. Alternatively, **Import licensed .unitypackage…** opens a file picker and Unity's native import selection. Preserve the vendor-supported installation paths. BigBang never copies or redistributes commercial assets, selects native import contents, purchases anything or invokes reflected internal Asset Store APIs. See [Unity's import workflow](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions-ap/upm-ui-import).
 
@@ -40,9 +42,9 @@ Only stable release tags with a matching package identity/version and compatible
 
 Watch the actual state: **Installing God**, **Installed - validating**, **Installed - compilation failed**, **Installation failed**, **Outcome unknown - check required**, or **God ready**. Package request success alone is insufficient. Readback must match the expected package ID, version, official Git repository and resolved commit, followed by fresh successful compilation and the verified Editor entry point.
 
-Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
+Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. The handoff refuses God versions older than 0.40.0 so saved older opening preferences cannot become update consent. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.8. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
+God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.8. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain preserved and receive an explicit upgrade explanation; the dashboard handoff is blocked until a manual-only release is installed. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 
@@ -70,7 +72,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

@@ -27,7 +27,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 CompilationSerial = CompilationEvidence.Record.serial
             };
             result.CompileDetails = result.Compilation == COMPILE_STATE.SUCCEEDED ? "Successful compilation observed in this Unity session." :
-                result.Compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compilation errors, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
+                result.Compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compiler warnings and errors through supported source/dependency fixes, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
                 result.Compilation == COMPILE_STATE.RUNNING ? "Wait for Unity's compilation and script reload to finish." :
                 !string.IsNullOrEmpty(CompilationEvidence.Record.inputError) ? "Compilation evidence is Unknown. " + CompilationEvidence.Record.inputError :
                 "Compilation evidence is Unknown. Check prerequisites can request one readiness compilation after both libraries are technically available.";

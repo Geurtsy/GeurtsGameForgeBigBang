@@ -3,7 +3,8 @@ $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $packageRoot 'package.json') -Raw | ConvertFrom-Json
 $target = Get-Content -LiteralPath (Join-Path $packageRoot 'Editor/GodInstallation.json') -Raw | ConvertFrom-Json
-if ($manifest.name -cne 'com.geurts.gameforge.bigbang' -or $manifest.version -cne '0.8.8' -or $manifest.unity -cne '6000.6' -or $manifest.unityRelease -cne '3f1') { throw 'Package identity, version or supported Unity baseline is inconsistent.' }
+$release = Get-Content -LiteralPath (Join-Path $packageRoot 'ReleaseDocumentation.json') -Raw | ConvertFrom-Json
+if ($manifest.name -cne 'com.geurts.gameforge.bigbang' -or $manifest.version -cne $release.packageVersion -or $manifest.unity -cne '6000.6' -or $manifest.unityRelease -cne '3f1') { throw 'Package identity, version or supported Unity baseline is inconsistent.' }
 $expectedModules = @('com.unity.modules.imgui','com.unity.modules.jsonserialize','com.unity.modules.uielements')
 $actualModules = @($manifest.dependencies.PSObject.Properties.Name | Sort-Object)
 if (Compare-Object $expectedModules $actualModules) { throw 'BigBang has an unexpected dependency.' }

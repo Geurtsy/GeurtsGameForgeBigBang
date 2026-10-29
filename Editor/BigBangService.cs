@@ -30,7 +30,8 @@ namespace Geurts.GameForge.BigBang.Editor
                 string projectRoot = Path.GetDirectoryName(Application.dataPath);
                 _resolver = new GitReleaseResolver(Target, projectRoot);
                 Controller = new InstallationController(Target, new UnityPackageAdapter(), new PrerequisiteChecker(),
-                    new OperationStore(projectRoot), new GodHandoff(), session, _resolver);
+                    new OperationStore(projectRoot), new GodHandoff(), session, _resolver,
+                    () => GuidedSetupService.OwnsOperation ? "Finish or stop guided setup before an individual action." : null);
                 _invalidated = true;
                 CompilationEvidence.Changed += Invalidate;
                 EditorApplication.playModeStateChanged += PlayStateChanged;

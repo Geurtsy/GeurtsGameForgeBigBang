@@ -1,5 +1,7 @@
 # Steam preparation
 
+The primary flow in 0.9.0 is **Start setup → review → Approve setup**, with explicit existing-game adoption and separate owner confirmations. Read [Guided setup and preservation](GuidedSetup.md). The six manual actions below remain available in a collapsed recovery section. Guided setup requires a published manual-only God 0.40.0 or newer; a draft is not substituted. See the matching candidate evidence for unverified acceptance.
+
 ## Help
 
 The Steam API through Steamworks.NET is mandatory for BigBang installation readiness and its existing-God handoff. BigBang itself has no God, Steamworks.NET or licensed-library assembly dependency. Opening its window or Help does not install packages or start Steam. Step 2 contains the required Steam API action; step 3 verifies all required APIs and successful project compilation.
@@ -34,7 +36,7 @@ Supported BigBang code remains its independent owner API; initial installation a
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.imgui": "1.0.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

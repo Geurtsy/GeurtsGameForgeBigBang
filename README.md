@@ -1,10 +1,12 @@
 # Geurts Game Forge BigBang
 
+Requires the published independent **Geurts Game Forge Compatibility 0.1.0** prerequisite. Read [Getting started](Documentation~/GettingStarted.md) before installation; exact source profiles and explicit preparation stay in Compatibility.
+
 The Steam API through Steamworks.NET 2025.164.1 is mandatory alongside Odin Inspector and Quantum Console. BigBang verifies it before both installation and existing-God handoff, while preserving existing packages. See [Steam preparation](Documentation~/SteamPreparation.md). Local verification needs no native Steam session or release pipeline.
 
 See [release capabilities and supported AI usage](Documentation~/AIUsability.md) for operation inputs and [this release validation](Documentation~/AIUsabilityValidation.json) for tested scope. Older fixture counts below are historical evidence and do not certify this release.
 
-Version **0.8.8**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.1 in God 0.34.0 or later.
+Version **0.9.0**. Independent Windows Editor installer for Unity **6000.6.3f1 or newer**. Its [Commandments handoff](Documentation~/CommandmentsHandoff.md) uses the public API 1.3 in God 0.44.0 or later.
 
 BigBang prepares licensed prerequisites, resolves the latest published compatible God release from its official Git repository and installs its exact commit, verifies package identity and compilation, and offers an explicit God handoff. It compiles before God, Odin Inspector, Quantum Console, Input System, uGUI or TextMesh Pro is installed, including with a stale `ODIN_INSPECTOR` symbol.
 
@@ -44,9 +46,10 @@ BigBang and BigCrunch use one scrolling content area, including their headers an
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.imgui": "1.0.0"
+    "com.unity.modules.imgui": "1.0.0",
+    "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

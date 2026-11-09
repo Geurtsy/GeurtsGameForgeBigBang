@@ -64,8 +64,8 @@ namespace Geurts.GameForge.BigBang.Editor
 
     internal sealed class Readiness
     {
-        internal bool SupportedHost, SupportedUnity, Odin, Quantum, Steam, Entry;
-        internal string Host, Unity, MinimumUnity, BusyReason, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
+        internal bool SupportedHost, SupportedUnity, Compatibility, Odin, Quantum, Steam, Entry;
+        internal string Host, Unity, MinimumUnity, BusyReason, CompatibilityDetails, OdinDetails, QuantumDetails, SteamDetails, CompileDetails, EntryDetails;
         internal COMPILE_STATE Compilation;
         internal int CompilationSerial;
         internal string BlockReason => GodBlockReason;
@@ -76,6 +76,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 if (!SupportedHost) return "Use the supported Windows Editor host. " + Host;
                 if (!SupportedUnity) return "Use Unity " + (MinimumUnity ?? UnityVersion.Minimum) + " or newer. Detected: " + Unity;
                 if (!string.IsNullOrEmpty(BusyReason)) return BusyReason;
+                if (!Compatibility) return CompatibilityDetails ?? "Validate required prerequisites in Compatibility before installing God.";
                 if (!Odin) return OdinDetails;
                 if (!Quantum) return QuantumDetails;
                 if (!Steam) return string.IsNullOrEmpty(SteamDetails) ? "Steam API is required. Add Steamworks.NET, then check prerequisites." : SteamDetails;

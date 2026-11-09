@@ -3,13 +3,13 @@ $ErrorActionPreference = 'Stop'
 $packageRoot = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $packageRoot 'package.json') -Raw | ConvertFrom-Json
 $target = Get-Content -LiteralPath (Join-Path $packageRoot 'Editor/GodInstallation.json') -Raw | ConvertFrom-Json
-if ($manifest.name -cne 'com.geurts.gameforge.bigbang' -or $manifest.version -cne '0.8.8' -or $manifest.unity -cne '6000.6' -or $manifest.unityRelease -cne '3f1') { throw 'Package identity, version or supported Unity baseline is inconsistent.' }
-$expectedModules = @('com.unity.modules.imgui','com.unity.modules.jsonserialize','com.unity.modules.uielements')
+if ($manifest.name -cne 'com.geurts.gameforge.bigbang' -or $manifest.version -cne '0.9.0' -or $manifest.unity -cne '6000.6' -or $manifest.unityRelease -cne '3f1') { throw 'Package identity, version or supported Unity baseline is inconsistent.' }
+$expectedModules = @('com.geurts.gameforge.compatibility','com.unity.modules.imgui','com.unity.modules.jsonserialize','com.unity.modules.uielements')
 $actualModules = @($manifest.dependencies.PSObject.Properties.Name | Sort-Object)
 if (Compare-Object $expectedModules $actualModules) { throw 'BigBang has an unexpected dependency.' }
 $assembly = Get-Content -LiteralPath (Join-Path $packageRoot 'Editor/Geurts.GameForge.BigBang.Editor.asmdef') -Raw | ConvertFrom-Json
-if (@($assembly.includePlatforms).Count -ne 1 -or $assembly.includePlatforms[0] -cne 'Editor' -or @($assembly.references).Count -ne 0 -or -not $assembly.overrideReferences -or @($assembly.precompiledReferences).Count -ne 0) { throw 'BigBang must remain Editor-only and compile-independent.' }
-if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.27.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '3f3c7795ecf01202ec97fcb91ec0db910adbeb2b' -or $target.unity -cne '6000.6.3f1') { throw 'The bundled minimum God compatibility profile is inconsistent.' }
+if (@($assembly.includePlatforms).Count -ne 1 -or $assembly.includePlatforms[0] -cne 'Editor' -or (@($assembly.references).Count -ne 1 -or $assembly.references[0] -cne 'Geurts.GameForge.Compatibility.Editor') -or -not $assembly.overrideReferences -or @($assembly.precompiledReferences).Count -ne 0) { throw 'BigBang must remain Editor-only and compile-independent.' }
+if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.44.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '9e37333d3d36082171923e7707d2b9fcb3dd7bfe' -or $target.unity -cne '6000.6.3f1') { throw 'The bundled minimum God compatibility profile is inconsistent.' }
 & (Join-Path $PSScriptRoot 'SyncEditorTheme.ps1') -GodRoot $GodRoot -Check
 $identities = [Collections.Generic.HashSet[string]]::new()
 foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Editor') -Recurse -File) + @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Tests') -Recurse -File)) {

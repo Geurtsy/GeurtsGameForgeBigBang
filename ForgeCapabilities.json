@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.9",
+  "packageVersion": "0.9.0",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -27,10 +27,17 @@
     },
     {
       "id": "steamworks_net",
-      "detail": "Mandatory for installation and existing-God handoff; exact official Git pin, current managed API/compilation and Windows x64 plugin evidence. Existing packages are preserved.",
+      "detail": "Mandatory for handoff: original official exact pin, or exact maintained 2025.164.2-geurts.1 source admitted by Compatibility and fresh Windows x64 target. Current managed API/compilation/plugin evidence remains required. No automatic replacement.",
       "kind": "external_integration",
       "minimumVersion": "2025.164.1",
       "required": true
+    },
+    {
+      "id": "com.geurts.gameforge.compatibility",
+      "kind": "package",
+      "minimumVersion": "0.1.0",
+      "required": true,
+      "detail": "Independent pre-God Editor/source compatibility owner. Explicit Validate and private Prepare; supported project API changes require separate confirmation. No vendor code or warning filters."
     }
   ],
   "features": [

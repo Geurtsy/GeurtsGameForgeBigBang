@@ -5,6 +5,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify explicit first-install bootstrap safety
+        shell: pwsh
+        run: python -m unittest discover -s Tools~/Tests -p test_bootstrap.py -v
       - name: Verify current guides, capabilities and matching Unity evidence
         shell: pwsh
         run: '& ./Tools~/Validate-Release.ps1 -RequireUnityEvidence'

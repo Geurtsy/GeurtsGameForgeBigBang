@@ -1,6 +1,6 @@
 # AI usability in Geurts Game Forge BigBang
 
-Release 0.8.9. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
+Release 0.9.0. `ForgeCapabilities.json` is this release's machine-readable declaration. Read installed package metadata and discovered owner providers separately; declaration alone never proves readiness. Planned features remain unavailable. Consumers update manually from Git.
 
 This independent package declares metadata without acquiring a God dependency. Its existing owner APIs remain authoritative; God automation operations are not advertised.
 
@@ -8,10 +8,11 @@ This independent package declares metadata without acquiring a God dependency. I
 
 ## Read only for the task
 
-After the current Commandments entry and manifest, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
+After the current Commandments AGENTS.md entry, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
 
 | Task | Minimum package reading |
 |---|---|
+| First installation without Core/God/vendor assemblies | [Host preview and explicit first installation](GettingStarted.md#install-bigbang) |
 | Prepare libraries and install God | [Read this section](GettingStarted.md) |
 | Verify Steam prerequisites | [Read this section](SteamPreparation.md) |
 | Understand installation ownership | [Read this section](Architecture.md) |
@@ -52,9 +53,10 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.imgui": "1.0.0"
+    "com.unity.modules.imgui": "1.0.0",
+    "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

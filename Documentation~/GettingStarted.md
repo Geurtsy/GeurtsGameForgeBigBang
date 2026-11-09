@@ -1,18 +1,31 @@
-# Getting started with BigBang 0.8.9
+# Getting started with BigBang 0.9.0
+
+Install the published **Geurts Game Forge Compatibility 0.1.0** prerequisite explicitly before this package. Compatibility is independent of God and licensed vendor assemblies. Its `Documentation~/AIUsability.md` owns exact profiles, the pre-compile host route, validation, private source preparation and separately confirmed native API-profile changes. Select prepared private Git source through the vendor's supported import or Unity Package Manager flow; then compile and validate the complete dependency graph. Opening tools never updates packages or rewrites vendor files. In BigBang, use **Set up Compatibility** in the first setup step; it runs the central read-only preflight and opens the explicit preparation UI before library imports or God installation.
+
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
 
 ## Install BigBang
 
-1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Unity can find Git on PATH. [Unity Git prerequisites](https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/managing-packages-window/upm-ui-actions/upm-ui-giturl) apply.
-2. Authenticate Git access to `Geurtsy/GeurtsGameForgeBigBang` and `Geurtsy/com.geurts.gameforge.god`. These are private repositories. Use your Git credential manager and an account with access; do not place tokens in a Git URL or project manifest. Unity Package Manager uses your Git credentials rather than your Asset Store login.
-3. In **Window > Package Management > Package Manager**, select **Install package from git URL**. Copy the current compatible BigBang release's immutable commit source from the [Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). The package lives at the repository root and needs no `?path=` suffix. Keep the immutable source; do not use `main` or a development branch.
-4. Open **Tools > Geurts Game Forge > BigBang**. Opening/restoration starts no downloads, purchases, imports, package requests or compilation.
+The first installation must select the independent Compatibility source before dependent assemblies can compile. The BigBang window becomes available after that prerequisite is resolved.
 
-This release presents six numbered setup steps and makes Steam API verification mandatory for installation and BigBang handoff. Its tested scope is recorded in the matching release evidence. Interactive visual checks are skipped at the user's direction and are not recorded as passed.
+1. Install [Git for Windows](https://git-scm.com/downloads/win), restart Unity, and ensure Git is on PATH. Authenticate access to the private Core, BigBang and God repositories through your Git credential manager.
+2. Close the target project in Unity. From this published BigBang source archive or checkout, run the independent host preview using Python3.10 or newer:
 
-Follow the window's steps: **1. Install required libraries; 2. Install required Steam API; 3. Verify all prerequisites; 4. Get latest God source; 5. Install and verify God; 6. Continue with God.** If Odin Inspector and Quantum Console are already installed, verify them in step 3. Steamworks.NET is required even when God is already installed. Red borders mean action required, Orange means not checked/waiting/checking, and Green means that step is verified complete. The written status remains visible when a step is collapsed; unknown compilation never counts as complete.
+   ```powershell
+   python "Tools~/bootstrap.py" --project "C:/MyUnityProject"
+   ```
 
-The prerequisite form and bottom operation controls scroll independently. In a short or narrow window, scroll the form to reach Steam preparation and Help; scroll the bottom area when an expanded operation message needs more room. Disabled actions keep their current recovery reason beside them.
+3. Review the physical project path, exact Core and BigBang versions/Git commits and the `planSha256`. Apply only that reviewed plan explicitly:
+
+   ```powershell
+   python "Tools~/bootstrap.py" --project "C:/MyUnityProject" --apply --approve-plan "<reviewed planSha256>"
+   ```
+
+The host verifies the actually published immutable stable Core0.1.0 and BigBang0.9.0 releases through the [GitHub release API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name), resolves their protected tags to exact commits, and validates package identities and the independent Editor assembly graph. It adds both direct Git entries to the selected project manifest in one atomic write, with Compatibility first. This satisfies Git UPM's required-source boundary before Unity compiles BigBang; it does not assume a missing-Core window can open. A complete original manifest backup is retained in `Library/GeurtsGameForgeBigBang/BootstrapBackups/`. Existing other dependencies, registries and settings are retained. A different existing Core/BigBang source, changed review context, embedded owner or open project is preserved and blocks this first-install action; use the normal explicit update/reconciliation workflow for an existing installation.
+
+As a manual alternative, copy the exact published Compatibility Git source from the current Commandments catalogue into Unity Package Manager first. Wait for successful compilation, then add the catalogue's published BigBang Git source. Verify Compatibility0.1.0 and BigBang0.9.0 or later compatible stable releases, with their published immutable commit pins. Both packages remain Git installations; no registry identifier or transitive Git dependency is invented.
+
+Open the project in Unity, then **Tools > Geurts Game Forge > BigBang**. Start with **Set up Compatibility** in step1. This runs central read-only preflight and opens the central explicit preparation UI before vendor imports or God installation. If existing broken vendor code prevents the Editor from compiling, use Compatibility's standalone host preparation route from its own source archive. Package source selection does not authorize vendor rewriting, project-profile migration, later updates or God installation.
 
 ## Prepare prerequisites
 
@@ -42,7 +55,7 @@ Watch the actual state: **Installing God**, **Installed - validating**, **Instal
 
 Select **Open Game Forge God** when ready. It executes `Tools/Geurts Game Forge/Game Forge God`. Opening is deliberate: God's normal layout and saved opening preferences can apply. BigBang never opens God automatically. Handoff errors are reported separately and retain the installation result.
 
-God 0.34.0/API 1.1 provides the foundation handoff used by BigBang 0.8.8. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
+Historical BigBang0.8.8 used God0.34.0/API1.1. BigBang0.9.0 requires God0.44.0/API1.3 and the Compatibility prerequisite for foundation handoff. Select the explicit local foundation check, open God's Commandments interface, or request its separately confirmed content update. God owns the content engine and its four reviewed targets; BigBang calls only the public API. Older God installations remain accessible through Open God and receive an explicit upgrade explanation for foundation actions. The passive Companion 0.15.1 adapter is optional for legacy integrations. Runtime bootstrap and SCN_BigBang remain later God-owned actions; Diagnostics and Angels own their optional workflows.
 
 ## Recovery and existing installations
 
@@ -68,9 +81,10 @@ Installed registry and Unity module versions are reviewed as exact retained entr
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.imgui": "1.0.0"
+    "com.unity.modules.imgui": "1.0.0",
+    "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

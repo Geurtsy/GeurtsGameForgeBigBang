@@ -23,14 +23,23 @@ namespace Geurts.GameForge.BigBang.Editor
                 Host = SystemInfo.operatingSystem, Unity = Application.unityVersion, MinimumUnity = target.unity,
                 SupportedHost = Application.platform == RuntimePlatform.WindowsEditor,
                 SupportedUnity = UnityVersion.IsAtLeast(Application.unityVersion, target.unity),
-                BusyReason = BusyReason(), Compilation = CompilationEvidence.State,
+                BusyReason = BusyReason(),
                 CompilationSerial = CompilationEvidence.Record.serial
             };
+            // A busy host cannot authorize setup and must not read compilation fingerprints or library inventories.
+            if (!string.IsNullOrEmpty(result.BusyReason))
+            {
+                result.Compilation = COMPILE_STATE.UNKNOWN; result.CompileDetails = result.BusyReason; return result;
+            }
+            result.Compilation = CompilationEvidence.State;
             result.CompileDetails = result.Compilation == COMPILE_STATE.SUCCEEDED ? "Successful compilation observed in this Unity session." :
                 result.Compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compilation errors, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
                 result.Compilation == COMPILE_STATE.RUNNING ? "Wait for Unity's compilation and script reload to finish." :
                 !string.IsNullOrEmpty(CompilationEvidence.Record.inputError) ? "Compilation evidence is Unknown. " + CompilationEvidence.Record.inputError :
                 "Compilation evidence is Unknown. Check prerequisites can request one readiness compilation after both libraries are technically available.";
+            var compatibility = Geurts.GameForge.Compatibility.Editor.CompatibilityPreflight.InspectInstalledPrerequisites();
+            result.Compatibility = compatibility.Admitted;
+            result.CompatibilityDetails = string.Join(" ", compatibility.Findings ?? Array.Empty<string>());
             string[] paths = AssetDatabase.GetAllAssetPaths();
             UnityEditor.Compilation.Assembly[] graph = CompilationPipeline.GetAssemblies(AssembliesType.Editor);
             result.Odin = CheckLibrary(target, "Odin Inspector", paths, graph, out result.OdinDetails);
@@ -59,7 +68,7 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             foreach (var capability in target.capabilities.Where(item => item.library == library))
             {
-                Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(item => item.GetName().Name == capability.assembly).ToArray();
+                Assembly[] assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == capability.assembly).ToArray();
                 if (assemblies.Length != 1)
                 { details = "Unavailable: " + library + " needs " + capability.assembly + ". Import your licensed library through My Assets or a local .unitypackage, then recheck."; return false; }
                 Assembly assembly = assemblies[0];
@@ -77,7 +86,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static bool CurrentAssembly(Assembly assembly, string[] paths, UnityEditor.Compilation.Assembly[] graph)
         {
             string location;
-            try { location = Path.GetFullPath(assembly.Location); } catch (NotSupportedException) { return false; }
+            try { location = Path.GetFullPath(UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(assembly)); } catch (NotSupportedException) { return false; }
             if (!File.Exists(location)) return false;
             var script = graph.FirstOrDefault(item => item.name == assembly.GetName().Name);
             if (script != null) return script.sourceFiles.Length > 0 && script.sourceFiles.All(File.Exists) &&
@@ -90,12 +99,12 @@ namespace Geurts.GameForge.BigBang.Editor
         internal static bool VerifyEntry(InstallationTarget target, UnityEditor.Compilation.Assembly[] graph, out string reason)
         {
             reason = "God's verified Editor entry point is unavailable. Complete imports and compilation, then recheck.";
-            Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(item => item.GetName().Name == target.entryAssembly);
+            Assembly assembly = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().FirstOrDefault(item => item.GetName().Name == target.entryAssembly);
             var compiled = graph.FirstOrDefault(item => item.name == target.entryAssembly);
             var package = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == target.packageId);
             if (assembly == null || compiled == null || package == null || !compiled.sourceFiles.Any(path =>
                 Path.GetFullPath(path).StartsWith(Path.GetFullPath(package.resolvedPath) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) ||
-                !string.Equals(Path.GetFullPath(compiled.outputPath), Path.GetFullPath(assembly.Location), StringComparison.OrdinalIgnoreCase)) return false;
+                !string.Equals(Path.GetFullPath(compiled.outputPath), Path.GetFullPath(UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(assembly)), StringComparison.OrdinalIgnoreCase)) return false;
             Type type = assembly.GetType(target.entryType, false);
             MethodInfo method = type?.GetMethod(target.entryMethod, BindingFlags.Static | BindingFlags.Public, null, Type.EmptyTypes, null);
             if (method == null || method.ReturnType != typeof(void)) return false;

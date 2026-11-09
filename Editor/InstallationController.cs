@@ -235,6 +235,14 @@ namespace Geurts.GameForge.BigBang.Editor
             catch (Exception exception) { _resumeVerification = false; FailUnknown("Readiness compilation could not be requested: " + exception.Message); }
         }
 
+        /// <summary>Revokes cached readiness without scanning, writing, losing native handles or erasing a failed outcome.</summary>
+        internal void InvalidateLocalEvidence()
+        {
+            Readiness = null;
+            if (!Active && Record.stage == INSTALL_STAGE.READY)
+                SetLocal(INSTALL_STAGE.NOT_CHECKED, "Local readiness changed. Select Check prerequisites to verify the current state.");
+        }
+
         internal void RefreshLocal()
         {
             Readiness = _probe.Inspect(Target);

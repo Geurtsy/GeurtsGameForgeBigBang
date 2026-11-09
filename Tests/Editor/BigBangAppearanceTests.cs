@@ -175,6 +175,31 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { window.Close(); }
         }
+        /// <summary>Starts the central prerequisite UI through the first-step action without acquiring packages or changing project settings.</summary>
+        [UnityTest] public IEnumerator FirstSetupActionStartsCompatibilityWithoutInstallingOrApplying()
+        {
+            string manifest = File.ReadAllText("Packages/manifest.json");
+            string settings = File.ReadAllText("ProjectSettings/ProjectSettings.asset");
+            var existing = Resources.FindObjectsOfTypeAll<EditorWindow>();
+            var window = ScriptableObject.CreateInstance<BigBangWindow>();
+            try
+            {
+                window.Show(); yield return null; window.CreateGUI(); yield return null;
+                var action = window.rootVisualElement.Q<Button>("bigbang_compatibility_setup");
+                Assert.That(action, Is.Not.Null);
+                Assert.That(action.GetFirstAncestorOfType<Foldout>(), Is.Null);
+                action.Focus(); using (var evt = NavigationSubmitEvent.GetPooled()) action.SendEvent(evt);
+                yield return null;
+                Assert.That(Resources.FindObjectsOfTypeAll<EditorWindow>().Any(item => item.GetType().FullName == "Geurts.GameForge.Compatibility.Editor.CompatibilityWindow"), Is.True);
+                Assert.That(File.ReadAllText("Packages/manifest.json"), Is.EqualTo(manifest));
+                Assert.That(File.ReadAllText("ProjectSettings/ProjectSettings.asset"), Is.EqualTo(settings));
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally
+            {
+                foreach (var item in Resources.FindObjectsOfTypeAll<EditorWindow>().Where(item => !existing.Contains(item))) item.Close();
+            }
+        }
         [UnityTest] public IEnumerator UnexpectedActionKeepsIndependentVisibleCorrection()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();

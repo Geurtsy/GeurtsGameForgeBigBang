@@ -1,6 +1,6 @@
-# BigBang 0.8.9 maintenance contract
+# BigBang 0.9.0 maintenance contract
 
-The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its built-in module dependencies support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
+The package has no God, vendor, Input System, uGUI or TextMesh Pro assembly reference. `Geurts.GameForge.BigBang.Editor` is explicitly Editor-only with precompiled references overridden to an empty list. Its required independent Compatibility dependency owns source/API preparation and read-only admission; it has no reverse God dependency. Built-in modules support UI Toolkit, JSON and Editor window behavior. Test Framework references belong only to the Editor test assembly; users need no test package to install BigBang.
 
 `BigBangWindow` presents separate Check prerequisites, Get Latest Git Source and Install God actions. The local check never starts release resolution. A successful Git lookup also refreshes local package inventory; a domain reload forgets that selection and the explicit source button reacquires it. Install still rechecks the latest release before freezing its target. `InstallationController` implements eligibility and operation ownership through narrow injectable interfaces, without a generic task framework. `PrerequisiteChecker` inspects local activity, imported assembly participation, required types/members and compilation evidence. `UnityPackageAdapter` uses supported UPM requests and registered metadata. `OperationStore` atomically saves one bounded intent beneath Library. `GodHandoff` executes the locally verified menu through Unity's supported API.
 
@@ -27,9 +27,10 @@ Installed registry and Unity module versions are reviewed as exact retained entr
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.imgui": "1.0.0"
+    "com.unity.modules.imgui": "1.0.0",
+    "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.8.9"
+  "packageVersion": "0.9.0"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

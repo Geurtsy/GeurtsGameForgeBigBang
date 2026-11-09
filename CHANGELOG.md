@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 - 2026-11-09
+
+- Add an independent first-install host preview and hash-bound explicit apply, verifying published immutable Core/BigBang sources before their assemblies compile.
+
+- Require the independent Compatibility core before God, with explicit navigation and fresh read-only admission before installation/handoff.
+- Keep vendor/source preparation and separately confirmed native project profile changes in Compatibility; no automatic package updates, source rewrites or warning filters.
+- Use current Unity6.6 assembly-context and assembly-path APIs without introducing God or vendor compile dependencies.
+
+
 ## 0.8.9 - 2026-10-23
 
 - Centralize the full BigCrunch workflow and retain concise consent/preservation warnings.

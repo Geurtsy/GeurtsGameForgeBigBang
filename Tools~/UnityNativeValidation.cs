@@ -76,7 +76,7 @@ namespace Geurts.GameForge.BigBang.Validation
 
         private static string Argument(string[] args, string name)
         { int index = Array.IndexOf(args, name); if (index < 0 || index + 1 >= args.Length) throw new ArgumentException("Missing " + name); return args[index + 1]; }
-        private static Type Service => AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(item => item.GetName().Name == "Geurts.GameForge.BigBang.Editor")?.GetType("Geurts.GameForge.BigBang.Editor.BigBangService");
+        private static Type Service => UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().FirstOrDefault(item => item.GetName().Name == "Geurts.GameForge.BigBang.Editor")?.GetType("Geurts.GameForge.BigBang.Editor.BigBangService");
         private static object Controller => Service?.GetField("Controller", Flags)?.GetValue(null);
         private static object Value(object instance, string name) => instance.GetType().GetField(name, Flags)?.GetValue(instance) ?? instance.GetType().GetProperty(name, Flags)?.GetValue(instance);
         private static object Call(object instance, string name) => instance.GetType().GetMethod(name, Flags).Invoke(instance, null);
@@ -99,7 +99,7 @@ namespace Geurts.GameForge.BigBang.Validation
                     if (PackageInfo.GetAllRegisteredPackages().Any(item => item.name == "com.geurts.gameforge.bigbang")) return;
                     var god = PackageInfo.GetAllRegisteredPackages().Single(item => item.name == "com.geurts.gameforge.god");
                     if (god.version != "0.27.0" || god.git?.hash != "3f3c7795ecf01202ec97fcb91ec0db910adbeb2b" || EditorUtility.scriptCompilationFailed) throw new Exception("God did not remain functional after BigBang removal.");
-                    if (!AppDomain.CurrentDomain.GetAssemblies().Any(item => item.GetName().Name == "Geurts.GameForge.God.Editor")) throw new Exception("God Editor assembly unavailable after removal.");
+                    if (!UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Any(item => item.GetName().Name == "Geurts.GameForge.God.Editor")) throw new Exception("God Editor assembly unavailable after removal.");
                     Complete(true, "BigBang removed through native UPM; God identity, source, commit and Editor assembly retained."); return;
                 }
                 if (mode == "invalid-source" || mode == "network-failure")

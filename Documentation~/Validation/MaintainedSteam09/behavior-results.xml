@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="46" result="Passed" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-09 13:13:21Z" end-time="2026-11-09 13:13:29Z" duration="8.0279647">
+  <test-suite type="TestSuite" id="1000" name="gfrv" fullname="gfrv" runstate="Runnable" testcasecount="1691" result="Passed" start-time="2026-11-09 13:13:21Z" end-time="2026-11-09 13:13:29Z" duration="8.027965" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1786" name="Geurts.GameForge.BigBang.Editor.Tests.dll" fullname="C:/gfe68/Library/ScriptAssemblies/Geurts.GameForge.BigBang.Editor.Tests.dll" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-11-09 13:13:21Z" end-time="2026-11-09 13:13:22Z" duration="0.308172" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58784" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1787" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-11-09 13:13:21Z" end-time="2026-11-09 13:13:22Z" duration="0.263888" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1788" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.228847" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1789" name="BigBang" fullname="Geurts.GameForge.BigBang" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.193014" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1791" name="Editor" fullname="Geurts.GameForge.BigBang.Editor" runstate="Runnable" testcasecount="195" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.163583" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1792" name="Tests" fullname="Geurts.GameForge.BigBang.Editor.Tests" runstate="Runnable" testcasecount="195" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.120395" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1743" name="SteamPrerequisiteTests" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.068995" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1749" name="AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation" methodname="AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="888002901" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.019486" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1751" name="DifferingInstallationAndConflictingImportArePreserved" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved" methodname="DifferingInstallationAndConflictingImportArePreserved" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="1274948919" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.000802" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1747" name="MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified" methodname="MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="583311989" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.005010" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1746" name="MissingSteamAlwaysBlocksEvenWithoutDiagnosticText" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.009254" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1744" name="MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)" methodname="MissingSteamAlwaysBlocksEvenWithoutDiagnosticText" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="1007517715" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.000313" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1745" name="MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(&quot;&quot;)" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(&quot;&quot;)" methodname="MissingSteamAlwaysBlocksEvenWithoutDiagnosticText" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="696466322" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.000089" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1753" name="PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt" methodname="PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="369726128" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.000174" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1752" name="PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest" methodname="PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="296247725" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.003827" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1750" name="ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck" methodname="ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="708060889" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.000575" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1748" name="WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd" fullname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd" methodname="WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd" classname="Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests" runstate="Runnable" seed="1265748403" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:22Z" duration="0.001322" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="2913" name="Geurts.GameForge.Steam.Editor.Tests.dll" fullname="C:/gfe68/Library/ScriptAssemblies/Geurts.GameForge.Steam.Editor.Tests.dll" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.321546" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58784" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="2914" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.319091" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2915" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.316722" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="2919" name="Examples" fullname="Geurts.GameForge.Examples" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.140536" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="2920" name="Tests" fullname="Geurts.GameForge.Examples.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.139034" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="2911" name="SteamIntegrationRecipeTests" fullname="Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests" classname="Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.137382" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="2912" name="LocalConfigurationRequiresUnchangedReviewedEvidence" fullname="Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests.LocalConfigurationRequiresUnchangedReviewedEvidence" methodname="LocalConfigurationRequiresUnchangedReviewedEvidence" classname="Geurts.GameForge.Examples.Tests.SteamIntegrationRecipeTests" runstate="Runnable" seed="130076116" result="Passed" start-time="2026-11-09 13:13:22Z" end-time="2026-11-09 13:13:29Z" duration="7.134879" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="2916" name="Steam" fullname="Geurts.GameForge.Steam" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.172697" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="2917" name="Editor" fullname="Geurts.GameForge.Steam.Editor" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.164048" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="2918" name="Tests" fullname="Geurts.GameForge.Steam.Editor.Tests" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.157244" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="2840" name="SteamCustomerLaunchTests" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.019633" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="2842" name="CustomerEditorPlayNeverRestartsOrInitializes" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerEditorPlayNeverRestartsOrInitializes" methodname="CustomerEditorPlayNeverRestartsOrInitializes" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" seed="1550395316" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.007201" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2845" name="CustomerRestartIsAnExplicitOptIn" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.CustomerRestartIsAnExplicitOptIn" methodname="CustomerRestartIsAnExplicitOptIn" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" seed="47549941" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.002325" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2841" name="RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid" methodname="RealIdentityIsRequiredAndLegacyDeferredSettingsStayInvalid" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" seed="902969493" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001437" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2844" name="RestartFalsePrecedesInitAndUsesTheCustomerIdentity" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartFalsePrecedesInitAndUsesTheCustomerIdentity" methodname="RestartFalsePrecedesInitAndUsesTheCustomerIdentity" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" seed="782536096" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.002139" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2843" name="RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests.RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown" methodname="RestartTrueQuitsWithoutInitializationOrOwnedNativeShutdown" classname="Geurts.GameForge.Steam.Editor.Tests.SteamCustomerLaunchTests" runstate="Runnable" seed="2132242509" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001603" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="2878" name="SteamServicesTests" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.051085" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="2895" name="BindingValidationAndUtf8InputsArePassive" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.BindingValidationAndUtf8InputsArePassive" methodname="BindingValidationAndUtf8InputsArePassive" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1760036081" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.004286" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2880" name="CachedAchievementAndTypedStatsNeedExplicitAcknowledgement" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CachedAchievementAndTypedStatsNeedExplicitAcknowledgement" methodname="CachedAchievementAndTypedStatsNeedExplicitAcknowledgement" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="153340882" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.013161" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2893" name="CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence" methodname="CancellationBeforeDispatchAndAfterDispatchHaveDifferentEvidence" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="990051953" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.004287" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2891" name="CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess" methodname="CloudBusyTimeoutAndLateCallbackDoNotClaimUndoOrSuccess" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1114595567" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001765" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2889" name="CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch" methodname="CloudScopeOptInLimitsQuotaAndOfflineStateRefuseDispatch" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1008450518" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.000653" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2881" name="FailedStoreDoesNotCertifyAchievements" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.FailedStoreDoesNotCertifyAchievements" methodname="FailedStoreDoesNotCertifyAchievements" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="950416128" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001171" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2884" name="InvalidApiAndNonfiniteValuesPreserveTheCache" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.InvalidApiAndNonfiniteValuesPreserveTheCache" methodname="InvalidApiAndNonfiniteValuesPreserveTheCache" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1254627350" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.000466" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2879" name="LocalModeAndDisabledServicesNeverResolveAnAdapter" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.LocalModeAndDisabledServicesNeverResolveAnAdapter" methodname="LocalModeAndDisabledServicesNeverResolveAnAdapter" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1255307542" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001118" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2892" name="NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry" methodname="NativeIoFailureRetainsUncertaintyAndBlocksCloudRetry" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1366251744" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001139" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2885" name="NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache" methodname="NewCloudFileIsScopedCopiedAndAcknowledgesOnlyTheCache" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="987682876" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001139" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2886" name="NewOnlyPreservesExistingDataAndReplacementRequiresContentReview" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.NewOnlyPreservesExistingDataAndReplacementRequiresContentReview" methodname="NewOnlyPreservesExistingDataAndReplacementRequiresContentReview" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1849824754" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.003711" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2890" name="OversizedRemoteFilesArePreservedWithoutReading" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.OversizedRemoteFilesArePreservedWithoutReading" methodname="OversizedRemoteFilesArePreservedWithoutReading" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="994028607" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.000345" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2888" name="ReadAccountAndMetadataChangesDiscardReturnedData" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReadAccountAndMetadataChangesDiscardReturnedData" methodname="ReadAccountAndMetadataChangesDiscardReturnedData" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="789259384" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001471" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2887" name="ReviewedReplacementChecksAccountAndExactFile" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ReviewedReplacementChecksAccountAndExactFile" methodname="ReviewedReplacementChecksAccountAndExactFile" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1204453368" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001686" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2894" name="ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims" methodname="ShutdownCompletesOwnedReadsAndWritesWithoutNativeUndoClaims" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="271115625" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001156" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2883" name="StatsAccountChangeDoesNotAcknowledgeAnotherAccount" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsAccountChangeDoesNotAcknowledgeAnotherAccount" methodname="StatsAccountChangeDoesNotAcknowledgeAnotherAccount" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="914309870" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001065" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2882" name="StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests.StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement" methodname="StatsTimeoutBlocksRetryAndIgnoresLateAcknowledgement" classname="Geurts.GameForge.Steam.Editor.Tests.SteamServicesTests" runstate="Runnable" seed="1063291953" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001195" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="2896" name="SteamSessionTests" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.065232" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="2905" name="CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased" methodname="CleanupFailureIsRetainedWhileOtherOwnedResourcesAreReleased" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1700367627" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.003558" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2901" name="DisconnectAndPersonaChangesRemainSeparateFromInitializedSession" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DisconnectAndPersonaChangesRemainSeparateFromInitializedSession" methodname="DisconnectAndPersonaChangesRemainSeparateFromInitializedSession" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="74264787" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.002357" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2909" name="DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities" methodname="DuplicateProviderCannotAcquireAnotherBackendOrReplaceExistingCapabilities" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1056957693" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.003810" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2898" name="EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults" methodname="EditorAuthoringStaysPassiveEvenWithSavedNativeTestDefaults" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1130194699" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001392" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2903" name="ExplicitStopDuringPumpKeepsStoppedStatus" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.ExplicitStopDuringPumpKeepsStoppedStatus" methodname="ExplicitStopDuringPumpKeepsStoppedStatus" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="613191052" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.002009" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2900" name="FailedInitializationDisposesPartialAdapterAndNeverPumps" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.FailedInitializationDisposesPartialAdapterAndNeverPumps" methodname="FailedInitializationDisposesPartialAdapterAndNeverPumps" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="532332093" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.004142" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2904" name="LateCallbacksAfterFailureCannotResurrectCachedReadiness" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LateCallbacksAfterFailureCannotResurrectCachedReadiness" methodname="LateCallbacksAfterFailureCannotResurrectCachedReadiness" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="608669216" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001684" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2897" name="LocalModeNeverCreatesBackendHostOrNativeGuard" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.LocalModeNeverCreatesBackendHostOrNativeGuard" methodname="LocalModeNeverCreatesBackendHostOrNativeGuard" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1062076349" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001530" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2906" name="OverlayNotificationsAreDeduplicatedAndResetOnStop" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.OverlayNotificationsAreDeduplicatedAndResetOnStop" methodname="OverlayNotificationsAreDeduplicatedAndResetOnStop" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="762154125" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.003340" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2908" name="PumpFailureClearsActiveOverlayForInputConsumers" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureClearsActiveOverlayForInputConsumers" methodname="PumpFailureClearsActiveOverlayForInputConsumers" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1011676458" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001900" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2902" name="PumpFailureStopsAndDisposesOnceAndClearsIdentity" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.PumpFailureStopsAndDisposesOnceAndClearsIdentity" methodname="PumpFailureStopsAndDisposesOnceAndClearsIdentity" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="599714510" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001751" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2907" name="RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers" methodname="RemovingOwnerRemovesNeutralCapabilitiesForOptionalConsumers" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="348848253" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001811" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2910" name="SharedNativeConsumerPreservesOwnerAndReportsWithdrawal" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.SharedNativeConsumerPreservesOwnerAndReportsWithdrawal" methodname="SharedNativeConsumerPreservesOwnerAndReportsWithdrawal" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="1420557492" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.029134" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="2899" name="UnsupportedConfigurationFailsWithoutNativeAcquisition" fullname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests.UnsupportedConfigurationFailsWithoutNativeAcquisition" methodname="UnsupportedConfigurationFailsWithoutNativeAcquisition" classname="Geurts.GameForge.Steam.Editor.Tests.SteamSessionTests" runstate="Runnable" seed="57074847" result="Passed" start-time="2026-11-09 13:13:29Z" end-time="2026-11-09 13:13:29Z" duration="0.001730" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:\gfe68-evidence\SteamBridge041\behavior-results.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

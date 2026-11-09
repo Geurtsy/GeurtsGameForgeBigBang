@@ -23,9 +23,15 @@ namespace Geurts.GameForge.BigBang.Editor
                 Host = SystemInfo.operatingSystem, Unity = Application.unityVersion, MinimumUnity = target.unity,
                 SupportedHost = Application.platform == RuntimePlatform.WindowsEditor,
                 SupportedUnity = UnityVersion.IsAtLeast(Application.unityVersion, target.unity),
-                BusyReason = BusyReason(), Compilation = CompilationEvidence.State,
+                BusyReason = BusyReason(),
                 CompilationSerial = CompilationEvidence.Record.serial
             };
+            // A busy host cannot authorize setup and must not read compilation fingerprints or library inventories.
+            if (!string.IsNullOrEmpty(result.BusyReason))
+            {
+                result.Compilation = COMPILE_STATE.UNKNOWN; result.CompileDetails = result.BusyReason; return result;
+            }
+            result.Compilation = CompilationEvidence.State;
             result.CompileDetails = result.Compilation == COMPILE_STATE.SUCCEEDED ? "Successful compilation observed in this Unity session." :
                 result.Compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compilation errors, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
                 result.Compilation == COMPILE_STATE.RUNNING ? "Wait for Unity's compilation and script reload to finish." :

@@ -124,9 +124,9 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         }
         internal sealed class FakeProbe : IReadinessProbe
         {
-            internal int Compiles;
+            internal int Compiles, Inspects;
             internal Readiness Value = new Readiness { SupportedHost = true, SupportedUnity = true, Compatibility = true, Odin = true, Quantum = true, Steam = true, Entry = true, Compilation = COMPILE_STATE.SUCCEEDED, CompilationSerial = 7, OdinDetails = "Odin missing", QuantumDetails = "Quantum missing", SteamDetails = "Steam missing", CompileDetails = "Compilation unknown", EntryDetails = "Entry unavailable" };
-            public Readiness Inspect(InstallationTarget target) => Value;
+            public Readiness Inspect(InstallationTarget target) { Inspects++; return Value; }
             public void RequestCompilation() { Compiles++; }
         }
         internal sealed class FakeStore : IOperationStore

@@ -182,6 +182,8 @@ namespace Geurts.GameForge.BigBang.Editor
         }
         internal static void Tick()
         {
+            // Keep the dispatched native request owned; defer admission until the host can perform setup.
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating || BuildPipeline.isBuildingPlayer) return;
             if (_controller == null) return;
             try
             {

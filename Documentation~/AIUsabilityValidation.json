@@ -5,14 +5,14 @@
   "sourceFingerprint": "d62031e465a9d2f5dbb6caa85b9a3091da7b932ee6beeb9fb82a17e399394df9",
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# content hashes and sorted relative paths.",
   "unityVersion": "6000.6.3f1",
-  "candidateCommit": "d5a72beca30feaa9a8cbacda9d894665aaca4680",
-  "testedCandidateCommit": "d5a72beca30feaa9a8cbacda9d894665aaca4680",
+  "candidateCommit": "f262442a76d8543af952cf01ae17005ddc3999f5",
+  "testedCandidateCommit": "f262442a76d8543af952cf01ae17005ddc3999f5",
   "sourceKind": "git",
-  "resolvedPackageHash": "d5a72beca30feaa9a8cbacda9d894665aaca4680",
+  "resolvedPackageHash": "f262442a76d8543af952cf01ae17005ddc3999f5",
   "recordedUtc": "2026-11-09T21:46:56.16292+08:00",
   "documentationAuthorityCommit": "da5b8192370eefc288aaf95a30e8c07870709aa8",
-  "publicationReady": false,
-  "passed": 88,
+  "publicationReady": true,
+  "passed": 97,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
@@ -103,7 +103,16 @@
     "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0\")",
     "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0.0-rc.1\")",
     "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v9999999999999999.0.0\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.WrongPackageFailsClosed"
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.WrongPackageFailsClosed",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(\"\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd"
   ],
   "examplesCompiled": true,
   "exampleSources": [
@@ -195,10 +204,9 @@
   },
   "warningPolicy": "No exception, new NoWarn, compiler exclusion, warning-level reduction, feature disablement, vendor-cache modification, or changes to live projects. Actual immutable-package native warn0/default NoWarn are disclosed separately and removed only from private copied compiler responses. Native execution itself is not labeled strict.",
   "remainingGates": [
-    "Visual acceptance was explicitly waived by the user; it was not passed. Desktop control stays stopped.",
-    "Complete prerequisite release order, required source CI and immutable main/tag/assets delivery. Compiler and nonvisual functional acceptance remain required."
+    "Verify final required CI, remote main/tag/assets and normal released first-install host route. Visual checks were explicitly waived, not passed."
   ],
-  "sourceMatchScope": "Full37-assembly replay uses actual final native sources and input hashes. Native473-case run used Goded03(productC#same as8ccc), Angels6259, BigBang7db(productC#same642/de087), Arch44a/Coref8(productC#same559). Current8ccc changes only one test cache-root; all3 targeted regressions passed. BigBang literalAutomationExample additionally compiled and executed headlessly at642, returning0.9.0. This record is evidence-only and does not authorize publication or consumer updates.",
+  "sourceMatchScope": "Current f262 candidate and actual released Core pass97 focused native cases, all six actual Csc recipes and the literal example. Actual target JSON bytes match released God9e37333. Earlier full-cohort/game/first-install evidence remains scoped to its recorded inputs; product C# is unchanged.",
   "bootstrapHostSafetyTests": {
     "passed": 9,
     "failed": 0,
@@ -281,19 +289,6 @@
     "policyScope": "Six native ruleset arguments removed only in private response copies to restore default diagnostics; original policy inputs hashed/preserved. No analyzerconfigcopy was needed in this fixture.",
     "summary": "Validation/CompilerPolicy262/summary.json"
   },
-  "compilerQualification": {
-    "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
-    "toolRawSha256": "02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d",
-    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "qualification": "Validation/IdlePolling09/qualification.json",
-    "qualificationSha256": "45167ab3842e0316b1f94319e73b4e775ffe69e870ad7a8e3ba8386e2a190da1",
-    "assemblies": 6,
-    "diagnostics": 0,
-    "inputsUnchanged": true,
-    "actualScope": "Complete actual source-bearing Csc closure of marked Core+BigBang+TestFramework-only fixture, including changed BigBang production/tests; no God/licensed vendors/game/player/appearance claim. Original native warning filters/policies preserved and inventoried; only private copied responses restore defaults.",
-    "nativeWarn0Assemblies": 5,
-    "owningCSharpSourceFingerprint": "d62031e465a9d2f5dbb6caa85b9a3091da7b932ee6beeb9fb82a17e399394df9"
-  },
   "visualAcceptance": {
     "status": "user-waived",
     "visualWaived": true,
@@ -309,8 +304,21 @@
     "scope": "Visual appearance and rendered comparison acceptance only. No desktop interaction is authorized; no raw result is promoted to passed."
   },
   "releasePrerequisites": {
-    "status": "pending-exact-released-prerequisite-pin",
-    "requirement": "Publish Core0.1.0 first; bind actual released dependency identity before this owner publication."
+    "status": "verified immutable releases",
+    "God": {
+      "version": "0.44.0",
+      "commit": "9e37333d3d36082171923e7707d2b9fcb3dd7bfe",
+      "releaseId": 438819258,
+      "immutable": true,
+      "focusedMetadataValidation": "97/97 native cases and exact installed target/source identity pass; see Validation/ReleasedGod09."
+    },
+    "Compatibility": {
+      "version": "0.1.0",
+      "commit": "343df1102ed918e88dedca90af6e823b855854d3",
+      "releaseId": 439478691,
+      "immutable": true
+    },
+    "consumerUpdates": "Explicit only; no game updated by source publication."
   },
   "previousTopLevelFunctionalEvidence": {
     "passed": 9,
@@ -333,12 +341,38 @@
     "commit": "9e37333d3d36082171923e7707d2b9fcb3dd7bfe",
     "releaseId": 438819258,
     "immutable": true,
-    "focusedMetadataValidation": "pending"
+    "focusedMetadataValidation": "97/97 native cases and exact installed target/source identity pass; see Validation/ReleasedGod09."
   },
   "releasedCompatibility": {
     "version": "0.1.0",
     "commit": "343df1102ed918e88dedca90af6e823b855854d3",
     "releaseId": 439478691,
     "immutable": true
-  }
+  },
+  "previousCompilerQualification": {
+    "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+    "toolRawSha256": "02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "qualification": "Validation/IdlePolling09/qualification.json",
+    "qualificationSha256": "45167ab3842e0316b1f94319e73b4e775ffe69e870ad7a8e3ba8386e2a190da1",
+    "assemblies": 6,
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "actualScope": "Complete actual source-bearing Csc closure of marked Core+BigBang+TestFramework-only fixture, including changed BigBang production/tests; no God/licensed vendors/game/player/appearance claim. Original native warning filters/policies preserved and inventoried; only private copied responses restore defaults.",
+    "nativeWarn0Assemblies": 5,
+    "owningCSharpSourceFingerprint": "d62031e465a9d2f5dbb6caa85b9a3091da7b932ee6beeb9fb82a17e399394df9"
+  },
+  "compilerQualification": {
+    "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "owningCSharpSourceFingerprint": "d62031e465a9d2f5dbb6caa85b9a3091da7b932ee6beeb9fb82a17e399394df9",
+    "assemblies": 6,
+    "qualification": "Validation/ReleasedGod09/qualification.json",
+    "sourceIdentity": "Validation/ReleasedGod09/source-identity.json",
+    "literalExample": "Validation/ReleasedGod09/literal-example.json",
+    "scope": "Complete actual six-assembly Core+BigBang fixture under default diagnostic policy, with the final released God target; literal example additionally compiled against the actual complete native Editor recipe. No visual or full-game inference."
+  },
+  "historicalSourceMatchScope": "Full37-assembly replay uses actual final native sources and input hashes. Native473-case run used Goded03(productC#same as8ccc), Angels6259, BigBang7db(productC#same642/de087), Arch44a/Coref8(productC#same559). Current8ccc changes only one test cache-root; all3 targeted regressions passed. BigBang literalAutomationExample additionally compiled and executed headlessly at642, returning0.9.0. This record is evidence-only and does not authorize publication or consumer updates."
 }

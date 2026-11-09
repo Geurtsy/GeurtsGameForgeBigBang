@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "testedCandidateCommit": "f262442a76d8543af952cf01ae17005ddc3999f5",
+  "GodReleasedCommit": "9e37333d3d36082171923e7707d2b9fcb3dd7bfe",
+  "CoreReleasedCommit": "343df1102ed918e88dedca90af6e823b855854d3",
+  "actualNativePackageRoot": "C:\\bbboot09\\Library\\PackageCache\\com.geurts.gameforge.bigbang@f262442a76d8",
+  "actualTargetRawSha256": "6f5793952dc56373d2ff3850c4d5343a212a010aa49240b54f6ea6b0bed60078",
+  "actualTargetMatchesOwningSourceBytes": true,
+  "scope": "Actual installed immutable Git candidate and released Core; source-bearing native compiler inputs locate the unique registered BigBang cache root. Target JSON matches owning bytes and released God pin; no God/Odin/QC compile dependency in the marked fixture."
+}

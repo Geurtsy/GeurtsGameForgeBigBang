@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.8.9",
-  "previousVersion": "0.8.8",
+  "packageVersion": "0.9.0",
+  "previousVersion": "0.8.9",
   "currentDocuments": [
     "Documentation~/AIUsability.md",
     "Documentation~/Architecture.md",
@@ -18,7 +18,8 @@
     "Documentation~/CommandmentsValidation.md",
     "Documentation~/SeparateGitSourceValidation.md",
     "Documentation~/Validation.md",
-    "Documentation~/IntegratedSetup.md"
+    "Documentation~/IntegratedSetup.md",
+    "Documentation~/History/AIUsabilityValidation-0.8.9.json"
   ],
   "examples": [
     {

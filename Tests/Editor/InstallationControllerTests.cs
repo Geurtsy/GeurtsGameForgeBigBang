@@ -81,7 +81,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         public void DifferentInstallationIsPreserved(string field, string value)
         { var god = God(); typeof(InstalledGod).GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(god, value); Check(god); _controller.Install(); Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.Record.stage, Is.EqualTo(INSTALL_STAGE.EXISTING_UNSUPPORTED)); }
         [Test] public void InstalledPackageAppearingBeforeDispatchIsPreserved() { Check(); _packages.Local = God(); _controller.Install(); Assert.That(_packages.Adds, Is.Zero); }
-        [TestCase("host")][TestCase("unity")][TestCase("odin")][TestCase("quantum")][TestCase("busy")][TestCase("compile")]
+        [TestCase("host")][TestCase("unity")][TestCase("odin")][TestCase("quantum")][TestCase("compatibility")][TestCase("busy")][TestCase("compile")]
         public void PrerequisiteLossImmediatelyBeforeDispatchBlocksMutation(string condition)
         {
             Check();
@@ -89,6 +89,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             {
                 case "host": _probe.Value.SupportedHost = false; break;
                 case "unity": _probe.Value.SupportedUnity = false; break;
+                case "compatibility": _probe.Value.Compatibility = false; break;
                 case "odin": _probe.Value.Odin = false; break;
                 case "quantum": _probe.Value.Quantum = false; break;
                 case "busy": _probe.Value.BusyReason = "Importing"; break;
@@ -124,7 +125,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         internal sealed class FakeProbe : IReadinessProbe
         {
             internal int Compiles;
-            internal Readiness Value = new Readiness { SupportedHost = true, SupportedUnity = true, Odin = true, Quantum = true, Steam = true, Entry = true, Compilation = COMPILE_STATE.SUCCEEDED, CompilationSerial = 7, OdinDetails = "Odin missing", QuantumDetails = "Quantum missing", SteamDetails = "Steam missing", CompileDetails = "Compilation unknown", EntryDetails = "Entry unavailable" };
+            internal Readiness Value = new Readiness { SupportedHost = true, SupportedUnity = true, Compatibility = true, Odin = true, Quantum = true, Steam = true, Entry = true, Compilation = COMPILE_STATE.SUCCEEDED, CompilationSerial = 7, OdinDetails = "Odin missing", QuantumDetails = "Quantum missing", SteamDetails = "Steam missing", CompileDetails = "Compilation unknown", EntryDetails = "Entry unavailable" };
             public Readiness Inspect(InstallationTarget target) => Value;
             public void RequestCompilation() { Compiles++; }
         }

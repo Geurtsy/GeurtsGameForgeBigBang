@@ -15,6 +15,8 @@ The tested wrapper is 2025.164.1, commit `c21a8f0e31c56ae8707130967faf491f7dd7c0
 https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8
 ```
 
+The exact maintained `2025.164.2-geurts.1` wrapper is also admitted after the independent Compatibility owner validates its exact prepared source and freshly verifies a Windows x64 target in a 64-bit Windows Editor. Use the central explicit Prepare/install flow; BigBang preserves existing sources and never installs a maintained wrapper automatically. Its SDK 1.64 origin, binary and managed API constants remain unchanged. Unknown versions fail closed. Detailed patch definitions and target limits belong only to Compatibility.
+
 The vendor may write `steam_appid.txt` containing sample 480 and add `STEAMWORKS_NET` during import. File presence and symbols grant no native activation consent. BigBang calls no Steam API, loads no Steam native DLL and needs no client, App ID, account or network for local readiness. Acquisition uses the network only when explicitly requested.
 
 Checks inspect the official Git resolution, exact version/commit, current Editor assembly participation and actual managed signatures, native binary PE architecture/hash, importer settings, duplicates and current compilation inputs. A name, stale loaded assembly or symbol alone cannot pass. Unknown evidence is actionable. The tested profile is intentionally exact; a different installation requires deliberate manual reconciliation and a newer compatibility profile after testing.

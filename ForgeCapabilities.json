@@ -27,7 +27,7 @@
     },
     {
       "id": "steamworks_net",
-      "detail": "Mandatory for installation and existing-God handoff; exact official Git pin, current managed API/compilation and Windows x64 plugin evidence. Existing packages are preserved.",
+      "detail": "Mandatory for handoff: original official exact pin, or exact maintained 2025.164.2-geurts.1 source admitted by Compatibility and fresh Windows x64 target. Current managed API/compilation/plugin evidence remains required. No automatic replacement.",
       "kind": "external_integration",
       "minimumVersion": "2025.164.1",
       "required": true

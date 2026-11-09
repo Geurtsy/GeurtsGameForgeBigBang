@@ -161,7 +161,21 @@
     "skipped": 0,
     "scope": "Headless injected Steam lifecycle/services/customer launch, BigBang passive prerequisite/controller tests, actual saved-local-default recipe. No EditorWindow.Show or native Steam call."
   },
-  "compilerQualification": {
+  "historicalCompilerQualification": {
+    "status": "Pending corrected copied-response diagnostic policy and final actual-game closure; prior warn4 replay retained native immutable ruleset diagnostic suppressions. Do not interpret those prior results as fully analyzer-unsuppressed."
+  },
+  "idlePollingRepair": {
+    "rootCause": "Unconditional Editor update consumed compilation fingerprints and all installed prerequisite source inventories, starving first PlayerLoop.",
+    "scope": "Actual BigBang service pump now performs cheap invalidation only while idle and defers owned request polling during Play. Explicit Check, dispatch and handoff remain fresh; active idle operations retain authoritative admission.",
+    "validation": "Native88/88 focused tests pass and complete six-Csc Core262 defaultdiagnostic proof passes zero diagnostics with unchanged inputs. Original first-installfixture netstandardTF CS1701 was preserved and fixed using the central native coherent Framework profile action. Actual game startup remains separately qualified by its owner.",
+    "testedProductCommit": "d5a72beca30feaa9a8cbacda9d894665aaca4680",
+    "behaviorEvidence": "Validation/IdlePolling09/behavior-results.xml",
+    "total": 88,
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0
+  },
+  "prior67CompilerQualification": {
     "schemaVersion": "1.0.0",
     "toolRepository": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git",
     "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
@@ -191,12 +205,17 @@
     "policyScope": "Six native ruleset arguments removed only in private response copies to restore default diagnostics; original policy inputs hashed/preserved. No analyzerconfigcopy was needed in this fixture.",
     "summary": "Validation/CompilerPolicy262/summary.json"
   },
-  "historicalCompilerQualification": {
-    "status": "Pending corrected copied-response diagnostic policy and final actual-game closure; prior warn4 replay retained native immutable ruleset diagnostic suppressions. Do not interpret those prior results as fully analyzer-unsuppressed."
-  },
-  "idlePollingRepair": {
-    "rootCause": "Unconditional Editor update consumed compilation fingerprints and all installed prerequisite source inventories, starving first PlayerLoop.",
-    "scope": "Actual BigBang service pump now performs cheap invalidation only while idle and defers owned request polling during Play. Explicit Check, dispatch and handoff remain fresh; active idle operations retain authoritative admission.",
-    "validation": "Pending focused service/controller tests and Core262 restored-default diagnostics. The prior67snapshot does not cover changed BigBang product C#."
+  "compilerQualification": {
+    "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+    "toolRawSha256": "02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "qualification": "Validation/IdlePolling09/qualification.json",
+    "qualificationSha256": "45167ab3842e0316b1f94319e73b4e775ffe69e870ad7a8e3ba8386e2a190da1",
+    "assemblies": 6,
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "actualScope": "Complete actual source-bearing Csc closure of marked Core+BigBang+TestFramework-only fixture, including changed BigBang production/tests; no God/licensed vendors/game/player/appearance claim. Original native warning filters/policies preserved and inventoried; only private copied responses restore defaults.",
+    "nativeWarn0Assemblies": 5,
+    "owningCSharpSourceFingerprint": "d62031e465a9d2f5dbb6caa85b9a3091da7b932ee6beeb9fb82a17e399394df9"
   }
 }

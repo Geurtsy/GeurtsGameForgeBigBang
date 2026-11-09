@@ -3,7 +3,7 @@
   "packageId": "com.geurts.gameforge.god",
   "version": "0.44.0",
   "repository": "https://github.com/Geurtsy/com.geurts.gameforge.god.git",
-  "commit": "3c709e14d4163907a9893a0f916294072bd546ca",
+  "commit": "9e37333d3d36082171923e7707d2b9fcb3dd7bfe",
   "unity": "6000.6.3f1",
   "menuPath": "Tools/Geurts Game Forge/Game Forge God",
   "entryAssembly": "Geurts.GameForge.God.Editor",

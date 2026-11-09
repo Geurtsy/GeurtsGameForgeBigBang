@@ -9,7 +9,7 @@ $actualModules = @($manifest.dependencies.PSObject.Properties.Name | Sort-Object
 if (Compare-Object $expectedModules $actualModules) { throw 'BigBang has an unexpected dependency.' }
 $assembly = Get-Content -LiteralPath (Join-Path $packageRoot 'Editor/Geurts.GameForge.BigBang.Editor.asmdef') -Raw | ConvertFrom-Json
 if (@($assembly.includePlatforms).Count -ne 1 -or $assembly.includePlatforms[0] -cne 'Editor' -or (@($assembly.references).Count -ne 1 -or $assembly.references[0] -cne 'Geurts.GameForge.Compatibility.Editor') -or -not $assembly.overrideReferences -or @($assembly.precompiledReferences).Count -ne 0) { throw 'BigBang must remain Editor-only and compile-independent.' }
-if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.44.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '3c709e14d4163907a9893a0f916294072bd546ca' -or $target.unity -cne '6000.6.3f1') { throw 'The bundled minimum God compatibility profile is inconsistent.' }
+if ($target.schemaVersion -ne 1 -or $target.packageId -cne 'com.geurts.gameforge.god' -or $target.version -cne '0.44.0' -or $target.repository -cne 'https://github.com/Geurtsy/com.geurts.gameforge.god.git' -or $target.commit -cne '9e37333d3d36082171923e7707d2b9fcb3dd7bfe' -or $target.unity -cne '6000.6.3f1') { throw 'The bundled minimum God compatibility profile is inconsistent.' }
 & (Join-Path $PSScriptRoot 'SyncEditorTheme.ps1') -GodRoot $GodRoot -Check
 $identities = [Collections.Generic.HashSet[string]]::new()
 foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Editor') -Recurse -File) + @(Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Tests') -Recurse -File)) {

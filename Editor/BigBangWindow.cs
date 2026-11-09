@@ -85,6 +85,9 @@ namespace Geurts.GameForge.BigBang.Editor
             ActionButton(libraries, "Open Package Manager", NativeAcquisition.MyAssets);
             libraries.Add(Text("In Package Manager choose My Assets, sign in, then select each library's Download and Import actions. Keep its vendor-supported folder paths. Step 3 verifies the imported libraries and compilation."));
             libraries.Add(Text("Complete the vendor's Unity-package prerequisites first. Tested Quantum Console 2.6.7 requires Input System and TextMesh Pro (included in uGUI); its bundled Extras also use Unity's Screen Capture module. Use Unity Package Manager to enable missing vendor prerequisites, then import the library. See the package's Getting Started guide for tested versions. God declares its own dependencies and UPM resolves them."));
+            var compatibilitySetup = ActionButton(libraries.parent, "Set up Compatibility", BeginCompatibility);
+            compatibilitySetup.name = "bigbang_compatibility_setup";
+            libraries.Add(Text("Begin with Set up Compatibility before importing libraries. It checks local prerequisites and opens their central preparation tool; changes require separate explicit actions."));
             _import = ActionButton(libraries, "Import licensed .unitypackage…", NativeAcquisition.Import);
             libraries.Add(Text("A project already unable to compile may need the manual route: Assets > Import Package > Custom Package. Resolve errors in Unity Console before reopening BigBang."));
             var steam = Card(scroll, "bigbang_steam", "2. Install required Steam API", expansion);
@@ -102,7 +105,6 @@ namespace Geurts.GameForge.BigBang.Editor
             var prerequisites = Card(scroll, "bigbang_prerequisites", "3. Verify all prerequisites", expansion);
             prerequisites.Add(Text("Supported host: Windows / Unity " + UnityVersion.Minimum + " or newer. Your Editor: " + Application.unityVersion));
             prerequisites.Add(Text("After steps 1 and 2, check the required APIs and successful project compilation. Resolve any red result before continuing."));
-            ActionButton(prerequisites, "Open Compatibility", Geurts.GameForge.Compatibility.Editor.CompatibilityWindow.Open);
             prerequisites.Add(Text("Prepare compatible prerequisites explicitly before installing God. Compatibility owns source preparation and separately confirmed native API-profile changes."));
             _compatibility = Text("Compatibility: Not checked"); prerequisites.Add(_compatibility);
             _check = ActionButton(prerequisites, "Check prerequisites", () => BigBangService.Controller.Check());
@@ -150,6 +152,14 @@ namespace Geurts.GameForge.BigBang.Editor
             var card = new BigBangSection(id, title, !expansion.TryGetValue(id, out var prior) || prior);
             _sections.Add(id, card); parent.Add(card); return card.Foldout;
         }
+        /// <summary>Starts the user-requested central preflight and opens its preparation UI before dependent package installation.</summary>
+        private void BeginCompatibility()
+        {
+            var report = Geurts.GameForge.Compatibility.Editor.CompatibilityPreflight.InspectInstalledPrerequisites();
+            _compatibility.text = string.Join(" ", report.Findings ?? Array.Empty<string>());
+            Geurts.GameForge.Compatibility.Editor.CompatibilityWindow.Open();
+        }
+
         private Button ActionButton(VisualElement parent, string title, Action action)
         {
             var button = new Button(() =>

@@ -12,6 +12,7 @@ After the current Commandments AGENTS.md entry, select the row matching the task
 
 | Task | Minimum package reading |
 |---|---|
+| First installation without Core/God/vendor assemblies | [Host preview and explicit first installation](GettingStarted.md#install-bigbang) |
 | Prepare libraries and install God | [Read this section](GettingStarted.md) |
 | Verify Steam prerequisites | [Read this section](SteamPreparation.md) |
 | Understand installation ownership | [Read this section](Architecture.md) |

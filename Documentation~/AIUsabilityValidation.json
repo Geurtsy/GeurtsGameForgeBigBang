@@ -9,13 +9,23 @@
   "testedCandidateCommit": null,
   "sourceKind": "git",
   "resolvedPackageHash": null,
-  "recordedUtc": "2026-11-09T11:08:42.427025+00:00",
+  "recordedUtc": "2026-11-09T13:14:24.573921+00:00",
   "documentationAuthorityCommit": "da5b8192370eefc288aaf95a30e8c07870709aa8",
   "publicationReady": false,
-  "passed": 0,
+  "passed": 9,
   "failed": 0,
   "skipped": 0,
-  "passedTests": [],
+  "passedTests": [
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(\"\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd"
+  ],
   "examplesCompiled": true,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs"
@@ -134,5 +144,24 @@
     "passed": 197,
     "scope": "Historical pre-maintained-source admission evidence only; new source checks pending."
   },
-  "maintainedSourceAdmissionValidation": "Pending exact original/maintained native backend and passive checker regression"
+  "maintainedSourceAdmissionValidation": "Both exact source versions passed real backend-presence and actual passive inspectors; details in nativeBackendAdmission. Prior full BigBang behavior remains separately historical.",
+  "nativeBackendAdmission": {
+    "original": "Validation/MaintainedSteam09/original.json",
+    "maintained": "Validation/MaintainedSteam09/maintained.json",
+    "checksPerVersion": 10,
+    "nativeSteamDllLoaded": false,
+    "sourceSelection": "Officialc21a8f0 + maintained236dc2e; Core7d43f68, Steamdc81c11, BigBang98eee82; current product C# and backend asmdef identical.",
+    "profileScope": "Core admits the exact registered profile files and inventories other members; no whole-vendor source certification or native session acceptance."
+  },
+  "currentBehaviorResults": {
+    "path": "Validation/MaintainedSteam09/behavior-results.xml",
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Headless injected Steam lifecycle/services/customer launch, BigBang passive prerequisite/controller tests, actual saved-local-default recipe. No EditorWindow.Show or native Steam call."
+  },
+  "compilerQualification": {
+    "status": "Pending corrected copied-response diagnostic policy and final actual-game closure; prior warn4 replay retained native immutable ruleset diagnostic suppressions. Do not interpret those prior results as fully analyzer-unsuppressed."
+  }
 }

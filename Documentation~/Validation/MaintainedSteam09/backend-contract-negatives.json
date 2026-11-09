@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "unknown-maintained",
+      "expectedRefusal": "Backend must admit only the two reviewed exact wrapper versions.",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "case": "broad-version-range",
+      "expectedRefusal": "Backend must admit only the two reviewed exact wrapper versions.",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "case": "removed-disable-boundary",
+      "expectedRefusal": "Backend version/explicit vendor-disable constraints changed.",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "case": "unverified-platform",
+      "expectedRefusal": "Backend native platform scope changed.",
+      "passed": true,
+      "exitCode": 1
+    }
+  ]
+}

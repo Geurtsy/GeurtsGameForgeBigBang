@@ -8,7 +8,7 @@ This independent package declares metadata without acquiring a God dependency. I
 
 ## Read only for the task
 
-After the current Commandments entry and manifest, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
+After the current Commandments AGENTS.md entry, select the row matching the task. Follow additional links only when that work needs them. Release evidence and history are optional during game integration.
 
 | Task | Minimum package reading |
 |---|---|

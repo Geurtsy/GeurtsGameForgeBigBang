@@ -23,8 +23,8 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_attempted) return;
             Type api = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().FirstOrDefault(item => item.GetName().Name == "Geurts.GameForge.God.Editor")?.GetType("Geurts.GameForge.God.Editor.CommandmentsIntegration");
             Dispose(); _attempted = true;
-            if (api == null || !System.Version.TryParse(api.GetField("ApiVersion", BindingFlags.Public | BindingFlags.Static)?.GetRawConstantValue() as string, out var version) || version < new System.Version(1, 1, 0) || version.Major != 1)
-            { Reason = "God's public foundation API 1.1 is unavailable. Update God to 0.34.0 or newer through God."; return; }
+            if (api == null || !System.Version.TryParse(api.GetField("ApiVersion", BindingFlags.Public | BindingFlags.Static)?.GetRawConstantValue() as string, out var version) || version < new System.Version(1, 3, 0) || version.Major != 1)
+            { Reason = "God's public foundation API 1.3 is unavailable. Update God to 0.44.0 or newer through God."; return; }
             _api = api; _changed = api.GetEvent("Changed", BindingFlags.Public | BindingFlags.Static);
             if (_changed != null && _changed.EventHandlerType == typeof(Action)) _changed.AddEventHandler(null, _onChanged);
             Reason = "God compiled. Check local foundation explicitly; remote comparison is separate.";

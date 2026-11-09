@@ -23,7 +23,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         }
         private InstallationController Create(IOperationStore store = null) => new InstallationController(_profile, _packages, _probe, store ?? _store,
             new InstallationControllerTests.FakeHandoff(), "test_session", _resolver);
-        private InstallationTarget Release(string version = "0.28.0")
+        private InstallationTarget Release(string version = "0.45.0")
         { var target = _profile.Freeze(); target.version = version; target.commit = new string('a', 40); return target; }
         private void Checked()
         {
@@ -44,7 +44,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         {
             _controller.GetLatestSource(); _controller.GetLatestSource(); Assert.That(_resolver.Starts, Is.EqualTo(1)); Assert.That(_packages.Lists, Is.Zero);
             _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
-            Assert.That(_packages.Lists, Is.EqualTo(1)); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
+            Assert.That(_packages.Lists, Is.EqualTo(1)); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.45.0"));
         }
         [Test] public void FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget()
         {
@@ -57,7 +57,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Checked(); _controller.Install(); _controller.Install(); Assert.That(_resolver.Starts, Is.EqualTo(2)); Assert.That(_packages.Adds, Is.Zero);
             var latest = Release(); _packages.OnAdd = source => Assert.That(_store.Saved.target.Source, Is.EqualTo(source));
             _resolver.Complete(new ReleaseResult { Target = latest }); _controller.Tick(); latest.commit = new string('b', 40);
-            Assert.That(_packages.Adds, Is.EqualTo(1)); Assert.That(_controller.Record.target.version, Is.EqualTo("0.28.0"));
+            Assert.That(_packages.Adds, Is.EqualTo(1)); Assert.That(_controller.Record.target.version, Is.EqualTo("0.45.0"));
             Assert.That(_controller.Record.target.commit, Is.EqualTo(new string('a', 40)));
         }
         [Test] public void InstallReleaseFailureDispatchesNothing()
@@ -91,7 +91,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 _controller.GetLatestSource(); _resolver.Complete(new ReleaseResult { Target = Release() }); _controller.Tick();
                 _packages.Complete(new PackageResult { Success = true }); _controller.Tick();
                 Assert.That(_controller.CanInstall, Is.True); Assert.That(_probe.Compiles, Is.EqualTo(1));
-                Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.28.0"));
+                Assert.That(_packages.Adds, Is.Zero); Assert.That(_controller.SelectedRelease.version, Is.EqualTo("0.45.0"));
             }
             finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         }
@@ -112,7 +112,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             _packages.Complete(new PackageResult { Success=true, God=_packages.Local }); _controller.Tick();
             _packages = new InstallationControllerTests.FakePackages { Local=_packages.Local }; _resolver = new FakeResolver(); _probe.Value.CompilationSerial++;
             _controller = Create(); _controller.Tick(); Assert.That(_controller.CanOpen, Is.True); Assert.That(_resolver.Starts, Is.Zero);
-            Assert.That(_controller.Record.target.version, Is.EqualTo("0.28.0"));
+            Assert.That(_controller.Record.target.version, Is.EqualTo("0.45.0"));
         }
         [Test] public void TagsSortSemanticallyAndUsePeeledCommit()
         {
@@ -124,11 +124,11 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         [TestCase("main")][TestCase("v1.0")][TestCase("v1.0.0-rc.1")][TestCase("v9999999999999999.0.0")]
         public void UnreleasedOrMalformedRefsCannotBecomeTargets(string name)
         { Assert.That(GitReleaseResolver.ParseTags(new string('a',40)+" refs/tags/"+name), Is.Empty); }
-        private string Manifest(string version="0.28.0", string unity="6000.6", string patch="3f1", string id="com.geurts.gameforge.god") =>
+        private string Manifest(string version="0.45.0", string unity="6000.6", string patch="3f1", string id="com.geurts.gameforge.god") =>
             "{\"name\":\""+id+"\",\"version\":\""+version+"\",\"unity\":\""+unity+"\",\"unityRelease\":\""+patch+"\"}";
-        private GitReleaseResolver.ReleaseTag Tag() => new GitReleaseResolver.ReleaseTag {Name="v0.28.0",Version=new Version(0,28,0),Commit=new string('a',40)};
+        private GitReleaseResolver.ReleaseTag Tag() => new GitReleaseResolver.ReleaseTag {Name="v0.45.0",Version=new Version(0,45,0),Commit=new string('a',40)};
         [Test] public void RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile()
-        { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(),_profile,out var target), Is.True); Assert.That(target.Source, Does.EndWith(new string('a',40))); Assert.That(_profile.version, Is.EqualTo("0.27.0")); Assert.That(target.capabilities.Length, Is.EqualTo(_profile.capabilities.Length)); }
+        { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(),_profile,out var target), Is.True); Assert.That(target.Source, Does.EndWith(new string('a',40))); Assert.That(_profile.version, Is.EqualTo("0.44.0")); Assert.That(target.capabilities.Length, Is.EqualTo(_profile.capabilities.Length)); }
         [TestCase("6000.7","1f1")][TestCase("6000.6","4f1")][TestCase("6000.6","3f2")]
         public void ReleaseAboveCurrentEditorIsNotSelected(string unity,string patch)
         { Assert.That(GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,"6000.6.3f1",out _), Is.False); }
@@ -153,6 +153,12 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         [TestCase("6000.6.3","f1")][TestCase("6000.7","garbage")][TestCase("6000.6","3f1junk")]
         public void MalformedMinimumFailsBeforeCompatibilityFiltering(string unity,string patch)
         { Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(unity:unity,patch:patch),_profile,"6000.6.5f1",out _)); }
+        /// <summary>Rejects an otherwise valid published release below the required Compatibility-aware God cohort.</summary>
+        [Test] public void OlderGodReleaseCannotBypassTheRequiredCompatibilityCohort()
+        {
+            var older = new GitReleaseResolver.ReleaseTag { Name = "v0.43.1", Version = new Version(0, 43, 1), Commit = new string('a', 40) };
+            Assert.That(GitReleaseResolver.TryTarget(older, Manifest(version: "0.43.1"), _profile, out _), Is.False);
+        }
         [Test] public void TagVersionMismatchFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(version:"0.29.0"),_profile,out _));
         [Test] public void WrongPackageFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(id:"com.other.god"),_profile,out _));
         [Test] public void MissingUnityBaselineFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(unity:""),_profile,out _));

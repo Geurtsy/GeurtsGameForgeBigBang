@@ -32,7 +32,7 @@ namespace Geurts.GameForge.BigBang.Editor
             internal string Name, Commit;
             internal Version Version;
         }
-        [Serializable] private sealed class Manifest { public string name, version, unity, unityRelease; }
+        [Serializable] private sealed class Manifest { public string name = null, version = null, unity = null, unityRelease = null; }
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;
@@ -121,6 +121,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 throw new IOException("The published God tag and package identity/version do not match.");
             if (!UnityVersion.TryManifestMinimum(manifest.unity, manifest.unityRelease, out string minimum))
                 throw new IOException("God's manifest has no valid Unity minimum.");
+            if (tag.Version < new Version(profile.version)) return false;
             if (!UnityVersion.IsAtLeast(currentUnity, profile.unity) || !UnityVersion.IsAtLeast(currentUnity, minimum)) return false;
             target = profile.Freeze(); target.version = manifest.version; target.commit = tag.Commit;
             // Preserve the selected release's stricter minimum for dispatch, reload and readiness revalidation.

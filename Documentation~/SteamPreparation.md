@@ -37,7 +37,7 @@ Supported BigBang code remains its independent owner API; initial installation a
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.0"
+  "packageVersion": "0.9.1"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.1] - 2026-11-11
+
+- Ship Unity-generated `AGENTS.md.meta` so installed Git packages import their AI instructions without immutable-folder errors.
+- Reject missing or invalid instruction metadata during release validation. Runtime behavior and existing asset GUIDs are retained.
+
 ## 0.9.0 - 2026-11-09
 
 - Add an independent first-install host preview and hash-bound explicit apply, verifying published immutable Core/BigBang sources before their assemblies compile.

@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using UnityEditor;
 using UnityEditor.Compilation;
@@ -62,7 +61,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal static void InputsImported()
         {
             // Reload/import callbacks can report unchanged inputs after a successful cached compilation.
-            // Only identical bytes from that observed cycle retain evidence; any input change invalidates it.
+            // Only unchanged membership, sizes and modification times retain evidence; no byte-integrity claim is made.
             if (_record.pendingInputs) return;
             _record.pendingInputs = true; Save(); Changed?.Invoke();
         }
@@ -165,15 +164,12 @@ namespace Geurts.GameForge.BigBang.Editor
                 var canonicalPaths = paths.Select(CanonicalInputPath).Distinct(StringComparer.OrdinalIgnoreCase)
                     .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
                 var inputs = new StringBuilder();
-                using (var sha = SHA256.Create())
+                foreach (string path in canonicalPaths)
                 {
-                    foreach (string path in canonicalPaths)
-                    {
-                        currentPath = path;
-                        inputs.Append(path).Append('|').Append(FingerprintFile(path, sha)).Append('\n');
-                    }
-                    return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(inputs.ToString())));
+                    currentPath = path;
+                    inputs.Append(path).Append('|').Append(ObserveFile(path)).Append('\n');
                 }
+                return inputs.ToString();
             }
             catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
                 exception is System.Security.SecurityException || exception is ArgumentException || exception is NotSupportedException)
@@ -184,13 +180,13 @@ namespace Geurts.GameForge.BigBang.Editor
             }
         }
 
-        private static string FingerprintFile(string path, SHA256 sha)
+        private static string ObserveFile(string path)
         {
             string ioPath = InputFilePath(path);
             try
             {
                 using (var stream = new FileStream(ioPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-                    return Convert.ToBase64String(sha.ComputeHash(stream));
+                    return stream.Length + ":" + File.GetLastWriteTimeUtc(ioPath).Ticks;
             }
             catch (FileNotFoundException) { return "absent"; }
             // Virtual package paths and genuinely missing directories retain a stable absence marker.
@@ -209,7 +205,7 @@ namespace Geurts.GameForge.BigBang.Editor
             return Path.GetFullPath(path);
         }
 
-        // The extended Windows prefix is only for I/O; the canonical hash identity stays unchanged.
+        // The extended Windows prefix is only for I/O; the canonical file identity stays unchanged.
         internal static string InputFilePath(string path)
         {
             string canonical = CanonicalInputPath(path);

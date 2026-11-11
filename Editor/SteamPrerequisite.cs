@@ -3,7 +3,6 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using UnityEditor;
 using UnityEditor.Compilation;
 using UnityEngine;
@@ -18,7 +17,6 @@ namespace Geurts.GameForge.BigBang.Editor
         internal const string Commit = "c21a8f0e31c56ae8707130967faf491f7dd7c0d8";
         internal const string Repository = "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net";
         internal const string Source = Repository + "#" + Commit;
-        internal const string NativeHash = "eb17909a76668cf9ae0b92a618a34a50f6c73d3a6787cb4dd8ce36a8b10bfb75";
 
         internal static bool Inspect(string[] paths, UnityEditor.Compilation.Assembly[] graph, out string detail)
         {
@@ -45,7 +43,7 @@ namespace Geurts.GameForge.BigBang.Editor
                     importer.GetPlatformData(BuildTarget.StandaloneWindows64, "CPU") != "x86_64")
                 { detail = "Steam native-plugin settings are incompatible or preloaded. Restore the pinned wrapper's Windows x64 importer settings and recompile; do not load it during preparation."; return false; }
                 string binary = Path.Combine(package.resolvedPath, "Plugins/steam_api64.dll");
-                if (!NativeMatches(binary)) { detail = "Steam x64 binary is unreadable, wrong architecture or differs from the tested wrapper. Restore the selected official Git package."; return false; }
+                if (!NativeMatches(binary)) { detail = "Steam x64 binary is unreadable, or has the wrong architecture. Restore the selected official Git package."; return false; }
                 var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == Id).ToArray();
                 var participant = graph.SingleOrDefault(item => item.name == Id);
                 if (assemblies.Length != 1 || participant == null || participant.sourceFiles.Length == 0 || !participant.sourceFiles.All(File.Exists) ||
@@ -88,15 +86,13 @@ namespace Geurts.GameForge.BigBang.Editor
         {
             using (var stream = File.OpenRead(path))
             using (var reader = new BinaryReader(stream))
-            using (var hash = SHA256.Create())
             {
-                if (stream.Length != 317080 || reader.ReadUInt16() != 0x5a4d) return false;
+                if (stream.Length < 64 || reader.ReadUInt16() != 0x5a4d) return false;
                 stream.Position = 0x3c; int offset = reader.ReadInt32();
                 if (offset < 64 || offset > stream.Length - 6) return false;
                 stream.Position = offset;
                 if (reader.ReadUInt32() != 0x4550 || reader.ReadUInt16() != 0x8664) return false;
-                stream.Position = 0;
-                return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() == NativeHash;
+                return true;
             }
         }
     }

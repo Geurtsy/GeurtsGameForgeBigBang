@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.2]
+
+- Remove SDK binary checksums and release-evidence hash gates; retain x64 PE/import validation, source identity/version, native tests and zero-warning gates.
+
+
 ## [0.9.1] - 2026-11-11
 
 - Ship Unity-generated `AGENTS.md.meta` so installed Git packages import their AI instructions without immutable-folder errors.

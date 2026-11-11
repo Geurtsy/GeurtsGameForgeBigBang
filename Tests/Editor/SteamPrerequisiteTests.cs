@@ -8,6 +8,24 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
 {
     internal sealed class SteamPrerequisiteTests
     {
+        /// <summary>Checks native architecture without requiring an exact SDK binary digest or length.</summary>
+        [TestCase((ushort)0x8664, true), TestCase((ushort)0x014c, false)]
+        public void NativeBinaryUsesArchitectureWithoutChecksum(ushort architecture, bool expected)
+        {
+            string path = Path.Combine(Path.GetTempPath(), "ggfb_pe_" + Guid.NewGuid().ToString("N") + ".dll");
+            try
+            {
+                using (var stream = new FileStream(path, FileMode.CreateNew))
+                using (var writer = new BinaryWriter(stream))
+                {
+                    writer.Write((ushort)0x5a4d); stream.Position = 0x3c; writer.Write(64);
+                    stream.Position = 64; writer.Write((uint)0x4550); writer.Write(architecture); writer.Write(new byte[37]);
+                }
+                Assert.That(SteamPrerequisite.NativeMatches(path), Is.EqualTo(expected));
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
+        }
+
         [TestCase(null)] [TestCase("")]
         public void MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(string detail)
         {

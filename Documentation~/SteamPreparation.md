@@ -37,7 +37,13 @@ Supported BigBang code remains its independent owner API; initial installation a
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.1"
+  "packageVersion": "0.9.2"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+## Checksum-free SDK admission (0.9.2)
+
+Steam native binaries are checked for readable x64 PE headers and supported plugin settings without binary checksums or fixed byte lengths. Package identity/version and Git source selection remain required. Release evidence does not use source/content checksum equality; native tests and zero-warning compiler qualification remain mandatory. These checks do not establish native Steam acceptance.
+
+Compilation input observations also use readable normalized paths, lengths and modification times instead of content digests. Unreadable or exclusively locked inputs remain Unknown, and failed/incomplete compiler cycles remain blockers. These observations do not establish byte integrity.

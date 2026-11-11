@@ -144,7 +144,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         }
         [TestCase(260)]
         [TestCase(320)]
-        public void LongCompilationInputFingerprintReadsBytesAndKeepsCanonicalIdentity(int pathLength)
+        public void LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(int pathLength)
         {
             WithInputDirectory(root => WithJournal(() =>
             {

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.3] - 2026-11-29
+
+- Qualify the exact Git installer candidate on Unity 6000.6.10f1 with God and licensed libraries absent.
+- Document compilation evidence ownership and replace the obsolete visual-waiver check with source, compiler and functional evidence checks.
+
 ## [0.9.2]
 
 - Remove SDK binary checksums and release-evidence hash gates; retain x64 PE/import validation, source identity/version, native tests and zero-warning gates.

@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.9.2
+# Getting started with BigBang 0.9.3
 Install the published **Geurts Game Forge Compatibility 0.1.0** prerequisite explicitly before this package. Compatibility is independent of God and licensed vendor assemblies. Its `Documentation~/AIUsability.md` owns exact profiles, the pre-compile host route, validation, private source preparation and separately confirmed native API-profile changes. Select prepared private Git source through the vendor's supported import or Unity Package Manager flow; then compile and validate the complete dependency graph. Opening tools never updates packages or rewrites vendor files. In BigBang, use **Set up Compatibility** in the first setup step; it runs the central read-only preflight and opens the explicit preparation UI before library imports or God installation.
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
@@ -83,7 +83,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.2"
+  "packageVersion": "0.9.3"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

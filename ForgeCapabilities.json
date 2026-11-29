@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.2",
+  "packageVersion": "0.9.3",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -77,8 +77,8 @@
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "Recorded focused nonvisual native tests and complete default-diagnostic compiler qualification passed; native Steam remains unverified.",
+    "unityVersion": "6000.6.10f1",
+    "scope": "Git-resolved Unity 6000.6.10f1 installer independence and compilation evidence checks, with complete default-diagnostic compiler qualification.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    /// <summary>Persists compilation observations across Editor domain reloads for this session.</summary>
     [Serializable]
     internal sealed class CompilationRecord
     {
@@ -30,6 +31,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal static event Action Changed;
         internal static CompilationRecord Record => _record;
 
+        /// <summary>Restores the session observations and subscribes to native compiler and import events.</summary>
         static CompilationEvidence()
         {
             _record = JsonUtility.FromJson<CompilationRecord>(SessionState.GetString(Key, "{}")) ?? new CompilationRecord();
@@ -44,6 +46,7 @@ namespace Geurts.GameForge.BigBang.Editor
             AssetDatabase.importPackageFailed += ImportFailed;
         }
 
+        /// <summary>Reconciles cached or interrupted compiler state after a domain reload.</summary>
         private static void RecoverReload()
         {
             // A running cycle belongs to the old domain. Without its finish callback, keep evidence Unknown.
@@ -56,8 +59,10 @@ namespace Geurts.GameForge.BigBang.Editor
             _record.requested = false; _context = null; _tracking = false; Save();
         }
 
+        /// <summary>Withdraws previous evidence by advancing the revision and notifying observers.</summary>
         internal static void Invalidate()
         { _record.revision++; Save(); Changed?.Invoke(); }
+        /// <summary>Defers review of potentially changed compilation inputs until Unity is idle.</summary>
         internal static void InputsImported()
         {
             // Reload/import callbacks can report unchanged inputs after a successful cached compilation.
@@ -65,9 +70,13 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_record.pendingInputs) return;
             _record.pendingInputs = true; Save(); Changed?.Invoke();
         }
+        /// <summary>Invalidates the current evidence when a native library import begins.</summary>
         private static void ImportStarted(string package) { Invalidate(); }
+        /// <summary>Invalidates the current evidence when a native import completes or is cancelled.</summary>
         private static void ImportEnded(string package) { Invalidate(); }
+        /// <summary>Invalidates the current evidence after a native import failure.</summary>
         private static void ImportFailed(string package, string error) { Invalidate(); }
+        /// <summary>Captures one compilation context and its exact input observations before callbacks arrive.</summary>
         private static void Started(object context)
         {
             _context = context; _tracking = true;
@@ -76,6 +85,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _record.inputHash = FingerprintInputs(_cyclePaths);
             _record.assemblies = 0; _record.compiledAssemblies = 0; _record.awaitingReload = false; Save(); Changed?.Invoke();
         }
+        /// <summary>Records a completed compiler participant and retains relevant failure diagnostics.</summary>
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
         {
             _record.assemblies++; _record.compiledAssemblies++;
@@ -91,12 +101,14 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             Save();
         }
+        /// <summary>Records a cached compiler participant in the active native cycle.</summary>
         private static void AssemblyNotRequired(string assemblyPath)
         {
             // Unity's supported event confirms that this assembly participates using a valid cached result.
             if (!_record.running) return;
             _record.assemblies++; Save();
         }
+        /// <summary>Reconciles completed compiler participants, observed inputs and any expected reload.</summary>
         private static void Finished(object context)
         {
             // Unity can provide separately boxed values for the same compilation context.
@@ -107,7 +119,7 @@ namespace Geurts.GameForge.BigBang.Editor
             {
                 _record.awaitingReload = false; _record.inputHash = ""; Invalidate(); return;
             }
-            // Finishing compilation can hold native graph/import locks. Rehash the captured paths only here;
+            // Finishing compilation can hold native graph/import locks. Observe the captured paths only here;
             // reconcile the current graph after Unity reports idle, including across the following reload.
             if (_cyclePaths == null || _record.inputHash != FingerprintInputs(_cyclePaths)) _record.inputHash = "";
             _cyclePaths = null; _record.pendingInputs = true;
@@ -135,18 +147,22 @@ namespace Geurts.GameForge.BigBang.Editor
                 return COMPILE_STATE.SUCCEEDED;
             }
         }
+        /// <summary>Requests a single incremental compilation when no request is already active.</summary>
         internal static void Request()
         {
             if (_record.requested || EditorApplication.isCompiling) return;
             _record.requested = true; Save();
             CompilationPipeline.RequestScriptCompilation();
         }
+        /// <summary>Persists the session-only observations for the next domain reload.</summary>
         private static void Save() => SessionState.SetString(Key, JsonUtility.ToJson(_record));
+        /// <summary>Observes membership and metadata for the current compilation input list.</summary>
         private static string InputHash() => FingerprintInputs(CompilationInputs());
+        /// <summary>Enumerates locally known compiler inputs and participating package and project metadata.</summary>
         private static IEnumerable<string> CompilationInputs()
         {
             // Compilation callbacks must not query Package Manager while its registration locks may be held.
-            // Hash all locally cached wrapper candidates conservatively; current admission selects the exact registered one separately.
+            // Observe locally cached wrapper candidates conservatively; current admission selects the exact registered one separately.
             string cache = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Library/PackageCache");
             var steamInputs = (Directory.Exists(cache) ? Directory.GetDirectories(cache, SteamPrerequisite.Id + "@*", SearchOption.TopDirectoryOnly) : Array.Empty<string>())
                 .SelectMany(directory => new[] { "package.json", "Runtime/com.rlabrecque.steamworks.net.asmdef", "Plugins/steam_api64.dll", "Plugins/steam_api64.dll.meta" }.Select(path => Path.Combine(directory, path)));
@@ -156,6 +172,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
 
         // Keep a failed cycle's diagnostic until a fresh cycle starts, including across reload and later reads.
+        /// <summary>Records normalized input paths and file metadata while retaining actionable read failures.</summary>
         internal static string FingerprintInputs(IEnumerable<string> paths)
         {
             string currentPath = "the compilation input list";
@@ -180,6 +197,7 @@ namespace Geurts.GameForge.BigBang.Editor
             }
         }
 
+        /// <summary>Reads one file's length and modification time or records stable absence.</summary>
         private static string ObserveFile(string path)
         {
             string ioPath = InputFilePath(path);
@@ -194,6 +212,7 @@ namespace Geurts.GameForge.BigBang.Editor
             catch (DirectoryNotFoundException) when (!Directory.Exists(Path.GetDirectoryName(ioPath))) { return "absent"; }
         }
 
+        /// <summary>Normalizes a filesystem path independently of Windows extended I/O spelling.</summary>
         private static string CanonicalInputPath(string path)
         {
             if (Path.DirectorySeparatorChar == '\\')
@@ -206,6 +225,7 @@ namespace Geurts.GameForge.BigBang.Editor
         }
 
         // The extended Windows prefix is only for I/O; the canonical file identity stays unchanged.
+        /// <summary>Builds a Windows-compatible extended I/O path from a compiler input.</summary>
         internal static string InputFilePath(string path)
         {
             string canonical = CanonicalInputPath(path);
@@ -214,12 +234,15 @@ namespace Geurts.GameForge.BigBang.Editor
         }
     }
 
+    /// <summary>Notifies the installer of imported or moved files that can invalidate compilation observations.</summary>
     internal sealed class CompilationInputWatcher : AssetPostprocessor
     {
+        /// <summary>Defers compilation evidence review after an affected import, deletion or move.</summary>
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] previous)
         {
             if (imported.Concat(deleted).Concat(moved).Concat(previous).Any(Relevant)) CompilationEvidence.InputsImported();
         }
+        /// <summary>Recognizes project assets and manifests that can affect managed compilation.</summary>
         internal static bool Relevant(string path)
         {
             string extension = Path.GetExtension(path);

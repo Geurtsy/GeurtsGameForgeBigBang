@@ -7,15 +7,19 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    /// <summary>Persists only the installer operation record under the owned project Library directory.</summary>
     internal sealed class OperationStore : IOperationStore
     {
         private readonly string _root, _directory;
+        /// <summary>Resolves the owning project root and its installer storage paths.</summary>
+        /// <param name="projectRoot">The absolute owning Unity project directory.</param>
         internal OperationStore(string projectRoot)
         {
             _root = Path.GetFullPath(projectRoot);
             _directory = Path.Combine(_root, "Library", "GeurtsGameForgeBigBang");
         }
         private string FilePath => Path.Combine(_directory, "operation.json");
+        /// <summary>Validates the owned operation paths and refuses indirection through reparse points.</summary>
         private void ValidatePath()
         {
             string path = _directory;
@@ -30,6 +34,8 @@ namespace Geurts.GameForge.BigBang.Editor
                 if (File.Exists(file) && (File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0)
                     throw new IOException("Operation storage refuses a linked file.");
         }
+        /// <summary>Loads and checks the stored installer operation.</summary>
+        /// <returns>The previous supported record, or null when absent.</returns>
         public OperationRecord Load()
         {
             ValidatePath();
@@ -61,6 +67,12 @@ namespace Geurts.GameForge.BigBang.Editor
 
         // Windows error 1175 leaves both names intact. A short-lived delete-sharing conflict
         // can clear without rewriting or deleting either record; other failures are not retried.
+        /// <summary>Promotes a temporary record through path validation and bounded replacement retries.</summary>
+        /// <param name="temporary">The temporary record ready for checked promotion.</param>
+        /// <param name="destination">The final owned operation record path.</param>
+        /// <param name="validate">The containment and ownership check run before promoting the file.</param>
+        /// <param name="replace">An optional replacement action used to exercise failures in the fixture.</param>
+        /// <param name="pause">An optional delay callback for retries while promoting the record.</param>
         internal static void Promote(string temporary, string destination, Action validate,
             Action<string, string> replace = null, Action<int> pause = null)
         {
@@ -81,6 +93,9 @@ namespace Geurts.GameForge.BigBang.Editor
             }
         }
 
+        /// <summary>Atomically replaces the previously persisted installer record.</summary>
+        /// <param name="temporary">The temporary record ready for checked promotion.</param>
+        /// <param name="destination">The final owned operation record path.</param>
         private static void Replace(string temporary, string destination) => File.Replace(temporary, destination, null);
     }
 }

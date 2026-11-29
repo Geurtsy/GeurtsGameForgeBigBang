@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Exercises strict comparisons and manifest admission for supported Unity Editor versions.</summary>
     internal sealed class UnityVersionTests
     {
         /// <summary>Verifies that the floor and numerically newer Editor releases satisfy minimum-version admission.</summary>
@@ -51,6 +52,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Assert.That(readiness.GodBlockReason, Does.Contain("6000.6.5f1 or newer"));
         }
 
+        /// <summary>Reads the maintained installer profile for Unity version assertions.</summary>
+        /// <returns>The configured installation profile under test.</returns>
         private static InstallationTarget Profile() => JsonUtility.FromJson<InstallationTarget>(
             File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
     }

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.5] - 2026-11-30
+
+- Reuse stable step status text, share the Editor busy observation within a refresh and count completed workflow steps in a single pass.
+- Complete missing first-party source summaries while retaining the generated canonical theme subset.
+
+## [0.9.4] - 2026-11-29
+
+- Reuse assembly inventory and participation evidence when explicitly checking prerequisites.
+- Qualify the Git package and prerequisite checks in the independent Unity 6000.6.10f1 Editor fixture.
+
 ## [0.9.3] - 2026-11-29
 
 - Qualify the exact Git installer candidate on Unity 6000.6.10f1 with God and licensed libraries absent.

@@ -31,6 +31,7 @@ namespace Geurts.GameForge.BigBang.Editor
         [MenuItem("Tools/Geurts Game Forge/BigBang")]
         public static void Open() => BigBangEditorTheme.OpenWindow<BigBangWindow>(new Vector2(360, 300), "BigBang");
 
+        /// <summary>Subscribes the window to installer changes and Editor shutdown boundaries.</summary>
         private void OnEnable()
         {
             _lifetimeEnded = false; _foundation ??= new FoundationBridge(RefreshView); if (_subscribed) return; _subscribed = true;
@@ -38,7 +39,9 @@ namespace Geurts.GameForge.BigBang.Editor
             AssemblyReloadEvents.beforeAssemblyReload += Release;
             EditorApplication.quitting += Release;
         }
+        /// <summary>Releases the window's refresh and bridge resources when it closes.</summary>
         private void OnDisable() => Release();
+        /// <summary>Stops pending refreshes and withdraws the window's service subscriptions.</summary>
         private void Release()
         {
             _lifetimeEnded = true; _foundation?.Dispose(); _foundation = null; _refresh?.Pause(); _refresh = null;
@@ -138,6 +141,10 @@ namespace Geurts.GameForge.BigBang.Editor
             RefreshView(); _refresh?.Pause(); _refresh = root.schedule.Execute(RefreshView).Every(500);
         }
 
+        /// <summary>Creates a selectable, wrapped label using the maintained spacing tokens.</summary>
+        /// <param name="text">The explanation shown in the selectable label.</param>
+        /// <param name="style">The optional shared CSS class for the label.</param>
+        /// <returns>The configured label for the setup view.</returns>
         private static Label Text(string text, string style = null)
         {
             var label = new Label(text) { enableRichText = false }; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0;
@@ -147,6 +154,12 @@ namespace Geurts.GameForge.BigBang.Editor
             if (style != null) label.AddToClassList(style);
             return label;
         }
+        /// <summary>Adds an owned workflow step and restores its saved expansion choice.</summary>
+        /// <param name="parent">The view receiving the new workflow section or action.</param>
+        /// <param name="id">The stable identity of the selected step or package.</param>
+        /// <param name="title">The visible step or action title.</param>
+        /// <param name="expansion">Previously observed foldout states keyed by stable step identity.</param>
+        /// <returns>The step's foldout receiving its controls.</returns>
         private VisualElement Card(VisualElement parent, string id, string title, IReadOnlyDictionary<string, bool> expansion)
         {
             var card = new BigBangSection(id, title, !expansion.TryGetValue(id, out var prior) || prior);
@@ -160,6 +173,11 @@ namespace Geurts.GameForge.BigBang.Editor
             Geurts.GameForge.Compatibility.Editor.CompatibilityWindow.Open();
         }
 
+        /// <summary>Adds an explicit setup action and presents its result through the retained window.</summary>
+        /// <param name="parent">The view receiving the new workflow section or action.</param>
+        /// <param name="title">The visible step or action title.</param>
+        /// <param name="action">The explicit callback invoked by the setup button.</param>
+        /// <returns>The attached action button.</returns>
         private Button ActionButton(VisualElement parent, string title, Action action)
         {
             var button = new Button(() =>
@@ -169,7 +187,10 @@ namespace Geurts.GameForge.BigBang.Editor
             }) { text = title };
             parent.Add(button); return button;
         }
+        /// <summary>Refreshes the window using the shared installer controller.</summary>
         private void RefreshView() => RefreshView(BigBangService.Controller);
+        /// <summary>Projects the controller and current host availability into the existing setup controls.</summary>
+        /// <param name="controller">The installation or removal controller driven by this operation.</param>
         internal void RefreshView(InstallationController controller)
         {
             if (_lifetimeEnded || _status == null) return;
@@ -183,8 +204,10 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             _foundation ??= new FoundationBridge(RefreshView);
             _foundation.Connect(controller.CanOpen);
+            string busy = PrerequisiteChecker.BusyReason();
+            bool idle = string.IsNullOrEmpty(busy);
             _foundationStatus.text = "Local foundation: " + (_foundation.Ready ? "Ready (" + _foundation.Version + "). " : "Needs check or setup. ") + _foundation.Reason;
-            bool foundationAction = controller.CanOpen && !controller.Active && _foundation.Available && !_foundation.Busy && string.IsNullOrEmpty(PrerequisiteChecker.BusyReason());
+            bool foundationAction = controller.CanOpen && !controller.Active && _foundation.Available && !_foundation.Busy && idle;
             _foundationCheck.SetEnabled(foundationAction); _foundationUpdate.SetEnabled(foundationAction); _foundationOpen.SetEnabled(controller.CanOpen && _foundation.Available);
             var record = controller.Record; var readiness = controller.Readiness;
             var latest = controller.SelectedRelease;
@@ -205,11 +228,11 @@ namespace Geurts.GameForge.BigBang.Editor
             _steamOperation.text = SteamAcquisition.Message;
             _steamReason.text = SteamAcquisition.AddReason;
             _steamAdd.SetEnabled(string.IsNullOrEmpty(_steamReason.text));
-            _steamCheck.SetEnabled(!controller.Active && !SteamAcquisition.Busy && string.IsNullOrEmpty(PrerequisiteChecker.BusyReason()));
-            _steamCancel.SetEnabled(SteamAcquisition.Busy);
+            bool steamBusy = SteamAcquisition.Busy;
+            _steamCheck.SetEnabled(!controller.Active && !steamBusy && idle);
+            _steamCancel.SetEnabled(steamBusy);
             _compilation.text = "Compilation: " + (readiness?.Compilation.ToString() ?? "UNKNOWN") + ". " + readiness?.CompileDetails;
             _installed.text = controller.Installed == null ? "Existing God: " + (record.inventoryKnown ? "Not installed" : "Not checked") : "Existing God: " + controller.Installed.Description;
-            string busy = PrerequisiteChecker.BusyReason(); bool idle = string.IsNullOrEmpty(busy);
             _check.SetEnabled(idle && !controller.Active);
             _getSource.SetEnabled(idle && !controller.Active);
             _import.SetEnabled(idle && !controller.Active);
@@ -229,16 +252,20 @@ namespace Geurts.GameForge.BigBang.Editor
             Color operationBorder = string.IsNullOrEmpty(_actionError.text) ? BigBangEditorTheme.Border : BigBangEditorTheme.Error;
             _cancel.parent.style.borderTopColor = _cancel.parent.style.borderRightColor = _cancel.parent.style.borderBottomColor = _cancel.parent.style.borderLeftColor = operationBorder;
             _cancel.parent.style.display = controller.Active || !string.IsNullOrEmpty(_actionError.text) ? DisplayStyle.Flex : DisplayStyle.None;
-            RefreshSteps(controller);
+            RefreshSteps(controller, steamBusy, _steamOperation.text);
         }
-        private void RefreshSteps(InstallationController controller)
+        /// <summary>Updates all six step summaries and derives progress from their actual states.</summary>
+        /// <param name="controller">The installation or removal controller driven by this operation.</param>
+        /// <param name="steamBusy">Whether an owned Steam package request is currently busy.</param>
+        /// <param name="steamMessage">The observed text for the current Steam prerequisite operation.</param>
+        private void RefreshSteps(InstallationController controller, bool steamBusy, string steamMessage)
         {
             var readiness = controller.Readiness; var record = controller.Record;
             bool librariesReady = readiness != null && readiness.Odin && readiness.Quantum;
             _sections["bigbang_libraries"].SetStepStatus(readiness == null ? STEP_STATE.PENDING : librariesReady ? STEP_STATE.COMPLETE : STEP_STATE.ACTION_REQUIRED,
                 readiness == null ? "Not checked. Install the required libraries, then verify in step 3." : librariesReady ? "Required Odin Inspector and Quantum Console APIs are available. Licence ownership is not inferred." : "Install or repair the required libraries. Step 3 shows each library's reason.");
-            _sections["bigbang_steam"].SetStepStatus(SteamAcquisition.Busy || readiness == null ? STEP_STATE.PENDING : readiness.Steam ? STEP_STATE.COMPLETE : STEP_STATE.ACTION_REQUIRED,
-                SteamAcquisition.Busy ? SteamAcquisition.Message : readiness == null ? "Not checked. Add or check the required Steam API, then verify in step 3." : readiness.Steam ? "Required Steam API and Windows x64 plugin files are verified locally. No native session is implied." : readiness.SteamDetails ?? "Steam API is required. Add Steamworks.NET and check prerequisites.");
+            _sections["bigbang_steam"].SetStepStatus(steamBusy || readiness == null ? STEP_STATE.PENDING : readiness.Steam ? STEP_STATE.COMPLETE : STEP_STATE.ACTION_REQUIRED,
+                steamBusy ? steamMessage : readiness == null ? "Not checked. Add or check the required Steam API, then verify in step 3." : readiness.Steam ? "Required Steam API and Windows x64 plugin files are verified locally. No native session is implied." : readiness.SteamDetails ?? "Steam API is required. Add Steamworks.NET and check prerequisites.");
             bool prerequisiteFailure = readiness != null && (!readiness.SupportedHost || !readiness.SupportedUnity || !librariesReady || !readiness.Steam || readiness.Compilation == COMPILE_STATE.FAILED);
             bool prerequisitesReady = readiness != null && readiness.SupportedHost && readiness.SupportedUnity && librariesReady && readiness.Steam && readiness.Compilation == COMPILE_STATE.SUCCEEDED && string.IsNullOrEmpty(readiness.BusyReason);
             _sections["bigbang_prerequisites"].SetStepStatus(prerequisiteFailure ? STEP_STATE.ACTION_REQUIRED : prerequisitesReady ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
@@ -252,10 +279,18 @@ namespace Geurts.GameForge.BigBang.Editor
             bool handoffFailure = !string.IsNullOrEmpty(record.handoffError);
             _sections["bigbang_continuation"].SetStepStatus(handoffFailure ? STEP_STATE.ACTION_REQUIRED : controller.CanOpen && _foundation.Ready ? STEP_STATE.COMPLETE : STEP_STATE.PENDING,
                 handoffFailure ? "Error: " + record.handoffError : controller.CanOpen && _foundation.Ready ? "God and local Commandments are ready. Open Game Forge God to continue." : controller.CanOpen ? "Check the local foundation or set up Commandments through God's separate confirmation." : controller.OpenReason);
-            int complete = _sections.Values.Count(item => item.State == STEP_STATE.COMPLETE);
-            var next = _sections.Values.FirstOrDefault(item => item.State != STEP_STATE.COMPLETE);
+            int complete = 0;
+            BigBangSection next = null;
+            foreach (var section in _sections.Values)
+            {
+                if (section.State == STEP_STATE.COMPLETE) complete++;
+                else next ??= section;
+            }
             _progress.text = complete + " of " + _sections.Count + " steps verified complete." + (next == null ? " Setup is ready." : " Next: " + next.Foldout.text + ".");
         }
+        /// <summary>Returns the accessible user-facing text for a recorded installation stage.</summary>
+        /// <param name="stage">The current operation stage.</param>
+        /// <returns>The stage caption used by the status label.</returns>
         internal static string StageLabel(INSTALL_STAGE stage)
         {
             switch (stage)

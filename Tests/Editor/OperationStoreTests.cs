@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Exercises replacement, path validation and recovery through an isolated installer store.</summary>
     internal sealed class OperationStoreTests
     {
         private string _root, _destination, _temporary;

@@ -13,13 +13,16 @@ using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Exercises the installer view's status, retained controls and local-only refresh behavior.</summary>
     internal sealed class BigBangAppearanceTests
     {
+        /// <summary>Hosts the preclassified root used by the responsive theme fixture.</summary>
         private sealed class PreclassifiedLayoutWindow : EditorWindow
         {
             internal TextField Field;
             internal Button Following;
 
+            /// <summary>Creates the test window tree before attaching the maintained theme repeatedly.</summary>
             public void CreateGUI()
             {
                 rootVisualElement.AddToClassList(BigBangEditorTheme.RootClass);
@@ -58,6 +61,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             finally { window.Close(); }
         }
 
+        /// <summary>Checks that library, Steam and compilation evidence independently control step status without starting requests.</summary>
         [Test] public void StepColorsSeparateLibraryAvailabilitySteamAndCompilationWithoutRequests()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
@@ -82,6 +86,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
+        /// <summary>Checks that a collapsed step keeps its status and reflects a changed reason or severity.</summary>
         [Test] public void ClosedHeaderRetainsUncheckedWarningErrorAndCorrection()
         {
             var section = new BigBangSection("native_section", "Local status", false);
@@ -102,6 +107,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Assert.That(section.style.borderRightColor.value, Is.EqualTo(BigBangEditorTheme.Error));
             Assert.That(section.Foldout.value, Is.False); Assert.That(section.Status.text, Does.Contain("Required API missing"));
         }
+        /// <summary>Verifies that rebuilding the tool retains expansion and independent operation controls.</summary>
         [Test] public void ReconstructionRetainsFoldingAndOperationControlsOutsideSteps()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
@@ -121,6 +127,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
+        /// <summary>Verifies that failures remain visible while folded and clear after corrected evidence without another request.</summary>
         [Test] public void ClosedScopesShowActualRecordedFailureAndClearAfterCorrectionWithoutRequests()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>(); var packages = new Packages(); var probe = new Probe(); var store = new Store(); var handoff = new Handoff();
@@ -142,6 +149,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
+        /// <summary>Verifies that an ended window lifetime cannot reacquire the discarded tree.</summary>
         [Test] public void EarlyReleasePreventsLateTreeReacquisition()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
@@ -155,6 +163,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
+        /// <summary>Checks header and source status without changing package or operation files.</summary>
+        /// <returns>The coroutine exercising the retained Editor window.</returns>
         [UnityTest] public IEnumerator NativeClosedWindowKeepsHeadersAndSourcePinWithoutPackageOrOperationWrites()
         {
             string manifest = File.ReadAllText("Packages/manifest.json"), lockfile = File.ReadAllText("Packages/packages-lock.json");
@@ -200,6 +210,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 foreach (var item in Resources.FindObjectsOfTypeAll<EditorWindow>().Where(item => !existing.Contains(item))) item.Close();
             }
         }
+        /// <summary>Checks that a failed action leaves its separate correction reachable.</summary>
+        /// <returns>The coroutine exercising the failure presentation.</returns>
         [UnityTest] public IEnumerator UnexpectedActionKeepsIndependentVisibleCorrection()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>();
@@ -219,6 +231,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { window.Close(); }
         }
+        /// <summary>Checks layout space for wrapped status and contextual actions in the existing window fixture.</summary>
+        /// <returns>The coroutine waiting for the window's layout pass.</returns>
         [UnityTest] public IEnumerator SmallWindowReservesWrappedStatusAndKeepsContextualActionsReachable()
         {
             var window = ScriptableObject.CreateInstance<BigBangWindow>(); window.Show();
@@ -257,12 +271,44 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { window.Close(); }
         }
+        /// <summary>Counts native package calls made by the isolated view fixture.</summary>
         private sealed class Packages : IPackageAdapter
-        { internal int Requests; public bool Busy => false; public void List() => Requests++; public void Add(string source) => Requests++; public bool Poll(out PackageResult result) { result = null; return false; } public InstalledGod ReadLocal() => null; }
+        { internal int Requests; public bool Busy => false;
+            /// <summary>Records an attempted local package list.</summary>
+            public void List() => Requests++;
+            /// <summary>Records an attempted package installation.</summary>
+            /// <param name="source">The exact package source used by the request or fixture.</param>
+            public void Add(string source) => Requests++;
+            /// <summary>Supplies no terminal result to this display-only fixture.</summary>
+            /// <param name="result">Receives the completed package result, or null while pending.</param>
+            /// <returns>False because the fixture never completes a package request.</returns>
+            public bool Poll(out PackageResult result) { result = null; return false; }
+            /// <summary>Supplies no installed God to this display-only fixture.</summary>
+            /// <returns>Null for the absent fixture package.</returns>
+            public InstalledGod ReadLocal() => null; }
+        /// <summary>Counts readiness inspection or compilation requests made by the window fixture.</summary>
         private sealed class Probe : IReadinessProbe
-        { internal int Requests; public Readiness Inspect(InstallationTarget target) { Requests++; return new Readiness(); } public void RequestCompilation() => Requests++; }
+        { internal int Requests;
+            /// <summary>Records an inspection and returns the default fixture evidence.</summary>
+            /// <param name="target">The exact God source and compatibility profile to inspect.</param>
+            /// <returns>The isolated prerequisite result.</returns>
+            public Readiness Inspect(InstallationTarget target) { Requests++; return new Readiness(); }
+            /// <summary>Records an attempted readiness compilation.</summary>
+            public void RequestCompilation() => Requests++; }
+        /// <summary>Counts writes to the owned installer operation store in the view fixture.</summary>
         private sealed class Store : IOperationStore
-        { internal int Saves; public OperationRecord Load() => new OperationRecord { session = "appearance_fixture" }; public void Save(OperationRecord record) => Saves++; }
-        private sealed class Handoff : IGodHandoff { internal int Opens; public bool Open(string route) { Opens++; return false; } }
+        { internal int Saves;
+            /// <summary>Supplies an unused session record to the fixture.</summary>
+            /// <returns>The isolated operation record.</returns>
+            public OperationRecord Load() => new OperationRecord { session = "appearance_fixture" };
+            /// <summary>Counts a persistence attempt without writing a file.</summary>
+            /// <param name="record">The installer or removal state maintained by the owning controller.</param>
+            public void Save(OperationRecord record) => Saves++; }
+        /// <summary>Counts attempted handoff actions without opening God.</summary>
+        private sealed class Handoff : IGodHandoff { internal int Opens;
+        /// <summary>Records a handoff attempt and reports its simulated failure.</summary>
+        /// <param name="route">The fixture menu route requested for handoff.</param>
+        /// <returns>False for the simulated unavailable menu.</returns>
+        public bool Open(string route) { Opens++; return false; } }
     }
 }

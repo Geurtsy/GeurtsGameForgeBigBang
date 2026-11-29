@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.3",
+  "packageVersion": "0.9.4",
   "publicationReady": true,
-  "recordedUtc": "2026-11-29T13:13:19.258464+00:00",
-  "documentationAuthorityCommit": "3e70ea5ceaf7a30c5dcfa16b3ab1f520883fb13c",
+  "recordedUtc": "2026-11-29T14:46:39.179796+00:00",
+  "documentationAuthorityCommit": "6a37d6504ec39b814d9fe3080cbb514d594e6624",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
+  "testedSourceCommit": "8363593227e589d355916201f5dcd2a241397a6e",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.bigbang",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "source": "git",
-      "commit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
-      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#b68fc997307aaadfc8a18969b7df8f23d2746010"
+      "commit": "8363593227e589d355916201f5dcd2a241397a6e",
+      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#8363593227e589d355916201f5dcd2a241397a6e"
     },
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -36,7 +36,7 @@
       "Quantum Console"
     ]
   },
-  "passed": 44,
+  "passed": 95,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
@@ -55,8 +55,59 @@
     "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedFailedCycleKeepsItsErrorsAfterReload",
     "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence",
     "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MissingCompilationInputHasStableMarkerDistinctFromPresentBytes",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.SharedAssemblyEvidenceStillChecksEveryCapabilityAndRejectsDuplicates",
     "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnmatchedFinishStopsRunningWithoutAuthorizingSuccess",
     "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.BusyLatestSourceDoesNotStartGitOrPackageRequests",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelDuringInstallResolutionCannotDispatch",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CancelledSuccessfulResolutionCannotDispatchOrStartInventory",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CurrentEditorCanSelectReleaseAboveOriginalBaseline(\"6000.6\",\"3f1\",\"6000.6.5f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CurrentEditorCanSelectReleaseAboveOriginalBaseline(\"6000.6\",\"4f1\",\"6000.6.5f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CurrentEditorCanSelectReleaseAboveOriginalBaseline(\"6000.6\",\"5f1\",\"6000.6.5f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.CurrentEditorCanSelectReleaseAboveOriginalBaseline(\"6000.7\",\"1f1\",\"6000.7.1f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.FailedCheckCannotFallBackToBundledOrPreviouslyResolvedTarget",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallReleaseFailureDispatchesNothing",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.InstallResolvesAgainAndFreezesNewReleaseBeforeDispatch",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LatestSourceAfterCompileReloadEnablesInstallWithoutAnotherCompile",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LatestSourceResolvesBeforeInventoryAndCoalescesClicks",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LocalPrerequisitesDoNotStartGitResolution",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.LocalRecheckKeepsVerifiedSourceWithoutGitRequests",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MalformedMinimumFailsBeforeCompatibilityFiltering(\"6000.6.3\",\"f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MalformedMinimumFailsBeforeCompatibilityFiltering(\"6000.7\",\"garbage\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MalformedMinimumFailsBeforeCompatibilityFiltering(\"6000.6\",\"3f1junk\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MissingManifestPatchUsesSeriesMinimumWithoutLoweringForgeFloor",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.MissingUnityBaselineFailsClosed",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerEditorStillRejectsReleaseItCannotRun(\"6000.6\",\"6f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.NewerEditorStillRejectsReleaseItCannotRun(\"6000.7\",\"0f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.OlderGodReleaseCannotBypassTheRequiredCompatibilityCohort",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.OpeningDoesNotResolveOrAuthorizeBundledTarget",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PackageAppearingDuringRemoteCheckIsPreserved",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PeeledCommitSurvivesReorderedRefOutput",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.PrerequisiteLossDuringResolutionPreventsDispatch",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReleaseAboveCurrentEditorIsNotSelected(\"6000.7\",\"1f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReleaseAboveCurrentEditorIsNotSelected(\"6000.6\",\"4f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReleaseAboveCurrentEditorIsNotSelected(\"6000.6\",\"3f2\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadCannotRestartReleaseResolutionOrAdd",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.ReloadKeepsTheActuallyInstalledFrozenRelease",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.RemoteManifestSelectsExactCommitAndRetainsCapabilityProfile",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagsSortSemanticallyAndUsePeeledCommit",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.TagVersionMismatchFailsClosed",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"main\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v1.0.0-rc.1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.UnreleasedOrMalformedRefsCannotBecomeTargets(\"v9999999999999999.0.0\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.ReleaseResolutionTests.WrongPackageFailsClosed",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(null)",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(\"\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.NativeBinaryUsesArchitectureWithoutChecksum(34404,True)",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.NativeBinaryUsesArchitectureWithoutChecksum(332,False)",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PassiveApiCheckRejectsAnUnrelatedAssemblyWithoutInvokingIt",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.PersistenceFailureBlocksDispatchAndCancellationNeverClaimsToUndoAnActiveRequest",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.ReloadNeverRedispatchesAndUnknownOutcomeNeedsAnExplicitCheck",
+    "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.WrapperRemovalBetweenReviewAndDispatchPreventsGodAdd",
     "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.FrozenReleaseMinimumSurvivesSerializationAndBlocksAnOlderHost",
     "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.3f1\")",
     "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.3f2\")",
@@ -92,11 +143,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
+    "testedSourceCommit": "8363593227e589d355916201f5dcd2a241397a6e",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 747,
-    "sourceCount": 433,
+    "verifiedInputCount": 748,
+    "sourceCount": 434,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -153,7 +204,7 @@
       },
       {
         "assembly": "Assembly-CSharp-Editor",
-        "sourceCount": 1,
+        "sourceCount": 2,
         "ownerSources": [
           "Tools~/Examples/AutomationExample.cs"
         ],
@@ -182,7 +233,24 @@
       }
     ]
   },
-  "testFixtureCorrection": "Four simulated journal assertions initially observed native Editor compilation scheduled during test startup. The qualified source supplies explicit Editor activity observations to the same state evaluation. Production callers supply live Editor values.",
+  "testFixtureCorrection": "The locked-input journal case uses its controlled idle state to verify the production diagnostic. An exploratory Unity run had concurrent startup compilation, and the live inspector correctly returned its busy reason.",
+  "assemblyInventoryBenchmark": {
+    "source": "Documentation~/Validation/PrerequisiteAssemblyInventory.json",
+    "loadedAssemblies": 186,
+    "allocationChecks": 16,
+    "baselineAllocationEvents": 55392,
+    "candidateAllocationEvents": 24560,
+    "medianMicrosecondsPerCheck": {
+      "before": 2060.159,
+      "after": 851.202
+    },
+    "scope": "The warmed lookup of two absent vendor assemblies and God's absent entry assembly using loaded assembly names reported by Unity. Excludes the full readiness scan, licensed inputs, plugin import, Git lookup and install."
+  },
+  "documentedDeclarations": {
+    "files": 5,
+    "closedExistingGaps": 89,
+    "remainingSummaryGaps": 0
+  },
   "limits": [
     "The independent installer and its focused Editor behavior ran with no existing God, external wrapper or licensed assets.",
     "Actual acquisition, God installation and native Steam were outside this change.",

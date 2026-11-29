@@ -11,6 +11,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    /// <summary>Carries a verified install target or the failure visible to the controller.</summary>
     internal sealed class ReleaseResult
     {
         internal InstallationTarget Target;
@@ -19,20 +20,26 @@ namespace Geurts.GameForge.BigBang.Editor
     internal interface IReleaseResolver : IDisposable
     {
         bool Busy { get; }
+        /// <summary>Starts the explicit release lookup.</summary>
         void Begin();
+        /// <summary>Transfers the finished release result when it becomes available.</summary>
         bool Poll(out ReleaseResult result);
+        /// <summary>Cancels the owned release lookup.</summary>
         void Cancel();
     }
 
     /// <summary>Reads stable release tags from the official repository only after an explicit action.</summary>
     internal sealed class GitReleaseResolver : IReleaseResolver
     {
+        /// <summary>Retains the stable tag name, semantic version and exact commit.</summary>
         internal sealed class ReleaseTag
         {
             internal string Name, Commit;
             internal Version Version;
         }
+        /// <summary>Reads the published package identity, version and Unity minimum from its root manifest.</summary>
         [Serializable] private sealed class Manifest { public string name = null, version = null, unity = null, unityRelease = null; }
+        /// <summary>Pairs a fetched tag with the manifest at its verified commit.</summary>
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;
@@ -46,6 +53,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private Process _process;
         public bool Busy => _task != null;
 
+        /// <summary>Freezes the package profile and captures the actual Unity version before Git work.</summary>
         internal GitReleaseResolver(InstallationTarget profile, string projectRoot)
         { _profile = profile.Freeze(); _root = Path.GetFullPath(projectRoot); _unityVersion = Application.unityVersion; }
 
@@ -59,7 +67,8 @@ namespace Geurts.GameForge.BigBang.Editor
             _task = Task.Run(() =>
             {
                 string refs = Git("ls-remote", "--tags", _profile.repository);
-                _tags = ParseTags(refs).Where(tag => tag.Version >= Version.Parse(_profile.version)).ToArray();
+                var minimum = Version.Parse(_profile.version);
+                _tags = ParseTags(refs).Where(tag => tag.Version >= minimum).ToArray();
                 if (_tags.Length == 0) throw new IOException("No supported stable God release tags were found.");
                 ValidateCachePath(); Directory.CreateDirectory(_cache); ValidateCachePath();
                 Git("init", "--bare", _cache);
@@ -88,6 +97,7 @@ namespace Geurts.GameForge.BigBang.Editor
             return true;
         }
 
+        /// <summary>Fetches the selected tag and checks its peeled commit before reading the manifest.</summary>
         private Snapshot Fetch(ReleaseTag tag)
         {
             Git("-C", _cache, "fetch", "--depth=1", "--no-tags", _profile.repository, "refs/tags/" + tag.Name);
@@ -96,6 +106,7 @@ namespace Geurts.GameForge.BigBang.Editor
             return new Snapshot { Tag = tag, Manifest = Git("-C", _cache, "show", tag.Commit + ":package.json") };
         }
 
+        /// <summary>Parses stable Git tags, prefers peeled commits and orders them by descending semantic version.</summary>
         internal static ReleaseTag[] ParseTags(string refs)
         {
             var tags = new Dictionary<string, ReleaseTag>(StringComparer.Ordinal);
@@ -110,9 +121,11 @@ namespace Geurts.GameForge.BigBang.Editor
             return tags.Values.OrderByDescending(tag => tag.Version).ToArray();
         }
 
+        /// <summary>Validates the manifest and retains the stricter supported Editor minimum in the frozen release.</summary>
         internal static bool TryTarget(ReleaseTag tag, string json, InstallationTarget profile, out InstallationTarget target)
             => TryTarget(tag, json, profile, Application.unityVersion, out target);
 
+        /// <summary>Validates the manifest and retains the stricter supported Editor minimum in the frozen release.</summary>
         internal static bool TryTarget(ReleaseTag tag, string json, InstallationTarget profile, string currentUnity, out InstallationTarget target)
         {
             target = null;
@@ -130,6 +143,7 @@ namespace Geurts.GameForge.BigBang.Editor
             return true;
         }
 
+        /// <summary>Runs one bounded Git command and reports its output, cancellation or failure.</summary>
         private string Git(params string[] arguments)
         {
             _cancellation.Token.ThrowIfCancellationRequested(); ValidateCachePath();
@@ -160,6 +174,7 @@ namespace Geurts.GameForge.BigBang.Editor
             }
         }
 
+        /// <summary>Checks that the owned temporary Git directory stays inside the project without linked ancestors.</summary>
         private void ValidateCachePath()
         {
             if (!_cache.StartsWith(_root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || _cache.Contains('"'))

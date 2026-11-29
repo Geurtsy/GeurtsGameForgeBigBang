@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.9.3",
+  "publicationReady": true,
+  "recordedUtc": "2026-11-29T13:13:19.258464+00:00",
+  "documentationAuthorityCommit": "3e70ea5ceaf7a30c5dcfa16b3ab1f520883fb13c",
+  "unityVersion": "6000.6.10f1",
+  "testedSourceCommit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
+  "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.bigbang",
+      "version": "0.9.3",
+      "source": "git",
+      "commit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
+      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#b68fc997307aaadfc8a18969b7df8f23d2746010"
+    },
+    {
+      "packageId": "com.geurts.gameforge.compatibility",
+      "version": "0.6.3",
+      "source": "git",
+      "commit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#dae019cbc10071ccc4228791b0c1c754a0190eeb"
+    }
+  ],
+  "fixtureExclusions": {
+    "packages": [
+      "com.geurts.gameforge.god",
+      "com.unity.inputsystem",
+      "com.unity.ugui",
+      "com.unity.textmeshpro",
+      "com.rlabrecque.steamworks.net"
+    ],
+    "licensedAssetsAbsent": [
+      "Odin Inspector",
+      "Quantum Console"
+    ]
+  },
+  "passed": 44,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.ActiveBusyHostDoesNotReadCompilationFingerprint",
+    "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.ExplicitCheckIsFreshAndUnrelatedIdleDoesNotEraseItsReadiness",
+    "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.PassiveInvalidationRetainsFailureAndDoesNotWriteOrAcquirePackages",
+    "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.PlayDefersOwnedRequestsWithoutLosingOrRedispatchingThemAndIdleResumes",
+    "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.RepeatedInactiveTicksAndInvalidationNeverReadHeavyEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AssemblyIsEditorOnlyAndIndependent",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.BoxedCompilationContextsCompleteByValue",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedAssemblyRequiresReloadBeforeReadiness",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedInputsInvalidateSuccessfulLoadedEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.IdleWithoutObservedCompilationRemainsUnknown",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedFailedCycleKeepsItsErrorsAfterReload",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MissingCompilationInputHasStableMarkerDistinctFromPresentBytes",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnmatchedFinishStopsRunningWithoutAuthorizingSuccess",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.FrozenReleaseMinimumSurvivesSerializationAndBlocksAnOlderHost",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.3f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.3f2\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.3p1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.5f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.6.10f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6000.7.0f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.MinimumAndNewerEditorsAreAccepted(\"6001.0.0f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.6.2f99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.6.3f0\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.6.3a99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.6.3b99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.6.3c99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"6000.5.99f99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.OlderEditorsAndPreFinalMinimumAreRejected(\"2023.2.99f99\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.PersistedTargetsCannotLowerTheForgeMinimum(\"6000.6.2f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.PersistedTargetsCannotLowerTheForgeMinimum(\"not_a_version\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(null)",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.3\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.3f1junk\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.3f1\\n\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.-3f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.3x1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"999999999999.6.3f1\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.UnityVersionTests.UnknownVersionsFailClosed(\"6000.6.3f999999999999\")"
+  ],
+  "examplesCompiled": true,
+  "integrationRecipes": [],
+  "compilerQualification": {
+    "unityVersion": "6000.6.10f1",
+    "profile": "Windows batch-mode Editor test fixture",
+    "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "testedSourceCommit": "b68fc997307aaadfc8a18969b7df8f23d2746010",
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "verifiedInputCount": 747,
+    "sourceCount": 433,
+    "assemblies": [
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "sourceCount": 148,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "sourceCount": 247,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "sourceCount": 7,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.BigBang.Editor",
+        "sourceCount": 20,
+        "ownerSources": [
+          "Editor/AssemblyInfo.cs",
+          "Editor/BigBangEditorTheme.cs",
+          "Editor/BigBangSection.cs",
+          "Editor/BigBangService.cs",
+          "Editor/BigBangWindow.cs",
+          "Editor/BigCrunchController.cs",
+          "Editor/BigCrunchService.cs",
+          "Editor/BigCrunchWindow.cs",
+          "Editor/CompilationEvidence.cs",
+          "Editor/FoundationBridge.cs",
+          "Editor/GitReleaseResolver.cs",
+          "Editor/InstallationController.cs",
+          "Editor/InstallationModel.cs",
+          "Editor/NativeAcquisition.cs",
+          "Editor/OperationStore.cs",
+          "Editor/PrerequisiteChecker.cs",
+          "Editor/SteamAcquisition.cs",
+          "Editor/SteamPrerequisite.cs",
+          "Editor/UnityPackageAdapter.cs",
+          "Editor/UnityVersion.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Assembly-CSharp-Editor",
+        "sourceCount": 1,
+        "ownerSources": [
+          "Tools~/Examples/AutomationExample.cs"
+        ],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.BigBang.Editor.Tests",
+        "sourceCount": 10,
+        "ownerSources": [
+          "Tests/Editor/BigBangAppearanceTests.cs",
+          "Tests/Editor/BigBangServicePollingTests.cs",
+          "Tests/Editor/BigCrunchTests.cs",
+          "Tests/Editor/FoundationBridgeTests.cs",
+          "Tests/Editor/InstallationControllerTests.cs",
+          "Tests/Editor/OperationStoreTests.cs",
+          "Tests/Editor/PackageBoundaryTests.cs",
+          "Tests/Editor/ReleaseResolutionTests.cs",
+          "Tests/Editor/SteamPrerequisiteTests.cs",
+          "Tests/Editor/UnityVersionTests.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      }
+    ]
+  },
+  "testFixtureCorrection": "Four simulated journal assertions initially observed native Editor compilation scheduled during test startup. The qualified source supplies explicit Editor activity observations to the same state evaluation. Production callers supply live Editor values.",
+  "limits": [
+    "The independent installer and its focused Editor behavior ran with no existing God, external wrapper or licensed assets.",
+    "Actual acquisition, God installation and native Steam were outside this change.",
+    "The previous wider installer validation retains its original Editor, sources and coverage."
+  ]
+}

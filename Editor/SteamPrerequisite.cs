@@ -6,6 +6,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEditor.Compilation;
 using UnityEngine;
+using Assembly = System.Reflection.Assembly;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Geurts.GameForge.BigBang.Editor
@@ -18,7 +19,8 @@ namespace Geurts.GameForge.BigBang.Editor
         internal const string Repository = "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net";
         internal const string Source = Repository + "#" + Commit;
 
-        internal static bool Inspect(string[] paths, UnityEditor.Compilation.Assembly[] graph, out string detail)
+        /// <summary>Inspects the installed wrapper and its current native importer and managed participation without activating Steam.</summary>
+        internal static bool Inspect(string[] paths, UnityEditor.Compilation.Assembly[] graph, out string detail, ILookup<string, Assembly> loaded = null)
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating)
             { detail = "Steam prerequisite evidence is pending while Unity imports or compiles. Check again when Unity is idle."; return false; }
@@ -44,7 +46,8 @@ namespace Geurts.GameForge.BigBang.Editor
                 { detail = "Steam native-plugin settings are incompatible or preloaded. Restore the pinned wrapper's Windows x64 importer settings and recompile; do not load it during preparation."; return false; }
                 string binary = Path.Combine(package.resolvedPath, "Plugins/steam_api64.dll");
                 if (!NativeMatches(binary)) { detail = "Steam x64 binary is unreadable, or has the wrong architecture. Restore the selected official Git package."; return false; }
-                var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == Id).ToArray();
+                var matches = loaded != null ? loaded[Id] : UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == Id);
+                var assemblies = matches.Take(2).ToArray();
                 var participant = graph.SingleOrDefault(item => item.name == Id);
                 if (assemblies.Length != 1 || participant == null || participant.sourceFiles.Length == 0 || !participant.sourceFiles.All(File.Exists) ||
                     !participant.sourceFiles.All(path => Path.GetFullPath(path).StartsWith(Path.GetFullPath(package.resolvedPath) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) ||
@@ -70,6 +73,7 @@ namespace Geurts.GameForge.BigBang.Editor
             return result.Admitted && result.AlreadyCompatible;
         }
 
+        /// <summary>Checks required managed Steamworks.NET types and signatures without invoking them.</summary>
         internal static bool HasApi(System.Reflection.Assembly assembly)
         {
             var api = assembly.GetType("Steamworks.SteamAPI", false);
@@ -82,6 +86,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 (string)assembly.GetType("Steamworks.Version", false)?.GetField("SteamworksNETVersion")?.GetRawConstantValue() == Version;
         }
 
+        /// <summary>Checks that the readable native file declares the expected Windows x64 portable executable machine.</summary>
         internal static bool NativeMatches(string path)
         {
             using (var stream = File.OpenRead(path))

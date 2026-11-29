@@ -1,4 +1,4 @@
-# Getting started with BigBang 0.9.3
+# Getting started with BigBang 0.9.4
 Install the published **Geurts Game Forge Compatibility 0.1.0** prerequisite explicitly before this package. Compatibility is independent of God and licensed vendor assemblies. Its `Documentation~/AIUsability.md` owns exact profiles, the pre-compile host route, validation, private source preparation and separately confirmed native API-profile changes. Select prepared private Git source through the vendor's supported import or Unity Package Manager flow; then compile and validate the complete dependency graph. Opening tools never updates packages or rewrites vendor files. In BigBang, use **Set up Compatibility** in the first setup step; it runs the central read-only preflight and opens the explicit preparation UI before library imports or God installation.
 
 Use Windows and Unity **6000.6.3f1**. BigBang is an Editor-only initial installer. God is usable without BigBang afterward.
@@ -83,7 +83,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.3"
+  "packageVersion": "0.9.4"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
@@ -97,3 +97,5 @@ BigCrunch targets installed `com.geurts.gameforge.*` packages, including BigBang
 After the confirmed request, BigCrunch verifies Unity's resolved package graph, deletes only each removed package's own `ProjectSettings/GeurtsGameForge/<package-id>.json` settings file, saves the result to `Library/GeurtsGameForgeBigBang/bigcrunch.json`, and releases the assembly reload so BigBang can disappear. Linked project/settings paths are rejected. Failed, interrupted or unknown outcomes are never automatically repeated. A running Unity request cannot be cancelled by closing the window.
 
 Game scenes, assets, scripts, Build Profiles, project documentation, AI guides, Odin Inspector, Quantum Console, Steamworks.NET and other third-party libraries are retained. Files from embedded/local source installations are not deleted. Distributed-player saves are untouched. Removing Forge can leave missing scene/prefab components and game scripts that no longer compile; those project-owned references require manual cleanup. There is no automatic rollback, source-folder deletion or scene migration.
+
+An idle prerequisite check uses one loaded assembly inventory for Odin, Quantum Console, Steam and God's entry route. BigBang verifies current participation for each required vendor assembly and checks every required API. Each new check observes the current Editor.

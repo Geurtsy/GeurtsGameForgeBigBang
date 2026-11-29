@@ -1,6 +1,6 @@
 # BigBang Editor layout
 
-**Version:** 0.9.4
+**Version:** 0.9.5
 
 ## Help
 
@@ -14,11 +14,13 @@ Roots already marked with the Forge theme also respond to width changes. Reapply
 
 The release's [current evidence](AIUsabilityValidation.json) records the exact candidate sources, Editor checks, native appearance environments and remaining limits. Prior releases remain historical. The current catalogue selects published installation sources; consumer adoption remains manual.
 
+A refresh samples the Editor busy state once and updates step messages when their state or explanation changes. Setup actions still verify current admission before starting work. Earlier prerequisite inspection evidence is available in [0.9.4 validation](History/AIUsabilityValidation-0.9.4.json).
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.4",
+  "packageVersion": "0.9.5",
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",

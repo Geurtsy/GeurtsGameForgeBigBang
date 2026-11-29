@@ -12,6 +12,7 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 namespace Geurts.GameForge.BigBang.Editor
 {
     internal enum STEAM_ACQUISITION_STAGE { IDLE, ADDING, CHECKING, VALIDATING, READY, FAILED, UNKNOWN }
+    /// <summary>Retains the exact Steam prerequisite acquisition stage and native compilation evidence.</summary>
     [Serializable] internal sealed class SteamAcquisitionRecord
     {
         public int schemaVersion = 1, compilationSerial;
@@ -19,6 +20,7 @@ namespace Geurts.GameForge.BigBang.Editor
         public STEAM_ACQUISITION_STAGE stage;
         public bool dispatched, completed;
     }
+    /// <summary>Carries local wrapper provenance, conflicts and managed compatibility evidence.</summary>
     internal sealed class SteamAcquisitionState
     {
         internal bool Present, Conflicts, Compatible;
@@ -36,6 +38,11 @@ namespace Geurts.GameForge.BigBang.Editor
         private string _storageError;
         internal SteamAcquisitionRecord Record { get; }
         internal bool Busy => _nativeRequest || Record.stage == STEAM_ACQUISITION_STAGE.VALIDATING;
+        /// <summary>Retains the Steam wrapper controller's observation, dispatch and persistence ports.</summary>
+        /// <param name="record">The installer or removal state maintained by the owning controller.</param>
+        /// <param name="inspect">The callback reading the current local wrapper state.</param>
+        /// <param name="dispatch">The callback that starts the requested native list or add operation.</param>
+        /// <param name="save">The callback persisting the retained operation state.</param>
         internal SteamAcquisitionController(SteamAcquisitionRecord record, Func<SteamAcquisitionState> inspect, Action<bool> dispatch, Action<SteamAcquisitionRecord> save)
         {
             Record = record ?? new SteamAcquisitionRecord(); _inspect = inspect; _dispatch = dispatch; _save = save;
@@ -44,6 +51,9 @@ namespace Geurts.GameForge.BigBang.Editor
             if (Record.stage == STEAM_ACQUISITION_STAGE.ADDING || Record.stage == STEAM_ACQUISITION_STAGE.CHECKING || Record.stage == STEAM_ACQUISITION_STAGE.VALIDATING)
                 Set(STEAM_ACQUISITION_STAGE.UNKNOWN, "Acquisition interrupted by reload. Use Check Steamworks.NET to reconcile; no request is automatically repeated.");
         }
+        /// <summary>Reports why the explicit wrapper acquisition action is currently unavailable.</summary>
+        /// <param name="externalBusy">The host activity that currently blocks the requested action.</param>
+        /// <returns>The actionable reason or an empty string after admission.</returns>
         internal string AddReason(string externalBusy)
         {
             if (Busy) return "Wait for the owned Steamworks.NET request, or stop undispatched validation.";
@@ -55,6 +65,8 @@ namespace Geurts.GameForge.BigBang.Editor
             return state.Present ? "An installation already exists. Check it; reconcile differing sources manually through Package Manager." :
                 state.Conflicts ? state.Detail ?? "A conflicting Steam integration is present. Reconcile it manually before adding another SDK." : "";
         }
+        /// <summary>Freezes and persists the explicit wrapper acquisition before dispatching native work.</summary>
+        /// <param name="externalBusy">The host activity that currently blocks the requested action.</param>
         internal void Add(string externalBusy)
         {
             string reason = AddReason(externalBusy); if (reason.Length > 0) { Record.message = reason; return; }
@@ -65,6 +77,8 @@ namespace Geurts.GameForge.BigBang.Editor
             try { _dispatch(false); _nativeRequest = true; _listing = false; }
             catch (Exception error) { Set(STEAM_ACQUISITION_STAGE.UNKNOWN, "Dispatch outcome unknown: " + error.Message + ". Check before retrying."); }
         }
+        /// <summary>Starts a fresh local Steam prerequisite verification when the host is available.</summary>
+        /// <param name="externalBusy">The host activity that currently blocks the requested action.</param>
         internal void Check(string externalBusy)
         {
             if (Busy || !string.IsNullOrEmpty(externalBusy)) return;
@@ -72,6 +86,9 @@ namespace Geurts.GameForge.BigBang.Editor
             try { _dispatch(true); _nativeRequest = true; _listing = true; }
             catch (Exception error) { Set(STEAM_ACQUISITION_STAGE.UNKNOWN, error.Message); }
         }
+        /// <summary>Consumes the owned Unity request result and begins post-resolution validation when appropriate.</summary>
+        /// <param name="success">Whether Unity reported success for the completed package operation.</param>
+        /// <param name="error">The actionable failure from the owned operation.</param>
         internal void Complete(bool success, string error)
         {
             if (!_nativeRequest) return;
@@ -81,12 +98,16 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_listing) { _listing = false; Reconcile(true); }
             else { Set(STEAM_ACQUISITION_STAGE.VALIDATING, "Package added; verifying source, current APIs, x64 plugin settings and fresh compilation."); Reconcile(false); }
         }
+        /// <summary>Advances outstanding local wrapper validation without dispatching another request.</summary>
         internal void Tick() { if (Record.stage == STEAM_ACQUISITION_STAGE.VALIDATING && !_nativeRequest) Reconcile(false); }
+        /// <summary>Stops only validation that Unity has yet to dispatch.</summary>
         internal void Cancel()
         {
             if (_nativeRequest) { Record.message = "Unity's dispatched request continues; cancellation cannot undo it."; return; }
             Set(STEAM_ACQUISITION_STAGE.UNKNOWN, "Validation stopped. Packages are preserved; check before continuing.");
         }
+        /// <summary>Reconciles local wrapper identity and fresh compilation before reporting readiness.</summary>
+        /// <param name="explicitCheck">Whether the observation came from the user’s explicit prerequisite check.</param>
         private void Reconcile(bool explicitCheck)
         {
             var state = _inspect();
@@ -104,6 +125,9 @@ namespace Geurts.GameForge.BigBang.Editor
                 Set(STEAM_ACQUISITION_STAGE.VALIDATING, "Waiting for fresh successful compilation. " + state.Detail);
             else Set(STEAM_ACQUISITION_STAGE.UNKNOWN, "Local readiness is not verified. Check prerequisites to request readiness compilation, then check Steamworks.NET. " + state.Detail);
         }
+        /// <summary>Persists a material transition in the wrapper operation stage or explanation.</summary>
+        /// <param name="stage">The current operation stage.</param>
+        /// <param name="message">The current operation explanation for the user.</param>
         private void Set(STEAM_ACQUISITION_STAGE stage, string message)
         {
             if (Record.stage == stage && Record.message == message) return;
@@ -123,6 +147,7 @@ namespace Geurts.GameForge.BigBang.Editor
         internal static bool Busy => _add != null || _list != null || (_controller?.Busy ?? false);
         internal static string Message => _error ?? _controller?.Record.message ?? "Steamworks.NET acquisition has not been requested.";
         private static string StatePath => Path.Combine(Path.GetDirectoryName(Application.dataPath), "Library/GeurtsGameForgeBigBang/steam_operation.json");
+        /// <summary>Loads or initializes the retained explicit Steam prerequisite operation owner.</summary>
         private static void Ensure()
         {
             if (_controller != null || _error != null) return;
@@ -135,12 +160,15 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             catch (Exception error) { _error = "Steam acquisition unavailable: " + error.Message; }
         }
+        /// <summary>Rejects path indirection before reading or writing the local operation record.</summary>
         private static void ValidatePath()
         {
             for (string path = StatePath; path != null; path = Path.GetDirectoryName(path))
                 if ((File.Exists(path) || Directory.Exists(path)) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
                     throw new IOException("Steam acquisition storage refuses links: " + path);
         }
+        /// <summary>Persists the scoped wrapper operation data for reload recovery.</summary>
+        /// <param name="record">The installer or removal state maintained by the owning controller.</param>
         private static void Save(SteamAcquisitionRecord record)
         {
             ValidatePath(); Directory.CreateDirectory(Path.GetDirectoryName(StatePath));
@@ -152,6 +180,8 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             finally { if (File.Exists(temp)) File.Delete(temp); }
         }
+        /// <summary>Inspects installed wrapper provenance and current compilation without starting native Steam.</summary>
+        /// <returns>The local wrapper prerequisite state.</returns>
         private static SteamAcquisitionState Inspect()
         {
             var paths = AssetDatabase.GetAllAssetPaths();
@@ -163,6 +193,8 @@ namespace Geurts.GameForge.BigBang.Editor
                 Detail = conflicts ? "Review the existing legacy Steam import manually before adding another SDK." : detail,
                 Compilation = CompilationEvidence.State, Serial = CompilationEvidence.Record.serial };
         }
+        /// <summary>Reports the earliest host activity that blocks explicit wrapper work.</summary>
+        /// <returns>The blocking reason or an empty string while available.</returns>
         private static string ExternalBusy()
         {
             if (BigCrunchService.Active) return "Wait for BigCrunch's package request to finish.";
@@ -172,14 +204,20 @@ namespace Geurts.GameForge.BigBang.Editor
             return "";
         }
         internal static string AddReason { get { Ensure(); return _error ?? _controller.AddReason(ExternalBusy()); } }
+        /// <summary>Invokes the owned explicit Steamworks.NET acquisition action after fresh admission.</summary>
         internal static void Add() { Ensure(); if (_error == null) _controller.Add(ExternalBusy()); }
+        /// <summary>Invokes an explicit local wrapper verification after fresh admission.</summary>
         internal static void Check() { Ensure(); if (_error == null) _controller.Check(ExternalBusy()); }
+        /// <summary>Requests cancellation through the owning wrapper controller.</summary>
         internal static void Cancel() { Ensure(); if (_error == null) _controller.Cancel(); }
+        /// <summary>Dispatches the requested Unity list or add operation if this adapter is idle.</summary>
+        /// <param name="list">Whether to list installed packages instead of adding a wrapper.</param>
         private static void Dispatch(bool list)
         {
             if (_add != null || _list != null) throw new InvalidOperationException("Another wrapper package request is active.");
             if (list) _list = Client.List(true, true); else _add = Client.Add(SteamPrerequisite.Source);
         }
+        /// <summary>Polls the wrapper request and resumes validation only when the host can continue.</summary>
         internal static void Tick()
         {
             // Keep the dispatched native request owned; defer admission until the host can perform setup.

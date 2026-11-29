@@ -33,6 +33,14 @@ namespace Geurts.GameForge.BigBang.Editor
             Readiness?.GodBlockReason ?? "Select Check prerequisites.";
         internal bool CanOpen => string.IsNullOrEmpty(OpenReason);
 
+        /// <summary>Creates the installer with its owned ports and restores the retained session result.</summary>
+        /// <param name="release">The maintained source and prerequisite profile.</param>
+        /// <param name="packages">The native package port or fixture recording its requests.</param>
+        /// <param name="probe">The port supplying current local prerequisite evidence.</param>
+        /// <param name="store">The narrow storage owner for the current operation record.</param>
+        /// <param name="handoff">The port for opening the verified God menu.</param>
+        /// <param name="session">The identity of the owning Unity process session.</param>
+        /// <param name="resolver">The optional owner of explicit official release resolution.</param>
         internal InstallationController(InstallationTarget release, IPackageAdapter packages, IReadinessProbe probe,
             IOperationStore store, IGodHandoff handoff, string session, IReleaseResolver resolver = null)
         {
@@ -60,6 +68,7 @@ namespace Geurts.GameForge.BigBang.Editor
             Installed = packages.ReadLocal();
         }
 
+        /// <summary>Starts an explicit local prerequisite and inventory check after admission.</summary>
         internal void Check()
         {
             if (!PrepareCheck()) return;
@@ -79,6 +88,8 @@ namespace Geurts.GameForge.BigBang.Editor
             catch (Exception exception) { FailUnknown(exception.Message); }
         }
 
+        /// <summary>Verifies current host availability before starting an explicit local check.</summary>
+        /// <returns>True when the host can accept the check.</returns>
         private bool PrepareCheck()
         {
             if (_packages.Busy || ResolvingRelease || !string.IsNullOrEmpty(StorageError)) return false;
@@ -92,9 +103,12 @@ namespace Geurts.GameForge.BigBang.Editor
             return true;
         }
 
+        /// <summary>Starts local Unity package inventory and marks the check active.</summary>
         private void ListPackages()
         { _packages.List(); _listing = true; Set(INSTALL_STAGE.CHECKING, "Checking local Unity Package Manager state."); }
 
+        /// <summary>Resolves the latest compatible official God release for the selected explicit action.</summary>
+        /// <param name="install">Whether successful release resolution continues to installation admission.</param>
         private void Resolve(bool install)
         {
             _releaseKnown = false; _installAfterResolution = install; _resolutionCancelled = false;
@@ -102,6 +116,7 @@ namespace Geurts.GameForge.BigBang.Editor
             _resolver.Begin();
         }
 
+        /// <summary>Starts final release resolution and dispatch admission for an approved installation.</summary>
         internal void Install()
         {
             if (!CanInstall) return;
@@ -113,6 +128,7 @@ namespace Geurts.GameForge.BigBang.Editor
             DispatchInstall();
         }
 
+        /// <summary>Rechecks readiness, freezes the exact target and records intent before one package request.</summary>
         private void DispatchInstall()
         {
             Readiness = _probe.Inspect(_release);
@@ -132,12 +148,14 @@ namespace Geurts.GameForge.BigBang.Editor
             catch (Exception exception) { FailUnknown("Dispatch outcome unknown: " + exception.Message); }
         }
 
+        /// <summary>Advances owned work and preserves an actionable record if its outcome becomes uncertain.</summary>
         internal void Tick()
         {
             try { TickCore(); }
             catch (Exception exception) { FailUnknown("Verification could not complete: " + exception.Message); }
         }
 
+        /// <summary>Consumes completed release and package results and resumes pending verification.</summary>
         private void TickCore()
         {
             if (_resolver != null && _resolver.Poll(out ReleaseResult release))
@@ -178,6 +196,7 @@ namespace Geurts.GameForge.BigBang.Editor
 
         private InstallationTarget Target => Record.target ?? _release;
 
+        /// <summary>Reconciles installed identity, frozen target and fresh compilation before allowing handoff.</summary>
         private void Reconcile()
         {
             if (Installed != null && !Installed.Matches(Target))
@@ -223,6 +242,8 @@ namespace Geurts.GameForge.BigBang.Editor
             RequestReadinessCompilation(fresh && Readiness.Compilation == COMPILE_STATE.SUCCEEDED && Readiness.Entry);
         }
 
+        /// <summary>Requests at most one readiness compilation when the current evidence and prerequisites require it.</summary>
+        /// <param name="alreadyReady">Whether existing readiness supplies sufficient current compilation evidence.</param>
         private void RequestReadinessCompilation(bool alreadyReady = false)
         {
             if (alreadyReady || Record.compilationRequested || !Readiness.SupportedHost || !Readiness.SupportedUnity ||
@@ -243,6 +264,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 SetLocal(INSTALL_STAGE.NOT_CHECKED, "Local readiness changed. Select Check prerequisites to verify the current state.");
         }
 
+        /// <summary>Refreshes local prerequisite and installed-package evidence without acquiring a release.</summary>
         internal void RefreshLocal()
         {
             Readiness = _probe.Inspect(Target);
@@ -253,6 +275,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 Set(INSTALL_STAGE.UNKNOWN, "God readiness changed. Select Check prerequisites to verify the current state.");
         }
 
+        /// <summary>Revalidates readiness before invoking the verified God menu handoff.</summary>
         internal void OpenGod()
         {
             RefreshLocal();
@@ -265,6 +288,7 @@ namespace Geurts.GameForge.BigBang.Editor
             Persist();
         }
 
+        /// <summary>Stops cancellable validation while preserving any already-dispatched Unity request.</summary>
         internal void Cancel()
         {
             if (_resolver?.Busy ?? false)
@@ -278,11 +302,21 @@ namespace Geurts.GameForge.BigBang.Editor
             Set(INSTALL_STAGE.CANCELLED, "Undispatched verification stopped. Installed packages and imported assets were preserved.");
         }
 
+        /// <summary>Retains the error and withdraws installation admission until a fresh inventory check.</summary>
+        /// <param name="error">The actionable failure from the owned operation.</param>
         private void FailUnknown(string error)
         { _resumeVerification = false; Record.error = error; Record.inventoryKnown = false; Set(INSTALL_STAGE.UNKNOWN, "Outcome unknown - check required. " + error); }
+        /// <summary>Changes only the in-memory installation stage and explanation.</summary>
+        /// <param name="stage">The current operation stage.</param>
+        /// <param name="message">The current operation explanation for the user.</param>
         private void SetLocal(INSTALL_STAGE stage, string message) { Record.stage = stage; Record.message = message; }
+        /// <summary>Persists a material change to the installation stage or its explanation.</summary>
+        /// <param name="stage">The current operation stage.</param>
+        /// <param name="message">The current operation explanation for the user.</param>
         private void Set(INSTALL_STAGE stage, string message)
         { if (Record.stage == stage && Record.message == message) return; SetLocal(stage, message); Persist(); }
+        /// <summary>Attempts to save the current owned operation state and exposes storage failure.</summary>
+        /// <returns>True when the operation record is saved.</returns>
         private bool Persist()
         {
             try { _store.Save(Record); return true; }

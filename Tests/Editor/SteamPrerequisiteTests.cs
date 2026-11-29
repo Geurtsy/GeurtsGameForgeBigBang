@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Exercises local Steam wrapper admission and its explicit acquisition state machine.</summary>
     internal sealed class SteamPrerequisiteTests
     {
         /// <summary>Checks native architecture without requiring an exact SDK binary digest or length.</summary>
@@ -26,6 +27,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             finally { if (File.Exists(path)) File.Delete(path); }
         }
 
+        /// <summary>Verifies that missing Steam evidence blocks admission even with an empty diagnostic.</summary>
+        /// <param name="detail">The supplied diagnostic text for the missing Steam evidence.</param>
         [TestCase(null)] [TestCase("")]
         public void MissingSteamAlwaysBlocksEvenWithoutDiagnosticText(string detail)
         {

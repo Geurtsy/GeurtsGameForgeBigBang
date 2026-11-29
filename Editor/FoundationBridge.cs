@@ -16,7 +16,11 @@ namespace Geurts.GameForge.BigBang.Editor
         internal bool Ready { get; private set; }
         internal bool Available => _api != null;
         internal bool Busy => _api != null && (bool)_api.GetProperty("IsBusy").GetValue(null);
+        /// <summary>Retains an observer that refreshes current local evidence when God signals a change.</summary>
+        /// <param name="changed">The observer notified when owned local state changes.</param>
         internal FoundationBridge(Action changed) { _onChanged = () => { Inspect(); changed?.Invoke(); }; }
+        /// <summary>Discovers the compatible public foundation bridge only after the God installation is verified.</summary>
+        /// <param name="godVerified">Whether the existing installed God and its compilation have been verified.</param>
         internal void Connect(bool godVerified)
         {
             if (!godVerified) { Dispose(); Ready = false; Reason = "Verify the installed and compiled God before checking Commandments."; return; }
@@ -29,6 +33,7 @@ namespace Geurts.GameForge.BigBang.Editor
             if (_changed != null && _changed.EventHandlerType == typeof(Action)) _changed.AddEventHandler(null, _onChanged);
             Reason = "God compiled. Check local foundation explicitly; remote comparison is separate.";
         }
+        /// <summary>Reads local Commandments readiness through God's public API and reports any failure.</summary>
         internal void Inspect()
         {
             Ready = false; Version = null;
@@ -42,17 +47,21 @@ namespace Geurts.GameForge.BigBang.Editor
             }
             catch (Exception error) { Reason = "Local foundation check failed: " + error.GetBaseException().Message; }
         }
+        /// <summary>Invokes God's separately owned explicit Commandments update action after admission.</summary>
         internal void Update()
         {
             RequireAction(); _api.GetMethod("UpdateCommandments", Type.EmptyTypes).Invoke(null, null);
         }
+        /// <summary>Opens the verified owner's Commandments window through its public API.</summary>
         internal void Open() { if (_api == null) throw new InvalidOperationException(Reason); _api.GetMethod("OpenWindow", Type.EmptyTypes).Invoke(null, null); }
+        /// <summary>Rejects a foundation action when its public owner reports it unavailable.</summary>
         private void RequireAction()
         {
             if (_api == null) throw new InvalidOperationException(Reason);
             string blocked = _api.GetProperty("ActionUnavailableReason").GetValue(null) as string;
             if (!string.IsNullOrEmpty(blocked)) throw new InvalidOperationException(blocked);
         }
+        /// <summary>Removes the God observer and clears the locally retained bridge state.</summary>
         public void Dispose()
         {
             if (_changed != null && _api != null && _changed.EventHandlerType == typeof(Action)) _changed.RemoveEventHandler(null, _onChanged);

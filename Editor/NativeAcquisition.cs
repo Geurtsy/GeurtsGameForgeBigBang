@@ -6,24 +6,33 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor
 {
+    /// <summary>Owns explicit links and Unity's supported native import route for required libraries.</summary>
     [InitializeOnLoad]
     internal static class NativeAcquisition
     {
         private const string ImportKey = "Geurts.GameForge.BigBang.ImportPending";
         internal static bool ImportPending => SessionState.GetBool(ImportKey, false);
+        /// <summary>Tracks completion and failure of the initiated Unity native import workflow.</summary>
         static NativeAcquisition()
         {
             AssetDatabase.importPackageCompleted += Ended;
             AssetDatabase.importPackageCancelled += Ended;
             AssetDatabase.importPackageFailed += Failed;
         }
+        /// <summary>Clears the import-pending observation when Unity finishes or cancels import.</summary>
+        /// <param name="package">The package metadata or name supplied by the owning Unity operation.</param>
         private static void Ended(string package) => SessionState.SetBool(ImportKey, false);
+        /// <summary>Clears the pending import observation after Unity reports a failed import.</summary>
+        /// <param name="package">The package metadata or name supplied by the owning Unity operation.</param>
+        /// <param name="error">The actionable failure from the owned operation.</param>
         private static void Failed(string package, string error) => Ended(package);
+        /// <summary>Opens the native Package Manager for the user's licensed My Assets workflow.</summary>
         internal static void MyAssets()
         {
             if (!EditorApplication.ExecuteMenuItem("Window/Package Management/Package Manager"))
                 throw new InvalidOperationException("Open Window > Package Management > Package Manager manually, then select My Assets.");
         }
+        /// <summary>Opens the supported native package chooser only when setup admission allows it.</summary>
         internal static void Import()
         {
             if (!UnityVersion.IsAtLeast(Application.unityVersion, UnityVersion.Minimum))
@@ -42,6 +51,8 @@ namespace Geurts.GameForge.BigBang.Editor
             throw new NotSupportedException("Use Unity " + UnityVersion.Minimum + " or newer before importing libraries through BigBang. Current Editor: " + Application.unityVersion + ".");
 #endif
         }
+        /// <summary>Opens the official acquisition page for the selected required library.</summary>
+        /// <param name="library">The supported licensed library whose official information to open.</param>
         internal static void Vendor(string library) => Application.OpenURL(library == "Odin Inspector" ?
             "https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041" :
             "https://assetstore.unity.com/packages/tools/utilities/quantum-console-211046");

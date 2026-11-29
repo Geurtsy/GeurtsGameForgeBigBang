@@ -15,7 +15,9 @@ namespace Geurts.GameForge.BigBang.Editor
         /// <summary>Opens BigCrunch locally without starting inspection or removal.</summary>
         [MenuItem("Tools/Geurts Game Forge/BigCrunch")]
         public static void Open() => BigBangEditorTheme.OpenWindow<BigCrunchWindow>(new Vector2(360, 300), "BigCrunch");
+        /// <summary>Subscribes the window to the retained removal controller's changes.</summary>
         private void OnEnable() { BigCrunchService.Changed += Refresh; }
+        /// <summary>Withdraws the removal change callback and cancels scheduled view refresh.</summary>
         private void OnDisable() { BigCrunchService.Changed -= Refresh; _refresh?.Pause(); _refresh = null; }
         /// <summary>Builds the themed removal review without changing packages or project files.</summary>
         public void CreateGUI()
@@ -41,7 +43,12 @@ namespace Geurts.GameForge.BigBang.Editor
             _remove = new Button(Confirm) { text = "Uninstall all Forge packages and settings…", name = "bigcrunch_uninstall" }; _remove.style.color = BigBangEditorTheme.Error; actions.Add(_remove);
             _refresh?.Pause(); _refresh = rootVisualElement.schedule.Execute(Refresh).Every(250); Refresh();
         }
+        /// <summary>Creates a selectable label for the existing removal view.</summary>
+        /// <param name="text">The explanation shown in the selectable label.</param>
+        /// <param name="css">The optional shared CSS class on the explanation label.</param>
+        /// <returns>The configured explanation label.</returns>
         private static Label Label(string text, string css = null) { var label = new Label(text); label.enableRichText = false; label.selection.isSelectable = true; label.style.whiteSpace = WhiteSpace.Normal; label.style.flexShrink = 0; label.style.minWidth = 0; label.style.marginBottom = BigBangEditorTheme.RowGap; if (css != null) label.AddToClassList(css); return label; }
+        /// <summary>Requests explicit confirmation before dispatching a still-admitted removal review.</summary>
         private void Confirm()
         {
             var controller = BigCrunchService.Controller; if (controller?.CanRemove != true) return;
@@ -51,6 +58,7 @@ namespace Geurts.GameForge.BigBang.Editor
             bool confirmed = EditorUtility.DisplayDialogComplex("BigCrunch — uninstall Geurts Game Forge", message, "Keep Forge", "Cancel", "Uninstall Forge") == 2;
             controller.Remove(confirmed); Refresh();
         }
+        /// <summary>Projects the latest removal result and available actions into the retained controls.</summary>
         private void Refresh()
         {
             if (_status == null) return;

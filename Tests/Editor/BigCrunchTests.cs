@@ -7,22 +7,45 @@ using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Exercises explicit removal review, frozen keep pins, verification and persistent state recovery.</summary>
     internal sealed class BigCrunchTests
     {
+        /// <summary>Fakes native inventory and grouped removal while recording each request and reload release.</summary>
         private sealed class Packages : ICrunchPackages
         {
             internal int Lists, DryRuns, Removes, Releases;
             internal CrunchResult Next;
             internal string[] PreviewPins, RemovalPins;
+            /// <summary>Records a local package inventory request.</summary>
             public void List() { Lists++; }
+            /// <summary>Records the dry run or actual removal and its keep pins.</summary>
+            /// <param name="ids">The exact reviewed Forge package identities for this request.</param>
+            /// <param name="retainedPins">Exact versions of non-Forge packages to preserve through Unity’s operation.</param>
+            /// <param name="dryRun">Whether Unity should only return its proposed package changes.</param>
             public void Change(string[] ids, string[] retainedPins, bool dryRun) { if (dryRun) { DryRuns++; PreviewPins = retainedPins; } else { Removes++; RemovalPins = retainedPins; } }
+            /// <summary>Consumes the prepared result once.</summary>
+            /// <param name="result">Receives the completed package result, or null while pending.</param>
+            /// <returns>True when the fixture supplied a completed result.</returns>
             public bool Poll(out CrunchResult result) { result = Next; Next = null; return result != null; }
+            /// <summary>Counts release of the request's owned reload hold.</summary>
             public void Release() { Releases++; }
         }
+        /// <summary>Creates one resolved package record for a removal scenario.</summary>
+        /// <param name="id">The stable identity of the selected step or package.</param>
+        /// <param name="source">The exact package source used by the request or fixture.</param>
+        /// <param name="version">The installed package version for the fixture.</param>
+        /// <returns>The package identity, source and version under test.</returns>
         private static CrunchPackage Package(string id, string source = "Git", string version = "1.0.0") => new CrunchPackage { Id = id, Source = source, Version = version, Identity = id + "@" + version };
         private static readonly CrunchPackage[] _installed = { Package("com.geurts.gameforge.bigbang"), Package("com.geurts.gameforge.god"), Package("com.rlabrecque.steamworks.net") };
         private static readonly CrunchPackage[] _removed = { _installed[2] };
+        /// <summary>Provides the native inventory result and advances the controller once.</summary>
+        /// <param name="packages">The native package port or fixture recording its requests.</param>
+        /// <param name="controller">The installation or removal controller driven by this operation.</param>
+        /// <param name="inventory">The installed package inventory returned by the fixture request.</param>
         private static void Complete(Packages packages, BigCrunchController controller, CrunchPackage[] inventory) { packages.Next = new CrunchResult { Success = true, Packages = inventory }; controller.Tick(); }
+        /// <summary>Completes the initial inventory and dry run for the fixture's removal review.</summary>
+        /// <param name="packages">The native package port or fixture recording its requests.</param>
+        /// <param name="controller">The installation or removal controller driven by this operation.</param>
         private static void Review(Packages packages, BigCrunchController controller) { controller.Preview(); Complete(packages, controller, _installed); Complete(packages, controller, _removed); }
         /// <summary>Verifies the PreviewUsesDryRunAndKeepsMutationDisabledUntilVerified removal contract with isolated owned resources.</summary>
         [Test] public void PreviewUsesDryRunAndKeepsMutationDisabledUntilVerified()
@@ -61,8 +84,9 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             Review(packages, controller); stamp = "after"; controller.Remove(true);
             Assert.That(packages.Removes, Is.Zero); Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.FAILED)); Assert.That(controller.Record.message, Does.Contain("changed"));
         }
+        /// <summary>Verifies that source-backed package folders remain outside removal and settings cleanup.</summary>
+        /// <param name="source">The exact package source used by the request or fixture.</param>
         [TestCase("Embedded")] [TestCase("Local")] [TestCase("LocalTarball")]
-        /// <summary>Verifies the SourceFoldersAreNeverDeleted removal contract with isolated owned resources.</summary>
         public void SourceFoldersAreNeverDeleted(string source)
         {
             var packages = new Packages(); var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => Assert.Fail("No cleanup allowed"));
@@ -143,8 +167,9 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             var packages = new Packages(); var controller = new BigCrunchController(packages, () => "", () => "stable", r => throw new IOException("denied"), ids => { });
             Review(packages, controller); controller.Remove(true); Assert.That(packages.Removes, Is.Zero); Assert.That(controller.Record.stage, Is.EqualTo(CRUNCH_STAGE.FAILED));
         }
+        /// <summary>Verifies that a restarted owner does not redispatch an interrupted self-removal request.</summary>
+        /// <param name="stage">The current operation stage.</param>
         [TestCase(CRUNCH_STAGE.REMOVING)] [TestCase(CRUNCH_STAGE.VERIFYING)]
-        /// <summary>Verifies the InterruptedSelfRemovalNeverRedispatches removal contract with isolated owned resources.</summary>
         public void InterruptedSelfRemovalNeverRedispatches(CRUNCH_STAGE stage)
         {
             var packages = new Packages(); var controller = new BigCrunchController(packages, () => "", () => "stable", r => { }, ids => { }, new CrunchRecord { stage = stage, targets = new[] { _installed[0].Id } });

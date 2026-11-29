@@ -33,11 +33,7 @@ namespace Geurts.GameForge.BigBang.Editor
                 result.Compilation = COMPILE_STATE.UNKNOWN; result.CompileDetails = result.BusyReason; return result;
             }
             result.Compilation = CompilationEvidence.State;
-            result.CompileDetails = result.Compilation == COMPILE_STATE.SUCCEEDED ? "Successful compilation observed in this Unity session." :
-                result.Compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compilation errors, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
-                result.Compilation == COMPILE_STATE.RUNNING ? "Wait for Unity's compilation and script reload to finish." :
-                !string.IsNullOrEmpty(CompilationEvidence.Record.inputError) ? "Compilation evidence is Unknown. " + CompilationEvidence.Record.inputError :
-                "Compilation evidence is Unknown. Check prerequisites can request one readiness compilation after both libraries are technically available.";
+            result.CompileDetails = DescribeCompilation(result.Compilation);
             var compatibility = Geurts.GameForge.Compatibility.Editor.CompatibilityPreflight.InspectInstalledPrerequisites();
             result.Compatibility = compatibility.Admitted;
             result.CompatibilityDetails = string.Join(" ", compatibility.Findings ?? Array.Empty<string>());
@@ -54,6 +50,14 @@ namespace Geurts.GameForge.BigBang.Editor
         /// <summary>Groups the current loaded assemblies for one readiness observation, retaining duplicates.</summary>
         internal static ILookup<string, Assembly> IndexLoadedAssemblies() => UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()
             .ToLookup(assembly => assembly.GetName().Name, StringComparer.Ordinal);
+
+        /// <summary>Describes the observed compiler state and retains any actionable input failure.</summary>
+        internal static string DescribeCompilation(COMPILE_STATE compilation) =>
+            compilation == COMPILE_STATE.SUCCEEDED ? "Successful compilation observed in this Unity session." :
+            compilation == COMPILE_STATE.FAILED ? "Resolve Unity Console compilation errors, then compile successfully and recheck.\n" + CompilationEvidence.Record.errors :
+            compilation == COMPILE_STATE.RUNNING ? "Wait for Unity's compilation and script reload to finish." :
+            !string.IsNullOrEmpty(CompilationEvidence.Record.inputError) ? "Compilation evidence is Unknown. " + CompilationEvidence.Record.inputError :
+            "Compilation evidence is Unknown. Check prerequisites can request one readiness compilation after both libraries are technically available.";
 
         /// <summary>Requests a native Unity compilation through the session evidence owner.</summary>
         public void RequestCompilation() => CompilationEvidence.Request();

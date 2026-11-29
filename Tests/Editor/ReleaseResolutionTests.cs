@@ -190,13 +190,13 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             var older = new GitReleaseResolver.ReleaseTag { Name = "v0.43.1", Version = new Version(0, 43, 1), Commit = new string('a', 40) };
             Assert.That(GitReleaseResolver.TryTarget(older, Manifest(version: "0.43.1"), _profile, out _), Is.False);
         }
-        /// <summary>Provides a manually completed release lookup without starting Git.</summary>
         /// <summary>Verifies that a manifest from a different version cannot qualify the tag.</summary>
-        /// <summary>Verifies that a manifest with another package identity cannot qualify the tag.</summary>
-        /// <summary>Verifies that the tag manifest must declare a valid Unity minimum.</summary>
         [Test] public void TagVersionMismatchFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(version:"0.29.0"),_profile,out _));
+        /// <summary>Verifies that a manifest with another package identity cannot qualify the tag.</summary>
         [Test] public void WrongPackageFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(id:"com.other.god"),_profile,out _));
+        /// <summary>Verifies that the tag manifest must declare a valid Unity minimum.</summary>
         [Test] public void MissingUnityBaselineFailsClosed() => Assert.Throws<IOException>(() => GitReleaseResolver.TryTarget(Tag(),Manifest(unity:""),_profile,out _));
+        /// <summary>Provides a manually completed release lookup without starting Git.</summary>
         private sealed class FakeResolver : IReleaseResolver
         {
             internal int Starts;

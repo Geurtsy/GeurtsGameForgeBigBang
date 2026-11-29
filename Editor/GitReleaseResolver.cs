@@ -37,9 +37,9 @@ namespace Geurts.GameForge.BigBang.Editor
             internal string Name, Commit;
             internal Version Version;
         }
-        /// <summary>Pairs a fetched tag with the manifest at its verified commit.</summary>
         /// <summary>Reads the published package identity, version and Unity minimum from its root manifest.</summary>
         [Serializable] private sealed class Manifest { public string name = null, version = null, unity = null, unityRelease = null; }
+        /// <summary>Pairs a fetched tag with the manifest at its verified commit.</summary>
         private sealed class Snapshot { internal ReleaseTag Tag; internal string Manifest; }
         private readonly InstallationTarget _profile;
         private readonly string _root;

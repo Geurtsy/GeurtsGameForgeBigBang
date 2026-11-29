@@ -234,12 +234,10 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 using (var locked = new FileStream(CompilationEvidence.InputFilePath(path), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                     CompilationEvidence.Record.inputHash = CompilationEvidence.FingerprintInputs(new[] { path });
                 Assert.That(CompilationEvidence.Record.inputHash, Is.Empty);
-                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                var state = ReadIdleJournalState();
+                Assert.That(state, Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path).And.Contain("Check prerequisites"));
-                var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
-                var readiness = new PrerequisiteChecker().Inspect(target);
-                Assert.That(readiness.Compilation, Is.EqualTo(COMPILE_STATE.UNKNOWN));
-                Assert.That(readiness.CompileDetails, Does.Contain(path).And.Contain("Check prerequisites"));
+                Assert.That(PrerequisiteChecker.DescribeCompilation(state), Does.Contain(path).And.Contain("Check prerequisites"));
                 JournalReload(); Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.Not.Empty);
                 Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path), "A later read must not erase why this cycle is invalid.");

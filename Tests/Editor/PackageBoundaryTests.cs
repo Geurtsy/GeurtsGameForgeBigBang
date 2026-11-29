@@ -10,16 +10,44 @@ using UnityEngine;
 
 namespace Geurts.GameForge.BigBang.Editor.Tests
 {
+    /// <summary>Qualifies installer independence, transient compilation evidence and project storage boundaries.</summary>
     internal sealed class PackageBoundaryTests
     {
+        /// <summary>Verifies that BigBang compiles without God, licensed libraries or game UI packages.</summary>
         [Test] public void AssemblyIsEditorOnlyAndIndependent()
         {
             var assembly = CompilationPipeline.GetAssemblies(AssembliesType.Editor).Single(item => item.name == "Geurts.GameForge.BigBang.Editor");
             Assert.That(assembly.assemblyReferences.Select(item => item.name).Any(name => name.Contains("God") || name.Contains("QFSW") || name.Contains("Sirenix") || name.Contains("InputSystem") || name.Contains("ugui") || name.Contains("TextMeshPro")), Is.False);
             Assert.That(CompilationPipeline.GetAssemblies(AssembliesType.Player).Any(item => item.name.Contains("BigBang")), Is.False);
         }
+
+        /// <summary>Reuses current participation while verifying all required APIs and rejecting ambiguous loaded assemblies.</summary>
+        [Test] public void SharedAssemblyEvidenceStillChecksEveryCapabilityAndRejectsDuplicates()
+        {
+            var assembly = typeof(PrerequisiteChecker).Assembly;
+            string name = assembly.GetName().Name;
+            const string library = "Fixture";
+            var target = new InstallationTarget { capabilities = new[] {
+                new Capability { library = library, assembly = name, type = typeof(InstallationController).FullName, members = new[] { "Check" } },
+                new Capability { library = library, assembly = name, type = typeof(PrerequisiteChecker).FullName, members = new[] { "Inspect" } }
+            } };
+            var graph = CompilationPipeline.GetAssemblies(AssembliesType.Editor);
+            var loaded = PrerequisiteChecker.IndexLoadedAssemblies();
+            Assert.That(PrerequisiteChecker.CheckLibrary(target, library, Array.Empty<string>(), graph, loaded, out string detail), Is.True, detail);
+
+            target.capabilities[1].members = new[] { "MissingFixtureMember" };
+            Assert.That(PrerequisiteChecker.CheckLibrary(target, library, Array.Empty<string>(), graph, loaded, out detail), Is.False);
+            Assert.That(detail, Does.Contain("MissingFixtureMember"));
+
+            var duplicated = new[] { assembly, assembly }.ToLookup(item => name, StringComparer.Ordinal);
+            Assert.That(PrerequisiteChecker.CheckLibrary(target, library, Array.Empty<string>(), graph, duplicated, out detail), Is.False);
+            Assert.That(detail, Does.StartWith("Unavailable:"));
+        }
+
+        /// <summary>Verifies that the bundled official profile pins a concrete source rather than a branch.</summary>
         [Test] public void TargetIsImmutableAndOfficial()
         { var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json")); target.Validate(); Assert.That(target.Source, Does.Not.Contain("#main")); }
+        /// <summary>Verifies that invalid library or member declarations cannot become targets.</summary>
         [TestCase("missing_library")]
         [TestCase("missing_members")]
         [TestCase("unknown_library")]
@@ -31,6 +59,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             if (defect == "unknown_library") target.capabilities[0].library = "Unrecognized tool";
             Assert.Throws<InvalidOperationException>(() => target.Validate());
         }
+        /// <summary>Verifies exact Unicode operation data and confines saved changes to the owned Library file.</summary>
         [Test] public void OperationStoreRoundTripsAndTouchesOnlyLibrary()
         {
             string root = Path.Combine(Path.GetTempPath(), "bigbang_store_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
@@ -44,6 +73,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { Directory.Delete(root, true); }
         }
+        /// <summary>Verifies that persisted read-only activity can be checked again after a new session.</summary>
         [TestCase(INSTALL_STAGE.CHECKING)]
         [TestCase(INSTALL_STAGE.UNKNOWN)]
         [TestCase(INSTALL_STAGE.CANCELLED)]
@@ -64,6 +94,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { Directory.Delete(root, true); }
         }
+        /// <summary>Verifies that dispatched work reloads with the exact recorded target and rejects a missing target.</summary>
         [Test] public void RealStoragePreservesFrozenDispatchedTarget()
         {
             string root = Path.Combine(Path.GetTempPath(), "bigbang_frozen_" + Guid.NewGuid().ToString("N"));
@@ -79,6 +110,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             }
             finally { Directory.Delete(root, true); }
         }
+        /// <summary>Verifies that an unknown journal schema cannot be restored as an operation.</summary>
         [Test] public void MalformedOperationIsRejected()
         {
             string root = Path.Combine(Path.GetTempPath(), "bigbang_bad_" + Guid.NewGuid().ToString("N"));
@@ -86,6 +118,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             try { File.WriteAllText(Path.Combine(root, "Library", "GeurtsGameForgeBigBang", "operation.json"), "{\"schemaVersion\":99}"); Assert.Throws<IOException>(() => new OperationStore(root).Load()); }
             finally { Directory.Delete(root, true); }
         }
+        /// <summary>Verifies that cached compilation remains current through a metadata-identical import.</summary>
         [Test] public void CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport()
         {
             WithJournal(() =>
@@ -102,6 +135,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.Zero);
             });
         }
+        /// <summary>Verifies that changed assemblies require a completed domain reload before readiness.</summary>
         [Test] public void ChangedAssemblyRequiresReloadBeforeReadiness()
         {
             WithJournal(() =>
@@ -122,6 +156,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
+        /// <summary>Verifies that neither idle state nor reload clears observed compiler failure.</summary>
         [Test] public void FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded()
         {
             WithJournal(() =>
@@ -135,6 +170,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.errors, Does.Contain("Expected compiler failure"));
             });
         }
+        /// <summary>Verifies that an idle Editor with no current compilation proof remains unverified.</summary>
         [Test] public void IdleWithoutObservedCompilationRemainsUnknown()
         {
             WithJournal(() =>
@@ -144,6 +180,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.serial, Is.Zero);
             });
         }
+        /// <summary>Verifies that a long path retains its canonical input identity and supports metadata observation.</summary>
         [TestCase(260)]
         [TestCase(320)]
         public void LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(int pathLength)
@@ -166,6 +203,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(changed, Is.Not.EqualTo(first));
             }));
         }
+        /// <summary>Verifies that a missing input is tracked distinctly from a present file or directory.</summary>
         [Test] public void MissingCompilationInputHasStableMarkerDistinctFromPresentBytes()
         {
             WithInputDirectory(root => WithJournal(() =>
@@ -183,6 +221,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.inputError, Is.Null.Or.Empty);
             }));
         }
+        /// <summary>Verifies that unreadable input retains its path and remedy until fresh compilation succeeds.</summary>
         [Test] public void UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle()
         {
             WithInputDirectory(root => WithJournal(() =>
@@ -210,12 +249,14 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             }));
         }
+        /// <summary>Verifies native long-path formatting for drive and network paths.</summary>
         [TestCase(@"C:\project\input.cs", @"\\?\C:\project\input.cs")]
         [TestCase(@"\\server\share\input.cs", @"\\?\UNC\server\share\input.cs")]
         [TestCase(@"\\?\C:\project\input.cs", @"\\?\C:\project\input.cs")]
         [TestCase(@"\\?\UNC\server\share\input.cs", @"\\?\UNC\server\share\input.cs")]
         public void WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(string path, string expected)
         { Assert.That(CompilationEvidence.InputFilePath(path), Is.EqualTo(expected)); }
+        /// <summary>Verifies that input drift invalidates earlier compilation success.</summary>
         [Test] public void ChangedInputsInvalidateSuccessfulLoadedEvidence()
         {
             WithJournal(() =>
@@ -227,6 +268,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
         }
+        /// <summary>Verifies that separately boxed native context values identify the same compilation.</summary>
         [Test] public void BoxedCompilationContextsCompleteByValue()
         {
             WithJournal(() =>
@@ -240,6 +282,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
+        /// <summary>Verifies that an unrelated finish leaves compilation unverified and able to run again.</summary>
         [Test] public void UnmatchedFinishStopsRunningWithoutAuthorizingSuccess()
         {
             WithJournal(() =>
@@ -251,6 +294,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
         }
+        /// <summary>Verifies that an interrupted compilation cannot authorize readiness across reload.</summary>
         [Test] public void InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence()
         {
             WithJournal(() =>
@@ -266,6 +310,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
+        /// <summary>Verifies that compiler diagnostics survive a reload of an interrupted failed cycle.</summary>
         [Test] public void InterruptedFailedCycleKeepsItsErrorsAfterReload()
         {
             WithJournal(() =>
@@ -281,11 +326,15 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         private static COMPILE_STATE ReadIdleJournalState() =>
             CompilationEvidence.ReadState(compiling: false, compilationFailed: false, updating: false);
 
+        /// <summary>Simulates domain reload reconciliation for the current journal fixture.</summary>
         private static void JournalReload() => typeof(CompilationEvidence).GetMethod("RecoverReload", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+        /// <summary>Delivers a simulated native compiler event to the journal.</summary>
         private static void JournalEvent(string method, object argument) => typeof(CompilationEvidence)
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });
+        /// <summary>Delivers a compiled assembly participant to the journal through the native callback.</summary>
         private static void JournalAssemblyFinished(string path, params CompilerMessage[] messages) => typeof(CompilationEvidence)
             .GetMethod("AssemblyFinished", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { path, messages });
+        /// <summary>Creates and cleans an owned temporary directory for compilation input tests.</summary>
         private static void WithInputDirectory(Action<string> assertion)
         {
             string temporaryRoot = Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
@@ -299,6 +348,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Directory.Delete(CompilationEvidence.InputFilePath(root), true);
             }
         }
+        /// <summary>Runs one compiler scenario with isolated journal state and restores the original state afterwards.</summary>
         private static void WithJournal(Action assertion)
         {
             var field = typeof(CompilationEvidence).GetField("_record", BindingFlags.Static | BindingFlags.NonPublic);
@@ -309,6 +359,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             try { assertion(); }
             finally { field.SetValue(null, previous); context.SetValue(null, previousContext); tracking.SetValue(null, previousTracking); SessionState.SetString("Geurts.GameForge.BigBang.Compilation", JsonUtility.ToJson(previous)); }
         }
+        /// <summary>Verifies that installer progress states remain distinguishable by their written label.</summary>
         [TestCase(INSTALL_STAGE.INSTALLING, "Installing God")]
         [TestCase(INSTALL_STAGE.VALIDATING, "Installed - validating")]
         [TestCase(INSTALL_STAGE.COMPILATION_FAILED, "Installed - compilation failed")]

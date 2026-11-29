@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -42,15 +43,22 @@ namespace Geurts.GameForge.BigBang.Editor
             result.CompatibilityDetails = string.Join(" ", compatibility.Findings ?? Array.Empty<string>());
             string[] paths = AssetDatabase.GetAllAssetPaths();
             UnityEditor.Compilation.Assembly[] graph = CompilationPipeline.GetAssemblies(AssembliesType.Editor);
-            result.Odin = CheckLibrary(target, "Odin Inspector", paths, graph, out result.OdinDetails);
-            result.Quantum = CheckLibrary(target, "Quantum Console", paths, graph, out result.QuantumDetails);
-            result.Steam = SteamPrerequisite.Inspect(paths, graph, out result.SteamDetails);
-            result.Entry = VerifyEntry(target, graph, out result.EntryDetails);
+            var loaded = IndexLoadedAssemblies();
+            result.Odin = CheckLibrary(target, "Odin Inspector", paths, graph, loaded, out result.OdinDetails);
+            result.Quantum = CheckLibrary(target, "Quantum Console", paths, graph, loaded, out result.QuantumDetails);
+            result.Steam = SteamPrerequisite.Inspect(paths, graph, out result.SteamDetails, loaded);
+            result.Entry = VerifyEntry(target, graph, out result.EntryDetails, loaded);
             return result;
         }
 
+        /// <summary>Groups the current loaded assemblies for one readiness observation, retaining duplicates.</summary>
+        internal static ILookup<string, Assembly> IndexLoadedAssemblies() => UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()
+            .ToLookup(assembly => assembly.GetName().Name, StringComparer.Ordinal);
+
+        /// <summary>Requests a native Unity compilation through the session evidence owner.</summary>
         public void RequestCompilation() => CompilationEvidence.Request();
 
+        /// <summary>Reports the first current host activity that prevents readiness inspection or setup.</summary>
         internal static string BusyReason()
         {
             if (BigCrunchService.Active) return "Wait for BigCrunch's package request to finish.";
@@ -63,17 +71,23 @@ namespace Geurts.GameForge.BigBang.Editor
             return "";
         }
 
-        private static bool CheckLibrary(InstallationTarget target, string library, string[] paths,
-            UnityEditor.Compilation.Assembly[] graph, out string details)
+        /// <summary>Verifies current assembly participation once per vendor identity and checks every required API.</summary>
+        internal static bool CheckLibrary(InstallationTarget target, string library, string[] paths,
+            UnityEditor.Compilation.Assembly[] graph, ILookup<string, Assembly> loaded, out string details)
         {
+            var admitted = new Dictionary<string, Assembly>(StringComparer.Ordinal);
             foreach (var capability in target.capabilities.Where(item => item.library == library))
             {
-                Assembly[] assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(item => item.GetName().Name == capability.assembly).ToArray();
-                if (assemblies.Length != 1)
-                { details = "Unavailable: " + library + " needs " + capability.assembly + ". Import your licensed library through My Assets or a local .unitypackage, then recheck."; return false; }
-                Assembly assembly = assemblies[0];
-                if (!CurrentAssembly(assembly, paths, graph))
-                { details = "Unknown: " + library + " has no current Editor-compatible imported assembly evidence. Complete the import, compile successfully and recheck."; return false; }
+                if (!admitted.TryGetValue(capability.assembly, out Assembly assembly))
+                {
+                    var assemblies = loaded[capability.assembly].Take(2).ToArray();
+                    if (assemblies.Length != 1)
+                    { details = "Unavailable: " + library + " needs " + capability.assembly + ". Import your licensed library through My Assets or a local .unitypackage, then recheck."; return false; }
+                    assembly = assemblies[0];
+                    if (!CurrentAssembly(assembly, capability.assembly, paths, graph))
+                    { details = "Unknown: " + library + " has no current Editor-compatible imported assembly evidence. Complete the import, compile successfully and recheck."; return false; }
+                    admitted.Add(capability.assembly, assembly);
+                }
                 Type type = assembly.GetType(capability.type, false);
                 if (type == null || capability.members.Any(member => type.GetMember(member,
                     BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.FlattenHierarchy).Length == 0))
@@ -83,27 +97,31 @@ namespace Geurts.GameForge.BigBang.Editor
             return true;
         }
 
-        private static bool CurrentAssembly(Assembly assembly, string[] paths, UnityEditor.Compilation.Assembly[] graph)
+        /// <summary>Matches a loaded binary to current Editor compilation or an Editor-compatible plug-in import.</summary>
+        private static bool CurrentAssembly(Assembly assembly, string assemblyName, string[] paths, UnityEditor.Compilation.Assembly[] graph)
         {
             string location;
             try { location = Path.GetFullPath(UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(assembly)); } catch (NotSupportedException) { return false; }
             if (!File.Exists(location)) return false;
-            var script = graph.FirstOrDefault(item => item.name == assembly.GetName().Name);
+            var script = graph.FirstOrDefault(item => item.name == assemblyName);
             if (script != null) return script.sourceFiles.Length > 0 && script.sourceFiles.All(File.Exists) &&
                 string.Equals(Path.GetFullPath(script.outputPath), location, StringComparison.OrdinalIgnoreCase);
-            return paths.Where(path => Path.GetFileName(path) == assembly.GetName().Name + ".dll").Any(path =>
-                AssetImporter.GetAtPath(path) is PluginImporter importer && importer.GetCompatibleWithEditor() &&
+            string fileName = assemblyName + ".dll";
+            return paths.Any(path => Path.GetFileName(path) == fileName && AssetImporter.GetAtPath(path) is PluginImporter importer && importer.GetCompatibleWithEditor() &&
                 string.Equals(Path.GetFullPath(path), location, StringComparison.OrdinalIgnoreCase));
         }
 
-        internal static bool VerifyEntry(InstallationTarget target, UnityEditor.Compilation.Assembly[] graph, out string reason)
+        /// <summary>Verifies God’s current installed assembly, static entry point and unique menu route.</summary>
+        internal static bool VerifyEntry(InstallationTarget target, UnityEditor.Compilation.Assembly[] graph, out string reason, ILookup<string, Assembly> loaded = null)
         {
             reason = "God's verified Editor entry point is unavailable. Complete imports and compilation, then recheck.";
-            Assembly assembly = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().FirstOrDefault(item => item.GetName().Name == target.entryAssembly);
+            var assembly = loaded != null ? loaded[target.entryAssembly].FirstOrDefault() :
+                UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().FirstOrDefault(item => item.GetName().Name == target.entryAssembly);
             var compiled = graph.FirstOrDefault(item => item.name == target.entryAssembly);
             var package = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().FirstOrDefault(item => item.name == target.packageId);
-            if (assembly == null || compiled == null || package == null || !compiled.sourceFiles.Any(path =>
-                Path.GetFullPath(path).StartsWith(Path.GetFullPath(package.resolvedPath) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) ||
+            if (assembly == null || compiled == null || package == null) return false;
+            string packagePrefix = Path.GetFullPath(package.resolvedPath) + Path.DirectorySeparatorChar;
+            if (!compiled.sourceFiles.Any(path => Path.GetFullPath(path).StartsWith(packagePrefix, StringComparison.OrdinalIgnoreCase)) ||
                 !string.Equals(Path.GetFullPath(compiled.outputPath), Path.GetFullPath(UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(assembly)), StringComparison.OrdinalIgnoreCase)) return false;
             Type type = assembly.GetType(target.entryType, false);
             MethodInfo method = type?.GetMethod(target.entryMethod, BindingFlags.Static | BindingFlags.Public, null, Type.EmptyTypes, null);

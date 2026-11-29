@@ -4,6 +4,7 @@
 
 - Qualify the exact Git installer candidate on Unity 6000.6.10f1 with God and licensed libraries absent.
 - Document compilation evidence ownership and replace the obsolete visual-waiver check with source, compiler and functional evidence checks.
+- Evaluate simulated compilation journals independently of Unity test-runner activity.
 
 ## [0.9.2]
 

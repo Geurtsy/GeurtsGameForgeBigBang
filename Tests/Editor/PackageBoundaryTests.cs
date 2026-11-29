@@ -93,9 +93,11 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 object context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
                 Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED), "Unchanged loaded assemblies need no reload.");
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED), "Unchanged loaded assemblies need no reload.");
+                Assert.That(CompilationEvidence.ReadState(compiling: true, compilationFailed: false, updating: false),
+                    Is.EqualTo(COMPILE_STATE.RUNNING), "A real native compilation takes priority over cached success.");
                 CompilationEvidence.InputsImported();
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
                 Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(1));
                 Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.Zero);
             });
@@ -110,14 +112,14 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(2));
                 Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.EqualTo(1));
                 Assert.That(CompilationEvidence.Record.awaitingReload, Is.True);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN), "Idle alone must not authorize changed assemblies before reload.");
-                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN), "Idle alone must not authorize changed assemblies before reload.");
+                JournalReload(); Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
 
                 context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
                 Assert.That(CompilationEvidence.Record.compiledAssemblies, Is.Zero);
                 Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
         [Test] public void FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded()
@@ -128,8 +130,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalAssemblyFinished("failed.dll", new CompilerMessage
                 { type = CompilerMessageType.Error, file = "Assets/failed.cs", message = "Expected compiler failure", line = 1 });
                 JournalEvent("Finished", context);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
-                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.FAILED));
+                JournalReload(); Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.FAILED));
                 Assert.That(CompilationEvidence.Record.errors, Does.Contain("Expected compiler failure"));
             });
         }
@@ -137,8 +139,8 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         {
             WithJournal(() =>
             {
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
-                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                JournalReload(); Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(CompilationEvidence.Record.serial, Is.Zero);
             });
         }
@@ -187,25 +189,25 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
             {
                 object context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
                 string path = Path.Combine(root, "locked.cs");
                 File.WriteAllText(path, "locked bytes");
                 using (var locked = new FileStream(CompilationEvidence.InputFilePath(path), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                     CompilationEvidence.Record.inputHash = CompilationEvidence.FingerprintInputs(new[] { path });
                 Assert.That(CompilationEvidence.Record.inputHash, Is.Empty);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path).And.Contain("Check prerequisites"));
                 var target = JsonUtility.FromJson<InstallationTarget>(File.ReadAllText("Packages/com.geurts.gameforge.bigbang/Editor/GodInstallation.json"));
                 var readiness = new PrerequisiteChecker().Inspect(target);
                 Assert.That(readiness.Compilation, Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(readiness.CompileDetails, Does.Contain(path).And.Contain("Check prerequisites"));
-                JournalReload(); Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                JournalReload(); Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 Assert.That(CompilationEvidence.FingerprintInputs(new[] { path }), Is.Not.Empty);
                 Assert.That(CompilationEvidence.Record.inputError, Does.Contain(path), "A later read must not erase why this cycle is invalid.");
                 context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context);
                 Assert.That(CompilationEvidence.Record.inputError, Is.Empty);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             }));
         }
         [TestCase(@"C:\project\input.cs", @"\\?\C:\project\input.cs")]
@@ -222,7 +224,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalEvent("AssemblyNotRequired", "Library/ScriptAssemblies/current.dll"); JournalEvent("Finished", context);
                 CompilationEvidence.Record.inputHash = "different previous bytes";
                 CompilationEvidence.InputsImported();
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
         }
         [Test] public void BoxedCompilationContextsCompleteByValue()
@@ -235,7 +237,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalEvent("Finished", finished);
                 Assert.That(CompilationEvidence.Record.running, Is.False);
                 Assert.That(CompilationEvidence.Record.awaitingReload, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
         [Test] public void UnmatchedFinishStopsRunningWithoutAuthorizingSuccess()
@@ -246,7 +248,7 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", new object());
                 Assert.That(CompilationEvidence.Record.running, Is.False);
                 Assert.That(CompilationEvidence.Record.requested, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
             });
         }
         [Test] public void InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence()
@@ -258,10 +260,10 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalReload();
                 Assert.That(CompilationEvidence.Record.running, Is.False);
                 Assert.That(CompilationEvidence.Record.requested, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.UNKNOWN));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.UNKNOWN));
                 context = new object(); JournalEvent("Started", context);
                 JournalEvent("AssemblyNotRequired", "cached.dll"); JournalEvent("Finished", context); JournalReload();
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.SUCCEEDED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
         [Test] public void InterruptedFailedCycleKeepsItsErrorsAfterReload()
@@ -271,10 +273,14 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 JournalEvent("Started", new object()); CompilationEvidence.Record.failed = true;
                 CompilationEvidence.Record.errors = "Compiler failure"; JournalReload();
                 Assert.That(CompilationEvidence.Record.running, Is.False);
-                Assert.That(CompilationEvidence.State, Is.EqualTo(COMPILE_STATE.FAILED));
+                Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.FAILED));
                 Assert.That(CompilationEvidence.Record.errors, Is.EqualTo("Compiler failure"));
             });
         }
+        /// <summary>Evaluates the simulated journal independently of compilation Unity schedules for the test runner.</summary>
+        private static COMPILE_STATE ReadIdleJournalState() =>
+            CompilationEvidence.ReadState(compiling: false, compilationFailed: false, updating: false);
+
         private static void JournalReload() => typeof(CompilationEvidence).GetMethod("RecoverReload", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
         private static void JournalEvent(string method, object argument) => typeof(CompilationEvidence)
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new[] { argument });

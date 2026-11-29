@@ -129,24 +129,30 @@ namespace Geurts.GameForge.BigBang.Editor
             _record.awaitingReload = !_record.failed && _record.compiledAssemblies > 0;
             Save(); Changed?.Invoke();
         }
-        internal static COMPILE_STATE State
+        internal static COMPILE_STATE State =>
+            ReadState(EditorApplication.isCompiling, EditorUtility.scriptCompilationFailed, EditorApplication.isUpdating);
+
+        /// <summary>Evaluates session evidence using current Editor activity and failure observations.</summary>
+        /// <param name="compiling">Whether the Editor has an active native compilation.</param>
+        /// <param name="compilationFailed">Whether the Editor reports a failed native compilation.</param>
+        /// <param name="updating">Whether Unity is importing or updating assets.</param>
+        /// <returns>The running, failed, unknown or successfully verified state.</returns>
+        internal static COMPILE_STATE ReadState(bool compiling, bool compilationFailed, bool updating)
         {
-            get
+            if (_record.running || compiling) return COMPILE_STATE.RUNNING;
+            if (_record.failed || compilationFailed) return COMPILE_STATE.FAILED;
+            if (_record.pendingInputs)
             {
-                if (_record.running || EditorApplication.isCompiling) return COMPILE_STATE.RUNNING;
-                if (_record.failed || EditorUtility.scriptCompilationFailed) return COMPILE_STATE.FAILED;
-                if (_record.pendingInputs)
-                {
-                    if (EditorApplication.isUpdating) return COMPILE_STATE.UNKNOWN;
-                    _record.pendingInputs = false;
-                    if (string.IsNullOrEmpty(_record.inputHash) || _record.inputHash != InputHash()) Invalidate();
-                    else Save();
-                }
-                if (_record.serial == 0 || _record.assemblies == 0 || string.IsNullOrEmpty(_record.inputHash) || _record.awaitingReload ||
-                    _record.completedRevision != _record.revision) return COMPILE_STATE.UNKNOWN;
-                return COMPILE_STATE.SUCCEEDED;
+                if (updating) return COMPILE_STATE.UNKNOWN;
+                _record.pendingInputs = false;
+                if (string.IsNullOrEmpty(_record.inputHash) || _record.inputHash != InputHash()) Invalidate();
+                else Save();
             }
+            if (_record.serial == 0 || _record.assemblies == 0 || string.IsNullOrEmpty(_record.inputHash) || _record.awaitingReload ||
+                _record.completedRevision != _record.revision) return COMPILE_STATE.UNKNOWN;
+            return COMPILE_STATE.SUCCEEDED;
         }
+
         /// <summary>Requests a single incremental compilation when no request is already active.</summary>
         internal static void Request()
         {

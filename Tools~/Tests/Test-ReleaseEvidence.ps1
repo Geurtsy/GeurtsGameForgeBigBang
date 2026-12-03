@@ -58,7 +58,13 @@ try {
         $data.failed = 1
         $data | ConvertTo-Json -Depth 40 | Set-Content -LiteralPath $path
     } 'Unity validation and examples did not pass'
-    [pscustomobject]@{Passed=5;Failed=0} | ConvertTo-Json -Compress
+    Check-Rejection 'Documentation~/Validation/NativePreservation097/controls.json' {
+        param($path)
+        $data = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+        $data.sameSizeEditRejected = $false
+        $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $path
+    } 'Native file preservation controls did not pass'
+    [pscustomobject]@{Passed=6;Failed=0} | ConvertTo-Json -Compress
 }
 finally {
     $resolved = [IO.Path]::GetFullPath($fixture)

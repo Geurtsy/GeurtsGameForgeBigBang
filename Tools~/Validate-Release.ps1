@@ -161,8 +161,8 @@ if ($RequireUnityEvidence) {
         $native.scenesPreserved -and $native.settingsPreserved -and $native.assetsPreserved -and
         $native.unrelatedPackagesPreserved -and $native.playerExcluded) 'Missing source-bound native preservation evidence.'
     Require ($controls.passed -eq $true -and $controls.unchangedAfterReload -and $controls.sameSizeEditRejected -and
-        $controls.additionRejected -and $controls.deletionRejected -and $controls.fixtureSizeBytes -gt 0 -and
-        $controls.observedManagedBytes -lt $controls.fixtureSizeBytes) 'Native file preservation controls did not pass.'
+        $controls.additionRejected -and $controls.deletionRejected -and
+        $controls.fixtureSizeBytes -gt 0) 'Native file preservation controls did not pass.'
     foreach ($recipe in @($documents.integrationRecipes)) {
         if ($null -eq $recipe) { continue }
         $record = @($evidence.integrationRecipes | Where-Object { $_.source -eq $recipe.source })

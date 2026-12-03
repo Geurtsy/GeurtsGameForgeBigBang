@@ -78,7 +78,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Exact Unity 6000.6.10f1 independent Editor compilation and reload, native journal completion and failure regressions, matched assembly callback measurements and default compiler diagnostics.",
+    "scope": "Exact Unity 6000.6.10f1 independent Editor fixture. 36 package-boundary checks, actual native failure preservation, original-byte comparisons across domain reload and zero default diagnostics across 6 assemblies.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

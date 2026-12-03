@@ -1,0 +1,9 @@
+{
+    "passed": true,
+    "unchangedAfterReload": true,
+    "sameSizeEditRejected": true,
+    "additionRejected": true,
+    "deletionRejected": true,
+    "fixtureSizeBytes": 16777229,
+    "error": ""
+}

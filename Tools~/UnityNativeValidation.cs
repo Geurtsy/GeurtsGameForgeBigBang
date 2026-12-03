@@ -15,7 +15,7 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Geurts.GameForge.BigBang.Validation
 {
-    /// <summary>Supplies the isolated unity native validation validation workflow; it is not imported as ordinary package functionality.</summary>
+    /// <summary>Verifies the native installer paths and project preservation in a marked Editor fixture.</summary>
     [InitializeOnLoad]
     public static class UnityNativeValidation
     {
@@ -44,7 +44,7 @@ namespace Geurts.GameForge.BigBang.Validation
             if (mode != "install" && mode != "reuse" && mode != "handoff" && mode != "remove" && mode != "invalid-source" && mode != "network-failure" && mode != "compiler-failure" && mode != "release-failure" && mode != "compilation-recovery" && mode != "source-button") throw new InvalidOperationException("Unknown validation mode.");
             SessionState.SetString(Key + "mode", mode); SessionState.SetString(Key + "report", report);
             SessionState.SetString(Key + "phase", "start"); SessionState.SetBool(Key + "reconciled", false);
-            SessionState.SetBool(Key + "active", true); SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
+            SessionState.SetString(Key + "started", DateTime.UtcNow.ToString("O"));
             if (mode != "invalid-source" && mode != "network-failure")
             {
                 Scene previous = SceneManager.GetActiveScene();
@@ -56,9 +56,12 @@ namespace Geurts.GameForge.BigBang.Validation
                 if (previous.IsValid()) EditorSceneManager.MarkSceneDirty(previous);
             }
             SessionState.SetString(Key + "scenes", SceneSignature());
-            SessionState.SetString(Key + "settings", SettingsSignature());
-            SessionState.SetString(Key + "assets", AssetSignature());
+            string originals = Path.Combine(root, "Library", "BigBangNativeValidation", Guid.NewGuid().ToString("N"));
+            CopyFiles(Path.Combine(root, "ProjectSettings"), Path.Combine(originals, "ProjectSettings"));
+            CopyFiles(Application.dataPath, Path.Combine(originals, "Assets"));
+            SessionState.SetString(Key + "originals", originals);
             SessionState.SetString(Key + "packages", PackageSignature());
+            SessionState.SetBool(Key + "active", true);
             Debug.Log("BigBang native fixture started: " + mode);
             EditorApplication.update -= Poll; EditorApplication.update += Poll;
         }
@@ -250,13 +253,82 @@ namespace Geurts.GameForge.BigBang.Validation
 
         private static string SceneSignature() => string.Join("\n", Enumerable.Range(0, SceneManager.sceneCount).Select(index =>
         { Scene scene = SceneManager.GetSceneAt(index); return scene.path + "|" + scene.name + "|" + scene.isDirty + "|" + string.Join(",", scene.GetRootGameObjects().Select(item => item.name)); }));
-        private static string SettingsSignature() => FileSignature(Directory.GetFiles("ProjectSettings", "*", SearchOption.AllDirectories));
-        private static string AssetSignature() => FileSignature(Directory.GetFiles("Assets", "*", SearchOption.AllDirectories));
         private static string PackageSignature() => string.Join("\n", PackageInfo.GetAllRegisteredPackages()
             .Where(item => item.name != "com.geurts.gameforge.god" && item.name != "com.geurts.gameforge.bigbang")
             .OrderBy(item => item.name).Select(item => item.name + "|" + item.version + "|" + item.source + "|" + item.git?.hash));
-        private static string FileSignature(string[] paths) => string.Join("\n", paths.OrderBy(path => path).Select(path =>
-        { using (var sha = System.Security.Cryptography.SHA256.Create()) return path + "|" + (File.Exists(path) ? BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))) : "absent"); }));
+        /// <summary>Lists exact relative file names while refusing links out of the disposable fixture.</summary>
+        private static string[] FileNames(string root) => EnumerateFiles(root)
+            .Select(path => path.Substring(root.Length + 1)).OrderBy(path => path, StringComparer.Ordinal).ToArray();
+
+        /// <summary>Enumerates a fixture tree without traversing reparse points.</summary>
+        private static System.Collections.Generic.IEnumerable<string> EnumerateFiles(string directory)
+        {
+            if ((File.GetAttributes(directory) & FileAttributes.ReparsePoint) != 0)
+                throw new IOException("Validation tree contains a linked directory: " + directory);
+            foreach (string path in Directory.EnumerateFileSystemEntries(directory))
+            {
+                var attributes = File.GetAttributes(path);
+                if ((attributes & FileAttributes.ReparsePoint) != 0)
+                    throw new IOException("Validation tree contains a linked path: " + path);
+                if ((attributes & FileAttributes.Directory) == 0)
+                    yield return path;
+                else
+                    foreach (string file in EnumerateFiles(path))
+                        yield return file;
+            }
+        }
+
+        /// <summary>Keeps private, exact originals beyond assembly reload without changing the source files.</summary>
+        private static void CopyFiles(string source, string originals)
+        {
+            Directory.CreateDirectory(originals);
+            foreach (string relativePath in FileNames(source))
+            {
+                string destination = Path.Combine(originals, relativePath);
+                Directory.CreateDirectory(Path.GetDirectoryName(destination));
+                File.Copy(Path.Combine(source, relativePath), destination);
+            }
+        }
+
+        /// <summary>Compares complete file membership and original bytes with two reusable fixed-size buffers.</summary>
+        private static bool SameFiles(string current, string originals)
+        {
+            string[] expected = FileNames(originals);
+            if (!expected.SequenceEqual(FileNames(current), StringComparer.Ordinal))
+                return false;
+            var originalBuffer = new byte[64 * 1024];
+            var currentBuffer = new byte[originalBuffer.Length];
+            foreach (string relativePath in expected)
+            {
+                using var original = File.OpenRead(Path.Combine(originals, relativePath));
+                using var file = File.OpenRead(Path.Combine(current, relativePath));
+                if (original.Length != file.Length)
+                    return false;
+                int count;
+                do
+                {
+                    count = ReadBlock(original, originalBuffer);
+                    if (ReadBlock(file, currentBuffer) != count ||
+                        !originalBuffer.AsSpan(0, count).SequenceEqual(currentBuffer.AsSpan(0, count)))
+                        return false;
+                } while (count != 0);
+            }
+            return true;
+        }
+
+        /// <summary>Fills a comparison block or returns its shorter size at the end of a file.</summary>
+        private static int ReadBlock(Stream stream, byte[] buffer)
+        {
+            int filled = 0;
+            while (filled < buffer.Length)
+            {
+                int count = stream.Read(buffer, filled, buffer.Length - filled);
+                if (count == 0)
+                    break;
+                filled += count;
+            }
+            return filled;
+        }
 
         [Serializable] private sealed class Report
         { public bool passed, scenesPreserved, settingsPreserved, assetsPreserved, unrelatedPackagesPreserved, playerExcluded; public string unity, mode, message, godVersion, godCommit, godSource; }
@@ -265,8 +337,20 @@ namespace Geurts.GameForge.BigBang.Validation
             string originalPath = SessionState.GetString(Key + "originalPath", "");
             if (!string.IsNullOrEmpty(originalPath)) { Environment.SetEnvironmentVariable("PATH", originalPath); SessionState.EraseString(Key + "originalPath"); }
             bool scenes = SceneSignature() == SessionState.GetString(Key + "scenes", "");
-            bool settings = SettingsSignature() == SessionState.GetString(Key + "settings", "");
-            bool assets = AssetSignature() == SessionState.GetString(Key + "assets", "");
+            bool settings = false, assets = false;
+            string originals = SessionState.GetString(Key + "originals", "");
+            try
+            {
+                if (string.IsNullOrEmpty(originals))
+                    throw new IOException("The native validation originals are missing.");
+                string root = Path.GetDirectoryName(Application.dataPath);
+                settings = SameFiles(Path.Combine(root, "ProjectSettings"), Path.Combine(originals, "ProjectSettings"));
+                assets = SameFiles(Application.dataPath, Path.Combine(originals, "Assets"));
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                message += "\nPreservation check failed: " + error.Message;
+            }
             // God legitimately adds its own declared transitive modules. Every pre-existing selection must retain its exact identity.
             string[] currentPackages = PackageSignature().Split('\n');
             bool packages = SessionState.GetString(Key + "packages", "").Split('\n').All(currentPackages.Contains);

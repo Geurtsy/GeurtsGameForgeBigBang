@@ -1,6 +1,6 @@
 # BigBang Editor layout
 
-**Version:** 0.9.6
+**Version:** 0.9.7
 
 ## Help
 
@@ -20,7 +20,7 @@ A refresh samples the Editor busy state once and updates step messages when thei
 ```json
 {
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.6",
+  "packageVersion": "0.9.7",
   "dependencies": {
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",

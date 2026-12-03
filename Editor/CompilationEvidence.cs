@@ -89,6 +89,7 @@ namespace Geurts.GameForge.BigBang.Editor
         private static void AssemblyFinished(string assemblyPath, CompilerMessage[] messages)
         {
             _record.assemblies++; _record.compiledAssemblies++;
+            bool persist = !_record.running;
             foreach (var message in messages)
             {
                 bool obsoleteForge = message.type == CompilerMessageType.Warning &&
@@ -96,17 +97,19 @@ namespace Geurts.GameForge.BigBang.Editor
                     (message.file.Contains("com.geurts.gameforge.bigbang") || message.file.Contains("com.geurts.gameforge.god"));
                 if (message.type != CompilerMessageType.Error && !obsoleteForge) continue;
                 _record.failed = true;
+                persist = true;
                 if ((_record.errors ?? "").Length < 12000)
                     _record.errors += message.file + ":" + message.line + " " + message.message + "\n";
             }
-            Save();
+            // An interrupted successful cycle remains Unknown. Persist any failure before a reload can interrupt it.
+            if (persist) Save();
         }
         /// <summary>Records a cached compiler participant in the active native cycle.</summary>
         private static void AssemblyNotRequired(string assemblyPath)
         {
             // Unity's supported event confirms that this assembly participates using a valid cached result.
             if (!_record.running) return;
-            _record.assemblies++; Save();
+            _record.assemblies++;
         }
         /// <summary>Reconciles completed compiler participants, observed inputs and any expected reload.</summary>
         private static void Finished(object context)

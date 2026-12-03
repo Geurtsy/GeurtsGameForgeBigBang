@@ -1,19 +1,20 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.5",
+  "packageVersion": "0.9.6",
   "publicationReady": true,
-  "documentationAuthorityCommit": "bbb279ca4d4295778ed43268e9403769d7df9ff9",
-  "commandmentsVersion": "0.81.43",
+  "recordedUtc": "2026-12-03T04:48:18.197568+00:00",
+  "documentationAuthorityCommit": "9e730e300dbdcf53dda85fd9dc75f4b5f2a65cc5",
+  "commandmentsVersion": "0.81.88",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "e20f892c5c4c82b3a10d0c2928505de1457bf09e",
+  "testedSourceCommit": "e8aed5ffea71d6b336c50a97a469d889e53e5119",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.bigbang",
-      "version": "0.9.5",
+      "version": "0.9.6",
       "source": "git",
-      "commit": "e20f892c5c4c82b3a10d0c2928505de1457bf09e",
-      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#e20f892c5c4c82b3a10d0c2928505de1457bf09e"
+      "commit": "e8aed5ffea71d6b336c50a97a469d889e53e5119",
+      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#e8aed5ffea71d6b336c50a97a469d889e53e5119"
     },
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -37,42 +38,15 @@
     ],
     "staleOdinDefinePresent": true
   },
-  "passed": 87,
+  "passed": 96,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ClosedHeaderRetainsUncheckedWarningErrorAndCorrection",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ClosedScopesShowActualRecordedFailureAndClearAfterCorrectionWithoutRequests",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.EarlyReleasePreventsLateTreeReacquisition",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.ReconstructionRetainsFoldingAndOperationControlsOutsideSteps",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigBangAppearanceTests.StepColorsSeparateLibraryAvailabilitySteamAndCompilationWithoutRequests",
     "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.ActiveBusyHostDoesNotReadCompilationFingerprint",
     "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.ExplicitCheckIsFreshAndUnrelatedIdleDoesNotEraseItsReadiness",
     "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.PassiveInvalidationRetainsFailureAndDoesNotWriteOrAcquirePackages",
     "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.PlayDefersOwnedRequestsWithoutLosingOrRedispatchingThemAndIdleResumes",
     "Geurts.GameForge.BigBang.Editor.Tests.BigBangServicePollingTests.RepeatedInactiveTicksAndInvalidationNeverReadHeavyEvidence",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.CancellationAndBusyStateNeverRemovePackages",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ChangedPackageInputsInvalidateConfirmation",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ConfirmationPersistsBeforeSingleDispatchAndCleansOnlyAfterVerification",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.DryRunCannotRemoveOrUpdateThirdPartyLibraries",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.ExternalConsumerBlocksEntireRemoval",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.GitAndLocalLibrariesKeepTheirOriginalSourceEntries",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InstalledDependencyVersionsArePinnedBeforePreviewAndFrozenThroughRemoval",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InterruptedSelfRemovalNeverRedispatches(REMOVING)",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.InterruptedSelfRemovalNeverRedispatches(VERIFYING)",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.OpeningWindowIsLocalAndRemovalControlsRemainOutsideFoldout",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.OwnedSettingsCleanupPreservesAllOtherContent",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PackageRequestFailureRetainsSettingsAndRequiresAnotherPreview",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PreviewUsesDryRunAndKeepsMutationDisabledUntilVerified",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.PreviousReceiptWithoutRetainedPinsRemainsReadable",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RemainingForgePackagePreventsSettingsDeletion",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RetainedDependencyDowngradeStillBlocksRemoval(\"BuiltIn\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.RetainedDependencyDowngradeStillBlocksRemoval(\"Registry\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SettingsFailureDoesNotClaimSuccessOrHoldReload",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"Embedded\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"Local\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.SourceFoldersAreNeverDeleted(\"LocalTarball\")",
-    "Geurts.GameForge.BigBang.Editor.Tests.BigCrunchTests.StorageFailurePreventsDispatch",
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.BusyCheckDoesNotSubmitUPM",
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.CancellationDoesNotClaimNativeCancellation",
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.ClosingAWindowDoesNotLoseControllerOutcome",
@@ -117,6 +91,42 @@
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnknownDispatchRequiresInspectionBeforeRetry",
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.UnsupportedFrozenDefinitionBlocksRecovery",
     "Geurts.GameForge.BigBang.Editor.Tests.InstallationControllerTests.VerificationCanStopWithoutRemovingGod",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(COMPILATION_FAILED,\"Installed - compilation failed\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLATION_FAILED,\"Installation failed\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLING,\"Installing God\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(READY,\"God installed and compiled\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(UNKNOWN,\"Outcome unknown - check required\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(VALIDATING,\"Installed - validating\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AssemblyIsEditorOnlyAndIndependent",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.BoxedCompilationContextsCompleteByValue",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedAssemblyRequiresReloadBeforeReadiness",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedInputsInvalidateSuccessfulLoadedEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.HealthyParticipantsPersistTogetherAtCompilationFinish",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.IdleWithoutObservedCompilationRemainsUnknown",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedFailedCycleKeepsItsErrorsAfterReload",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(260)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(320)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MalformedOperationIsRejected",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MissingCompilationInputHasStableMarkerDistinctFromPresentBytes",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.OperationStoreRoundTripsAndTouchesOnlyLibrary",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CANCELLED)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CHECKING)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(UNKNOWN)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.RealStoragePreservesFrozenDispatchedTarget",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.SharedAssemblyEvidenceStillChecksEveryCapabilityAndRejectsDuplicates",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetIsImmutableAndOfficial",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_library\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_members\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"unknown_library\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnmatchedFinishStopsRunningWithoutAuthorizingSuccess",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")",
     "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.AcquisitionPersistsIntentBeforeOneDispatchAndNeedsFreshCompilation",
     "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.DifferingInstallationAndConflictingImportArePreserved",
     "Geurts.GameForge.BigBang.Editor.Tests.SteamPrerequisiteTests.MandatoryWrapperBlocksInstallAndExistingGodHandoffUntilVerified",
@@ -136,11 +146,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "e20f892c5c4c82b3a10d0c2928505de1457bf09e",
+    "testedSourceCommit": "e8aed5ffea71d6b336c50a97a469d889e53e5119",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 749,
-    "sourceCount": 435,
+    "verifiedInputCount": 751,
+    "sourceCount": 437,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -197,7 +207,7 @@
       },
       {
         "assembly": "Assembly-CSharp-Editor",
-        "sourceCount": 3,
+        "sourceCount": 5,
         "ownerSources": [
           "Tools~/Examples/AutomationExample.cs"
         ],
@@ -226,49 +236,58 @@
       }
     ]
   },
-  "stepStatusObservation": {
-    "baselineSourceCommit": "f205953928fa2aa641acb6694c6eb09532b9a606",
-    "candidateSourceCommit": "e20f892c5c4c82b3a10d0c2928505de1457bf09e",
-    "steps": 6,
-    "passesPerSample": 512,
+  "nativeCompilation": {
+    "state": "SUCCEEDED",
+    "participants": 6,
+    "compiled": 1,
+    "serial": 1
+  },
+  "compilationJournalObservation": {
+    "baselineSourceCommit": "5cda30158eb615986471cde2af92d13d79ff9992",
+    "candidateSourceCommit": "e8aed5ffea71d6b336c50a97a469d889e53e5119",
     "baseline": {
-      "steps": 6,
-      "passesPerSample": 512,
-      "positiveControlEvents": 1,
-      "verifiedTransitions": 4,
-      "allocationEvents": [
-        6144,
-        6144
+      "callbacks": 64,
+      "snapshotCharacters": 367530,
+      "midCycleWrites": 64,
+      "positiveControl": 1,
+      "ticksPerSecond": 10000000,
+      "events": [
+        64,
+        64,
+        64
+      ],
+      "timestamps": [
+        2702573,
+        2697809,
+        2796531
       ]
     },
     "candidate": {
-      "steps": 6,
-      "passesPerSample": 512,
-      "positiveControlEvents": 1,
-      "verifiedTransitions": 4,
-      "allocationEvents": [
+      "callbacks": 64,
+      "snapshotCharacters": 367530,
+      "midCycleWrites": 0,
+      "positiveControl": 1,
+      "ticksPerSecond": 10000000,
+      "events": [
+        0,
         0,
         0
+      ],
+      "timestamps": [
+        72,
+        11,
+        14
       ]
     },
-    "preservedTransitions": [
-      "changed reason",
-      "changed severity",
-      "null and empty equivalence",
-      "restoration of overwritten label"
-    ],
-    "scope": "Two isolated Unity Editor runs with identical headless fixtures and matching dependencies. Each used detached native BigBang step elements and repeatedly set the six unchanged reasons, alternating equal string values held in distinct objects. Positive controls verified the current-thread allocation recorder. The measurement covers the status setter."
+    "probeSha256": "2a71379aecf4400759deaeb36fa106322c11b9b59b66c112794fa3e049fb1829",
+    "scope": "Two identical independent Unity Editor fixtures delivered 32 cached and 32 successful participant callbacks to the Git-resolved production methods, with matching metadata snapshots. A separate native compilation created a disposable Editor source and observed a settled successful journal after reload. Measurements cover callback persistence and allocation events; overall Unity compilation time was not measured."
   },
   "summaryAudit": {
     "sourceFiles": 30,
-    "catalogueSummaryGapsClosed": 247,
     "missingSummaries": 0,
     "excludedGeneratedSource": "Editor/BigBangEditorTheme.cs",
     "canonicalGodThemeCommit": "e826284337e729fcbafee45d8d1a6b5f626e8095"
   },
-  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.9.4.json",
-  "scope": "Independent Windows Editor-only installer with exact Git resolution, focused status and controller behavior, the literal compiled example and the complete native compiler graph. The read-only benchmark exercised state transitions on owned disposable step views.",
-  "unverified": [
-    "Live package installation and removal, actual licensed imports, God handoff and Steam service acceptance were outside this focused release check."
-  ]
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.9.5.json",
+  "scope": "Windows independent Editor installer. Current setup architecture and compilation metadata guidance verified against the actual source and its Commandments owner. The independent fixture retained the current compatibility prerequisite."
 }

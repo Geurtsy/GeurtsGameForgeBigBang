@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.7] - 2026-12-03
+
+- Compare fixture settings and assets directly with private original copies using bounded buffers.
+- Retire the legacy screenshot runner from current source. Historical reports retain their original scope.
+
 ## [0.9.6] - 2026-12-03
 
 - Save routine compiler participant counts on completion and retain failure details immediately.

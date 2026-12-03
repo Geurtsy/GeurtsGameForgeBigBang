@@ -141,7 +141,7 @@ if ($RequireUnityEvidence) {
         $testedPackage[0].gitUrl -ceq "$($package.repository.url)#$testedCommit") 'Unity did not resolve the exact candidate from the owning Git repository.'
     & git -C $RepositoryRoot merge-base --is-ancestor $testedCommit HEAD
     Require ($LASTEXITCODE -eq 0) 'The tested source must exist in the candidate Git history.'
-    & git -C $RepositoryRoot diff --quiet $testedCommit -- package.json Runtime Editor Tests Tools~/Examples Samples~
+    & git -C $RepositoryRoot diff --quiet $testedCommit -- package.json Runtime Editor Tests Tools~/Examples Samples~ Tools~/UnityNativeValidation.cs Tools~/UnityVisualValidation.cs
     Require ($LASTEXITCODE -eq 0) 'Package source or executable examples differ from the Unity-tested Git candidate.'
     $compiler = $evidence.compilerQualification
     Require ($compiler.diagnosticPolicyVersion -ceq 'native-default-diagnostics-v1' -and
@@ -153,6 +153,16 @@ if ($RequireUnityEvidence) {
         Require (@($compiled | Where-Object { $_.assembly -ceq $assembly }).Count -eq 1) "Missing compiler replay for $assembly."
     }
     Require ($evidence.failed -eq 0 -and $evidence.skipped -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation and examples did not pass.'
+    $preservation = $evidence.nativeFilePreservation
+    $native = [IO.File]::ReadAllText((Resolve-Owned $preservation.installerReport)) | ConvertFrom-Json
+    $controls = [IO.File]::ReadAllText((Resolve-Owned $preservation.controlReport)) | ConvertFrom-Json
+    Require ($preservation.testedSourceCommit -ceq $testedCommit -and $native.passed -eq $true -and
+        $native.unity -ceq $evidence.unityVersion -and $native.mode -ceq 'network-failure' -and
+        $native.scenesPreserved -and $native.settingsPreserved -and $native.assetsPreserved -and
+        $native.unrelatedPackagesPreserved -and $native.playerExcluded) 'Missing source-bound native preservation evidence.'
+    Require ($controls.passed -eq $true -and $controls.unchangedAfterReload -and $controls.sameSizeEditRejected -and
+        $controls.additionRejected -and $controls.deletionRejected -and $controls.fixtureSizeBytes -gt 0 -and
+        $controls.observedManagedBytes -lt $controls.fixtureSizeBytes) 'Native file preservation controls did not pass.'
     foreach ($recipe in @($documents.integrationRecipes)) {
         if ($null -eq $recipe) { continue }
         $record = @($evidence.integrationRecipes | Where-Object { $_.source -eq $recipe.source })

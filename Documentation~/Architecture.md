@@ -28,7 +28,7 @@ Installed registry and Unity module versions are reviewed as exact retained entr
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.6"
+  "packageVersion": "0.9.7"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

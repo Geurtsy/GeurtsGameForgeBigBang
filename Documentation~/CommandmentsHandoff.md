@@ -18,7 +18,7 @@ Older God installations remain intact. Missing/incompatible public API explains 
     "com.unity.modules.imgui": "1.0.0",
     "com.geurts.gameforge.compatibility": "0.1.0"
   },
-  "packageVersion": "0.9.6"
+  "packageVersion": "0.9.7"
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->

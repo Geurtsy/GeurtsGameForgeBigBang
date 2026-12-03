@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.6] - 2026-12-03
+
+- Save routine compiler participant counts on completion and retain failure details immediately.
+- Align the architecture guide with metadata-based readiness, the independent installer boundary and the generated theme source.
+
 ## [0.9.5] - 2026-11-30
 
 - Reuse stable step status text, share the Editor busy observation within a refresh and count completed workflow steps in a single pass.

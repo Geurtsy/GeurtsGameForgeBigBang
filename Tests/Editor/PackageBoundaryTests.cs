@@ -156,6 +156,29 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.SUCCEEDED));
             });
         }
+        /// <summary>Verifies that routine participants stay in memory until the compiler saves the completed record.</summary>
+        [Test] public void HealthyParticipantsPersistTogetherAtCompilationFinish()
+        {
+            WithJournal(() =>
+            {
+                object context = new object();
+                JournalEvent("Started", context);
+                const string key = "Geurts.GameForge.BigBang.Compilation";
+                string started = SessionState.GetString(key, "");
+                JournalEvent("AssemblyNotRequired", "cached.dll");
+                JournalAssemblyFinished("changed.dll");
+                Assert.That(SessionState.GetString(key, ""), Is.EqualTo(started));
+                Assert.That(CompilationEvidence.Record.assemblies, Is.EqualTo(2));
+
+                JournalEvent("Finished", context);
+                var persisted = JsonUtility.FromJson<CompilationRecord>(SessionState.GetString(key, ""));
+                Assert.That(persisted.running, Is.False);
+                Assert.That(persisted.assemblies, Is.EqualTo(2));
+                Assert.That(persisted.compiledAssemblies, Is.EqualTo(1));
+                Assert.That(persisted.awaitingReload, Is.True);
+            });
+        }
+
         /// <summary>Verifies that neither idle state nor reload clears observed compiler failure.</summary>
         [Test] public void FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded()
         {
@@ -313,11 +336,17 @@ namespace Geurts.GameForge.BigBang.Editor.Tests
         {
             WithJournal(() =>
             {
-                JournalEvent("Started", new object()); CompilationEvidence.Record.failed = true;
-                CompilationEvidence.Record.errors = "Compiler failure"; JournalReload();
+                JournalEvent("Started", new object());
+                JournalAssemblyFinished("failed.dll", new CompilerMessage
+                { type = CompilerMessageType.Error, file = "Assets/failed.cs", message = "Compiler failure", line = 1 });
+                string saved = SessionState.GetString("Geurts.GameForge.BigBang.Compilation", "");
+                var persisted = JsonUtility.FromJson<CompilationRecord>(saved);
+                Assert.That(persisted.running && persisted.failed, Is.True);
+                Assert.That(persisted.errors, Does.Contain("Compiler failure"));
+                JournalReload();
                 Assert.That(CompilationEvidence.Record.running, Is.False);
                 Assert.That(ReadIdleJournalState(), Is.EqualTo(COMPILE_STATE.FAILED));
-                Assert.That(CompilationEvidence.Record.errors, Is.EqualTo("Compiler failure"));
+                Assert.That(CompilationEvidence.Record.errors, Is.EqualTo(persisted.errors));
             });
         }
         /// <summary>Evaluates the simulated journal independently of compilation Unity schedules for the test runner.</summary>

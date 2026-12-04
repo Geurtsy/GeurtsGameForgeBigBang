@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.bigbang",
+  "packageVersion": "0.9.7",
+  "publicationReady": true,
+  "recordedUtc": "2026-12-03T11:04:51.333710+00:00",
+  "documentationAuthorityCommit": "47273a266db6810ae2cd45e5d1a5e388703dcc64",
+  "commandmentsVersion": "0.81.113",
+  "unityVersion": "6000.6.10f1",
+  "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+  "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.bigbang",
+      "version": "0.9.7",
+      "source": "git",
+      "commit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#458e594d968f69ce80f69e6e5cbffdfcd2ae086b"
+    },
+    {
+      "packageId": "com.geurts.gameforge.compatibility",
+      "version": "0.6.4",
+      "source": "git",
+      "commit": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#0a6cbcff1c1640ff2f5946a4aa3e670611d50664"
+    }
+  ],
+  "fixtureExclusions": {
+    "packages": [
+      "com.geurts.gameforge.god",
+      "com.unity.inputsystem",
+      "com.unity.ugui",
+      "com.unity.textmeshpro",
+      "com.rlabrecque.steamworks.net"
+    ],
+    "licensedAssetsAbsent": [
+      "Odin Inspector",
+      "Quantum Console"
+    ],
+    "staleOdinDefinePresent": true
+  },
+  "passed": 36,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(COMPILATION_FAILED,\"Installed - compilation failed\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLATION_FAILED,\"Installation failed\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(INSTALLING,\"Installing God\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(READY,\"God installed and compiled\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(UNKNOWN,\"Outcome unknown - check required\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AllMaterialStatesHaveWrittenLabels(VALIDATING,\"Installed - validating\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.AssemblyIsEditorOnlyAndIndependent",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.BoxedCompilationContextsCompleteByValue",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.CachedOnlyCompilationSucceedsWithoutReloadAndRetainsUnchangedImport",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedAssemblyRequiresReloadBeforeReadiness",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ChangedInputsInvalidateSuccessfulLoadedEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.FailedAssemblyCannotBecomeReadyWhenIdleOrReloaded",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.HealthyParticipantsPersistTogetherAtCompilationFinish",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.IdleWithoutObservedCompilationRemainsUnknown",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedFailedCycleKeepsItsErrorsAfterReload",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.InterruptedRunningCycleReloadsToUnknownAndAllowsFreshEvidence",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(260)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.LongCompilationInputObservesMetadataAndKeepsCanonicalIdentity(320)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MalformedOperationIsRejected",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.MissingCompilationInputHasStableMarkerDistinctFromPresentBytes",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.OperationStoreRoundTripsAndTouchesOnlyLibrary",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CANCELLED)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(CHECKING)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.ReadOnlyCheckSurvivesRealStorageAndEditorRestart(UNKNOWN)",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.RealStoragePreservesFrozenDispatchedTarget",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.SharedAssemblyEvidenceStillChecksEveryCapabilityAndRejectsDuplicates",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetIsImmutableAndOfficial",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_library\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"missing_members\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.TargetRejectsIncompleteCapabilityDefinition(\"unknown_library\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnmatchedFinishStopsRunningWithoutAuthorizingSuccess",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.UnreadableCompilationInputRemainsUnknownWithActionablePathUntilFreshCycle",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\",\"\\\\\\\\?\\\\C:\\\\project\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")",
+    "Geurts.GameForge.BigBang.Editor.Tests.PackageBoundaryTests.WindowsInputPathsSupportDriveUncAndExistingExtendedPrefixes(\"\\\\\\\\server\\\\share\\\\input.cs\",\"\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\input.cs\")"
+  ],
+  "examplesCompiled": true,
+  "integrationRecipes": [],
+  "compilerQualification": {
+    "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+    "unityVersion": "6000.6.10f1",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "sdkVersion": "0.6.4",
+    "assemblyCount": 6,
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true,
+    "assemblies": [
+      {
+        "assembly": "Assembly-CSharp-Editor",
+        "diagnostics": 0,
+        "sourceCount": 3
+      },
+      {
+        "assembly": "Geurts.GameForge.BigBang.Editor",
+        "diagnostics": 0,
+        "sourceCount": 20
+      },
+      {
+        "assembly": "Geurts.GameForge.BigBang.Editor.Tests",
+        "diagnostics": 0,
+        "sourceCount": 10
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "diagnostics": 0,
+        "sourceCount": 7
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "diagnostics": 0,
+        "sourceCount": 247
+      },
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "diagnostics": 0,
+        "sourceCount": 148
+      }
+    ]
+  },
+  "nativeFilePreservation": {
+    "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+    "installerReport": "Documentation~/Validation/NativePreservation097/native.json",
+    "controlReport": "Documentation~/Validation/NativePreservation097/controls.json",
+    "editModeReport": "Documentation~/Validation/NativePreservation097/edit.xml",
+    "controlSource": "Documentation~/Validation/NativePreservation097/NativeFilePreservationProbe.cs.txt",
+    "comparison": "Exact file membership and bytes against private original copies. The controls exercise a genuine Editor domain reload and reject a same-size edit with its timestamp restored, an addition, and a deletion.",
+    "comparedFileBytes": 16777229,
+    "comparisonBufferBytes": [
+      65536,
+      65536
+    ],
+    "runtimeScope": "Only the marked disposable native fixture. Original files remain in the private fixture. The two fixed buffers are defined by the comparison source."
+  },
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.9.6.json"
+}

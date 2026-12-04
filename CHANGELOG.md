@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.8] - 2026-12-04
+
+- Verify committed Unity metadata in the existing Windows release job.
+
 ## [0.9.7] - 2026-12-03
 
 - Compare fixture settings and assets directly with private original copies using bounded buffers.

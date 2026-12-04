@@ -1,0 +1,96 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using System.Reflection;
+using Geurts.GameForge.BigBang.Validation;
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>Tests the exact maintenance comparison against synthetic files and a real Editor domain reload.</summary>
+[InitializeOnLoad]
+internal static class NativeFilePreservationProbe
+{
+    private const string Pending = "BigBang.NativeFilePreservationProbe.Pending";
+    private const int LargeFileSize = 16 * 1024 * 1024 + 13;
+
+    static NativeFilePreservationProbe()
+    {
+        if (SessionState.GetBool(Pending, false))
+            EditorApplication.delayCall += CheckAfterReload;
+    }
+
+    /// <summary>Copies marked disposable test files, then reloads the Unity Editor scripting domain.</summary>
+    public static void Run()
+    {
+        string fixture = Path.GetDirectoryName(Application.dataPath);
+        if (!File.Exists(Path.Combine(Application.dataPath, "BigBangValidationMarker.txt")))
+            throw new InvalidOperationException("The exact disposable BigBang marker is required.");
+        string root = Path.Combine(fixture, "Library", "BigBangPreservationControls", Guid.NewGuid().ToString("N"));
+        string current = Path.Combine(root, "current");
+        Directory.CreateDirectory(Path.Combine(current, "Nested folder"));
+        using (var file = File.Create(Path.Combine(current, "Nested folder", "large.bin")))
+            file.SetLength(LargeFileSize);
+        File.WriteAllText(Path.Combine(current, "small.txt"), "original");
+        Bind<Action<string, string>>("CopyFiles")(current, Path.Combine(root, "originals"));
+        SessionState.SetString(Pending + ".Root", root);
+        SessionState.SetBool(Pending, true);
+        EditorUtility.RequestScriptReload();
+    }
+
+    /// <summary>Verifies exact bytes, changed membership, after the reload.</summary>
+    private static void CheckAfterReload()
+    {
+        string root = SessionState.GetString(Pending + ".Root", "");
+        SessionState.EraseBool(Pending);
+        SessionState.EraseString(Pending + ".Root");
+        string current = Path.Combine(root, "current");
+        string originals = Path.Combine(root, "originals");
+        var report = new Result { fixtureSizeBytes = LargeFileSize };
+        try
+        {
+            var same = Bind<Func<string, string, bool>>("SameFiles");
+            Require(same(current, originals), "Originals did not survive the reload.");
+            report.unchangedAfterReload = same(current, originals);
+
+            string large = Path.Combine(current, "Nested folder", "large.bin");
+            DateTime modified = File.GetLastWriteTimeUtc(large);
+            using (var file = File.Open(large, FileMode.Open, FileAccess.Write))
+            { file.Position = LargeFileSize - 7; file.WriteByte(42); }
+            File.SetLastWriteTimeUtc(large, modified);
+            Require(File.GetLastWriteTimeUtc(large) == modified && new FileInfo(large).Length == LargeFileSize, "Synthetic metadata did not match.");
+            report.sameSizeEditRejected = !same(current, originals);
+            using (var file = File.Open(large, FileMode.Open, FileAccess.Write))
+            { file.Position = LargeFileSize - 7; file.WriteByte(0); }
+
+            string added = Path.Combine(current, "addition.txt");
+            File.WriteAllText(added, "new");
+            report.additionRejected = !same(current, originals);
+            File.Delete(added);
+            File.Delete(Path.Combine(current, "small.txt"));
+            report.deletionRejected = !same(current, originals);
+            report.passed = report.unchangedAfterReload && report.sameSizeEditRejected && report.additionRejected &&
+                report.deletionRejected;
+        }
+        catch (Exception error) { report.error = error.ToString(); }
+        File.WriteAllText(Path.Combine(Path.GetDirectoryName(root), "control-report.json"), JsonUtility.ToJson(report, true));
+        EditorApplication.Exit(report.passed ? 0 : 1);
+    }
+
+    /// <summary>Calls the private production-validation implementation without adding an exported Editor API.</summary>
+    private static T Bind<T>(string method) where T : Delegate =>
+        (T)typeof(UnityNativeValidation).GetMethod(method, BindingFlags.NonPublic | BindingFlags.Static).CreateDelegate(typeof(T));
+
+    /// <summary>Stops on a broken control instead of reporting a successful result.</summary>
+    private static void Require(bool condition, string reason)
+    {
+        if (!condition) throw new InvalidOperationException(reason);
+    }
+
+    [Serializable]
+    private sealed class Result
+    {
+        public bool passed, unchangedAfterReload, sameSizeEditRejected, additionRejected, deletionRejected;
+        public long fixtureSizeBytes;
+        public string error;
+    }
+}

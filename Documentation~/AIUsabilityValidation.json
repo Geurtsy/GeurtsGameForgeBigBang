@@ -1,27 +1,27 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.bigbang",
-  "packageVersion": "0.9.7",
+  "packageVersion": "0.9.8",
   "publicationReady": true,
-  "recordedUtc": "2026-12-03T11:04:51.333710+00:00",
-  "documentationAuthorityCommit": "47273a266db6810ae2cd45e5d1a5e388703dcc64",
-  "commandmentsVersion": "0.81.113",
+  "recordedUtc": "2026-12-04T00:29:07.360501+00:00",
+  "documentationAuthorityCommit": "16196c41c842a5f73bc6bf2119e8941256e6886b",
+  "commandmentsVersion": "0.81.164",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+  "testedSourceCommit": "b5b2869278052ebdee55b626d188aad79fdd0c4c",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.bigbang",
-      "version": "0.9.7",
+      "version": "0.9.8",
       "source": "git",
-      "commit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
-      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#458e594d968f69ce80f69e6e5cbffdfcd2ae086b"
+      "commit": "b5b2869278052ebdee55b626d188aad79fdd0c4c",
+      "gitUrl": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#b5b2869278052ebdee55b626d188aad79fdd0c4c"
     },
     {
       "packageId": "com.geurts.gameforge.compatibility",
-      "version": "0.6.4",
+      "version": "0.6.6",
       "source": "git",
-      "commit": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#0a6cbcff1c1640ff2f5946a4aa3e670611d50664"
+      "commit": "131fa849f3e670d3be4af294632be193534df047",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#131fa849f3e670d3be4af294632be193534df047"
     }
   ],
   "fixtureExclusions": {
@@ -82,10 +82,10 @@
   "examplesCompiled": true,
   "integrationRecipes": [],
   "compilerQualification": {
-    "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
+    "testedSourceCommit": "b5b2869278052ebdee55b626d188aad79fdd0c4c",
     "unityVersion": "6000.6.10f1",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "sdkVersion": "0.6.4",
+    "sdkVersion": "0.6.6",
     "assemblyCount": 6,
     "diagnostics": 0,
     "inputsUnchanged": true,
@@ -124,11 +124,11 @@
     ]
   },
   "nativeFilePreservation": {
-    "testedSourceCommit": "458e594d968f69ce80f69e6e5cbffdfcd2ae086b",
-    "installerReport": "Documentation~/Validation/NativePreservation097/native.json",
-    "controlReport": "Documentation~/Validation/NativePreservation097/controls.json",
-    "editModeReport": "Documentation~/Validation/NativePreservation097/edit.xml",
-    "controlSource": "Documentation~/Validation/NativePreservation097/NativeFilePreservationProbe.cs.txt",
+    "testedSourceCommit": "b5b2869278052ebdee55b626d188aad79fdd0c4c",
+    "installerReport": "Documentation~/Validation/NativePreservation098/native.json",
+    "controlReport": "Documentation~/Validation/NativePreservation098/controls.json",
+    "editModeReport": "Documentation~/Validation/NativePreservation098/edit.xml",
+    "controlSource": "Documentation~/Validation/NativePreservation098/NativeFilePreservationProbe.cs.txt",
     "comparison": "Exact file membership and bytes against private original copies. The controls exercise a genuine Editor domain reload and reject a same-size edit with its timestamp restored, an addition, and a deletion.",
     "comparedFileBytes": 16777229,
     "comparisonBufferBytes": [
@@ -137,5 +137,5 @@
     ],
     "runtimeScope": "Only the marked disposable native fixture. Original files remain in the private fixture. The two fixed buffers are defined by the comparison source."
   },
-  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.9.6.json"
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.9.7.json"
 }

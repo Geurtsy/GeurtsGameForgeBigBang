@@ -8,7 +8,9 @@ $fixture = Join-Path $allowed ([Guid]::NewGuid().ToString('N'))
 $gate = Join-Path $fixture 'Tools~/Validate-Release.ps1'
 
 function Check-Rejection([string]$Relative, [scriptblock]$Change, [string]$ExpectedError) {
-    $path = Join-Path $fixture $Relative
+    $path = [IO.Path]::GetFullPath((Join-Path $fixture $Relative))
+    $prefix = $fixture.TrimEnd('\','/') + [IO.Path]::DirectorySeparatorChar
+    if (-not $path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe release evidence fixture path refused.' }
     $before = [IO.File]::ReadAllBytes($path)
     try {
         & $Change $path
@@ -58,7 +60,8 @@ try {
         $data.failed = 1
         $data | ConvertTo-Json -Depth 40 | Set-Content -LiteralPath $path
     } 'Unity validation and examples did not pass'
-    Check-Rejection 'Documentation~/Validation/NativePreservation097/controls.json' {
+    $evidence = Get-Content -LiteralPath (Join-Path $fixture $record) -Raw | ConvertFrom-Json
+    Check-Rejection $evidence.nativeFilePreservation.controlReport {
         param($path)
         $data = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
         $data.sameSizeEditRejected = $false
